@@ -1,0 +1,14 @@
+org_name = "Synthetic hospital price files (fictional)"
+
+[outliers]
+z_threshold = 3.5      # PT013 flags a rate whose robust z on log price is beyond this
+min_rates = 5          # a code needs at least this many payer rates to be tested
+
+[shoppable]
+# Illustrative list only. It is not the CMS list of shoppable services.
+codes = [
+  "CPT:99213", "CPT:99214", "CPT:99283", "CPT:70450", "CPT:71046", "CPT:73721",
+  "CPT:74177", "CPT:76805", "CPT:77067", "CPT:80053", "CPT:85025", "CPT:93000",
+  "CPT:45378", "CPT:29881", "CPT:47562", "CPT:66984", "CPT:27447",
+  "MS-DRG:470", "MS-DRG:775", "MS-DRG:788",
+]

@@ -1,0 +1,3001 @@
+{
+ "hospital_name": "Cedar Point Community Hospital (fictional)",
+ "last_updated_on": "2026-11-02",
+ "version": "2.0.0",
+ "hospital_location": [
+  "Cedar Point Community Hospital"
+ ],
+ "hospital_address": [
+  "100 Example Way, Exampletown, XX 00000"
+ ],
+ "license_information": {
+  "license_number": "",
+  "state": "XX"
+ },
+ "affirmation": {
+  "affirmation": true,
+  "confirm_affirmation": true
+ },
+ "standard_charge_information": [
+  {
+   "description": "Office or other outpatient visit, established patient, low complexity",
+   "code_information": [
+    {
+     "code": "99213",
+     "type": "CPTX"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 233.93,
+     "discounted_cash": 101.38,
+     "minimum": 99.65,
+     "maximum": 138.63,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 119.38,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 119.38,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 105.94,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 105.94,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 138.63,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 138.63,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 125.47,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 125.47,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 106.68,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 106.68,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 101.8,
+       "methodology": "other",
+       "standard_charge_dollar": 101.8,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 115.48,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 115.48,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 99.65,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 99.65,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Office or other outpatient visit, established patient, moderate complexity",
+   "code_information": [
+    {
+     "code": "99214",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 343.26,
+     "discounted_cash": 137.82,
+     "minimum": 144.96,
+     "maximum": 215.34,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 170.68,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 170.68,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "",
+       "plan_name": "",
+       "estimated_amount": null,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 162.4,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 215.34,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 215.34,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 176.17,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 176.17,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 161.38,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 161.38,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 149.39,
+       "methodology": "other",
+       "standard_charge_dollar": 149.39,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 154.9,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 154.9,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 144.96,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 144.96,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Emergency department visit, moderate severity",
+   "code_information": [
+    {
+     "code": "99283",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 651.4,
+     "discounted_cash": 251.85,
+     "minimum": 257.53,
+     "maximum": 379.11,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 322.62,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 322.62,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 309.75,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 309.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 379.11,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 379.11,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 301.54,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 301.54,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 319.12,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 319.12,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 282.33,
+       "methodology": "other",
+       "standard_charge_dollar": 282.33,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 286.29,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 286.29,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 257.53,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 257.53,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "CT head or brain without contrast",
+   "code_information": [
+    {
+     "code": "70450",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 855.2,
+     "discounted_cash": 322.53,
+     "minimum": 344.02,
+     "maximum": 524.48,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 441.92,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 441.92,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 418.63,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 418.63,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 524.48,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 524.48,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 448.52,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 448.52,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 433.11,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 433.11,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 355.91,
+       "methodology": "other",
+       "standard_charge_dollar": 355.91,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 352.34,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 352.34,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 344.02,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 344.02,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Chest X-ray, 2 views",
+   "code_information": [
+    {
+     "code": "71046",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 166.52,
+     "discounted_cash": 62.54,
+     "minimum": 64.27,
+     "maximum": 1081.95,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 85.71,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 85.71,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 71.45,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 71.45,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 98.69,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 98.69,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 85.8,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 85.8,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 1081.95,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1081.95,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 76.12,
+       "methodology": "other",
+       "standard_charge_dollar": 76.12,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 66.65,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 66.65,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 64.27,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 64.27,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "MRI lower extremity joint without contrast",
+   "code_information": [
+    {
+     "code": "73721",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 1808.44,
+     "discounted_cash": 716.59,
+     "minimum": 610.42,
+     "maximum": 943.95,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 910.28,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 910.28,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 806.22,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 806.22,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 918.13,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 918.13,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 943.95,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 943.95,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 773.39,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 773.39,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 732.31,
+       "methodology": "other",
+       "standard_charge_dollar": 732.31,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 724.93,
+       "methodology": "percent of total billed charges",
+       "standard_charge_dollar": 724.93,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 610.42,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 610.42,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "CT abdomen and pelvis with contrast",
+   "code_information": [
+    {
+     "code": "74177",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 1902.78,
+     "discounted_cash": 780.08,
+     "minimum": 749.85,
+     "maximum": 940.91,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 940.91,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 940.91,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 852.08,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 852.08,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": null,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": -1103.07,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 915.92,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 915.92,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 909.32,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 909.32,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 790.0,
+       "methodology": "other",
+       "standard_charge_dollar": 790.0,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 890.06,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 890.06,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 749.85,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 749.85,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Screening mammography, bilateral",
+   "code_information": [
+    {
+     "code": "77067",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 358.72,
+     "discounted_cash": 150.75,
+     "minimum": 143.25,
+     "maximum": 205.75,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 192.4,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 192.4,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 185.26,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 185.26,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 198.44,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 198.44,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 205.75,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 205.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 164.82,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 164.82,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 155.75,
+       "methodology": "other",
+       "standard_charge_dollar": 155.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 154.83,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 154.83,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 143.25,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 143.25,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Comprehensive metabolic panel",
+   "code_information": [
+    {
+     "code": "80053",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 76.93,
+     "discounted_cash": 29.5,
+     "minimum": 31.55,
+     "maximum": 44.63,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 37.71,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 37.71,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 36.73,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 36.73,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 44.63,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 44.63,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 39.22,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 39.22,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 39.2,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 39.2,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 34.44,
+       "methodology": "other",
+       "standard_charge_dollar": 34.44,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 34.05,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 34.05,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 31.55,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 31.55,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Complete blood count with differential",
+   "code_information": [],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 51.59,
+     "discounted_cash": 20.69,
+     "minimum": 20.0,
+     "maximum": 29.7,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 27.46,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 27.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 23.57,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 23.57,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 29.7,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 29.7,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 28.61,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 28.61,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 23.51,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 23.51,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 23.06,
+       "methodology": "other",
+       "standard_charge_dollar": 23.06,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 21.66,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 21.66,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 20.0,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 20.0,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Electrocardiogram, routine, with interpretation",
+   "code_information": [
+    {
+     "code": "93000",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 127.27,
+     "discounted_cash": 53.4,
+     "minimum": 50.27,
+     "maximum": 74.03,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 59.2,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 59.2,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 59.46,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 59.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 68.69,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 68.69,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 74.03,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 74.03,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 69.82,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 69.82,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 53.7,
+       "methodology": "other",
+       "standard_charge_dollar": 53.7,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 55.85,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 55.85,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 50.27,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 50.27,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "",
+   "code_information": [
+    {
+     "code": "45378",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 3179.84,
+     "discounted_cash": 1186.33,
+     "minimum": 1247.88,
+     "maximum": 1754.98,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 1569.91,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1569.91,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 1453.03,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1453.03,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 1754.98,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1754.98,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 1735.98,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1735.98,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 1546.13,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1546.13,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 1395.46,
+       "methodology": "other",
+       "standard_charge_dollar": 1395.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 1453.9,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1453.9,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 1247.88,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1247.88,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Upper GI endoscopy with biopsy",
+   "code_information": [
+    {
+     "code": "43239",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 2837.04,
+     "discounted_cash": 1108.37,
+     "minimum": 1102.37,
+     "maximum": 1632.35,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 1371.09,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1371.09,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 1453.84,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1453.84,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 1632.35,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1632.35,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 1471.45,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1471.45,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 1260.99,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1260.99,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 1326.18,
+       "methodology": "other",
+       "standard_charge_dollar": 1326.18,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 1181.05,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1181.05,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 1102.37,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1102.37,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Knee arthroscopy with meniscectomy",
+   "code_information": [
+    {
+     "code": "29881",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 8313.24,
+     "discounted_cash": 3376.69,
+     "minimum": 3239.94,
+     "maximum": 4950.78,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 3836.43,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3836.43,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 3889.34,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3889.34,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 4950.78,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4950.78,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 4335.41,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4335.41,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 3714.88,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3714.88,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 3490.46,
+       "methodology": "other",
+       "standard_charge_dollar": 3490.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 3267.68,
+       "methodology": "",
+       "standard_charge_dollar": 3267.68,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 3239.94,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3239.94,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Laparoscopic cholecystectomy",
+   "code_information": [
+    {
+     "code": "47562",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 10584.11,
+     "discounted_cash": 4345.69,
+     "minimum": 4121.43,
+     "maximum": 67849.5,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 5002.51,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 5002.51,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 4646.16,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4646.16,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 6163.95,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 6163.95,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 5888.57,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 5888.57,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 67849.5,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 67849.5,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 4271.96,
+       "methodology": "other",
+       "standard_charge_dollar": 4271.96,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 4542.52,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4542.52,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 4121.43,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4121.43,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Cataract surgery with intraocular lens",
+   "code_information": [
+    {
+     "code": "66984",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 5540.5,
+     "discounted_cash": 2239.97,
+     "minimum": 2273.85,
+     "maximum": 3038.31,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 2831.99,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2831.99,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 2736.68,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2736.68,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 2811.52,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2811.52,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 3038.31,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3038.31,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 2710.35,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2710.35,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 2371.58,
+       "methodology": "other",
+       "standard_charge_dollar": 2371.58,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 2355.01,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2355.01,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 2273.85,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 2273.85,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Epidural injection, lumbar, with imaging",
+   "code_information": [
+    {
+     "code": "64483",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 1986.76,
+     "discounted_cash": null,
+     "minimum": 743.99,
+     "maximum": 1058.64,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 1016.65,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1016.65,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 901.83,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 901.83,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 1058.64,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 1058.64,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 985.88,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 985.88,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 943.21,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 943.21,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 878.35,
+       "methodology": "other",
+       "standard_charge_dollar": 878.35,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 852.73,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 852.73,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 743.99,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 743.99,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Collection of venous blood by venipuncture",
+   "code_information": [
+    {
+     "code": "36415",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 20.76,
+     "discounted_cash": 8.34,
+     "minimum": 8.16,
+     "maximum": 11.68,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 10.3,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 10.3,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 8.83,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 8.83,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 11.68,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 11.68,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 10.8,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 10.8,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": null,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 0.0,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 8.63,
+       "methodology": "other",
+       "standard_charge_dollar": 8.63,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 8.47,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 8.47,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 8.16,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 8.16,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Urinalysis, automated, with microscopy",
+   "code_information": [
+    {
+     "code": "81001",
+     "type": "CPT"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 29.94,
+     "discounted_cash": 11.52,
+     "minimum": 11.67,
+     "maximum": 16.96,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 15.54,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 15.54,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 14.57,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 14.57,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 16.96,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 16.96,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 15.61,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 15.61,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 13.58,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 13.58,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 12.9,
+       "methodology": "other",
+       "standard_charge_dollar": 12.9,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 13.77,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 13.77,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 11.67,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 11.67,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Injection, dexamethasone sodium phosphate, 1 mg",
+   "code_information": [
+    {
+     "code": "J1100",
+     "type": "HCPCS"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 10.39,
+     "discounted_cash": 4.41,
+     "minimum": 4.25,
+     "maximum": 5.73,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 5.18,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 5.18,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 4.75,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 5.51,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 5.51,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 5.73,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 5.73,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 4.83,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.83,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 4.25,
+       "methodology": "other",
+       "standard_charge_dollar": 4.25,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 4.46,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "",
+       "plan_name": "",
+       "estimated_amount": null,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.44,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Injection, midazolam, 1 mg",
+   "code_information": [
+    {
+     "code": "J2250",
+     "type": "HCPCS"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 8.59,
+     "discounted_cash": 3.42,
+     "minimum": 3.33,
+     "maximum": 4.61,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 4.46,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 4.16,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.16,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 4.61,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.61,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 4.38,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 4.38,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 3.93,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3.93,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 3.74,
+       "methodology": "other",
+       "standard_charge_dollar": 3.74,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 3.33,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3.33,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 3.36,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 3.36,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Administration of influenza vaccine",
+   "code_information": [
+    {
+     "code": "G0008",
+     "type": "HCPCS"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 59.82,
+     "discounted_cash": 23.46,
+     "minimum": 22.58,
+     "maximum": 36.28,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 28.6,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 28.6,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 26.41,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 26.41,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 36.28,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 36.28,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 31.97,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 31.97,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 30.4,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 30.4,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 27.32,
+       "methodology": "other",
+       "standard_charge_dollar": 27.32,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 27.38,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 27.38,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 22.58,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 22.58,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Crutches, underarm, adjustable",
+   "code_information": [
+    {
+     "code": "E0114",
+     "type": "HCPCS"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "outpatient",
+     "billing_class": "facility",
+     "gross_charge": 97.46,
+     "discounted_cash": 36.97,
+     "minimum": 37.89,
+     "maximum": 50.75,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 49.54,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 49.54,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 39.78,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 39.78,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 50.75,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 50.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 49.35,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 49.35,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 45.87,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 45.87,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 40.0,
+       "methodology": "other",
+       "standard_charge_dollar": 40.0,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 41.57,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 41.57,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 37.89,
+       "methodology": "fee schedule",
+       "standard_charge_dollar": 37.89,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Major hip and knee joint replacement without MCC",
+   "code_information": [
+    {
+     "code": "470",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 42570.06,
+     "discounted_cash": 16828.14,
+     "minimum": 17298.59,
+     "maximum": 26067.52,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 20585.96,
+       "methodology": "case rate",
+       "standard_charge_dollar": 20585.96,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 20121.7,
+       "methodology": "case rate",
+       "standard_charge_dollar": 20121.7,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 26067.52,
+       "methodology": "case rate",
+       "standard_charge_dollar": 26067.52,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 21448.13,
+       "methodology": "case rate",
+       "standard_charge_dollar": 21448.13,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 17670.99,
+       "methodology": "case rate",
+       "standard_charge_dollar": 17670.99,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 18206.17,
+       "methodology": "other",
+       "standard_charge_dollar": 18206.17,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 17298.59,
+       "methodology": "case rate",
+       "standard_charge_dollar": 17298.59,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 17794.61,
+       "methodology": "case rate",
+       "standard_charge_dollar": 17794.61,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Spinal fusion except cervical without MCC",
+   "code_information": [
+    {
+     "code": "460",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": null,
+     "discounted_cash": 25018.65,
+     "minimum": 26699.15,
+     "maximum": 35953.36,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 31185.56,
+       "methodology": "case rate",
+       "standard_charge_dollar": 31185.56,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 29894.53,
+       "methodology": "case rate",
+       "standard_charge_dollar": 29894.53,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 35953.36,
+       "methodology": "case rate",
+       "standard_charge_dollar": 35953.36,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 34896.46,
+       "methodology": "case rate",
+       "standard_charge_dollar": 34896.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 27930.6,
+       "methodology": "case rate",
+       "standard_charge_dollar": 27930.6,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 27247.22,
+       "methodology": "other",
+       "standard_charge_dollar": 27247.22,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 29986.02,
+       "methodology": "case rate",
+       "standard_charge_dollar": 29986.02,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 26699.15,
+       "methodology": "case rate",
+       "standard_charge_dollar": 26699.15,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Heart failure and shock with MCC",
+   "code_information": [
+    {
+     "code": "291",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 21196.46,
+     "discounted_cash": 8367.87,
+     "minimum": 7925.28,
+     "maximum": 12702.09,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 10095.18,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10095.18,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 10208.82,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10208.82,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 12702.09,
+       "methodology": "case rate",
+       "standard_charge_dollar": 12702.09,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 11279.02,
+       "methodology": "case rate",
+       "standard_charge_dollar": 11279.02,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 9598.0,
+       "methodology": "case rate",
+       "standard_charge_dollar": 9598.0,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 9081.03,
+       "methodology": "other",
+       "standard_charge_dollar": 9081.03,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 9081.03,
+       "methodology": "other",
+       "standard_charge_dollar": 9081.03,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 8682.52,
+       "methodology": "case rate",
+       "standard_charge_dollar": 8682.52,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 7925.28,
+       "methodology": "case rate",
+       "standard_charge_dollar": 7925.28,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Heart failure and shock with CC",
+   "code_information": [
+    {
+     "code": "292",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 13981.81,
+     "discounted_cash": 5515.09,
+     "minimum": 5388.28,
+     "maximum": 8079.84,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 7649.98,
+       "methodology": "case rate",
+       "standard_charge_dollar": 7649.98,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 6757.53,
+       "methodology": "case rate",
+       "standard_charge_dollar": 6757.53,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 8079.84,
+       "methodology": "case rate",
+       "standard_charge_dollar": 8079.84,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 6442.03,
+       "methodology": "case rate",
+       "standard_charge_dollar": 6442.03,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 6556.99,
+       "methodology": "case rate",
+       "standard_charge_dollar": 6556.99,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 5814.34,
+       "methodology": "other",
+       "standard_charge_dollar": 5814.34,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 5388.28,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5388.28,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 5684.81,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5684.81,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Septicemia without mechanical ventilation with MCC",
+   "code_information": [
+    {
+     "code": "871",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 30997.96,
+     "discounted_cash": 12180.54,
+     "minimum": 11922.58,
+     "maximum": 16660.97,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 16660.97,
+       "methodology": "case rate",
+       "standard_charge_dollar": 16660.97,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 13527.95,
+       "methodology": "case rate",
+       "standard_charge_dollar": 13527.95,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 16477.7,
+       "methodology": "case rate",
+       "standard_charge_dollar": 16477.7,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 16355.8,
+       "methodology": "case rate",
+       "standard_charge_dollar": 16355.8,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 14795.14,
+       "methodology": "case rate",
+       "standard_charge_dollar": 14795.14,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 11922.58,
+       "methodology": "other",
+       "standard_charge_dollar": 11922.58,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 13832.75,
+       "methodology": "case rate",
+       "standard_charge_dollar": 13832.75,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 12934.58,
+       "methodology": "case rate",
+       "standard_charge_dollar": 12934.58,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Vaginal delivery without complicating diagnoses",
+   "code_information": [
+    {
+     "code": "775",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 12341.04,
+     "discounted_cash": 5057.3,
+     "minimum": 4962.49,
+     "maximum": 7745.38,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 6412.12,
+       "methodology": "case rate",
+       "standard_charge_dollar": 6412.12,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 5888.26,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5888.26,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 7745.38,
+       "methodology": "case rate",
+       "standard_charge_dollar": 7745.38,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 7330.8,
+       "methodology": "case rate",
+       "standard_charge_dollar": 7330.8,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": null,
+       "methodology": "case rate",
+       "standard_charge_dollar": "N/A",
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 5254.07,
+       "methodology": "other",
+       "standard_charge_dollar": 5254.07,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 4962.49,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4962.49,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 5472.09,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5472.09,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Cesarean section without sterilization without CC or MCC",
+   "code_information": [
+    {
+     "code": "788",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 19804.32,
+     "discounted_cash": 8101.14,
+     "minimum": 7565.14,
+     "maximum": 10828.63,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 10744.98,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10744.98,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 10272.98,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10272.98,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 10828.63,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10828.63,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 10710.43,
+       "methodology": "case rate",
+       "standard_charge_dollar": 10710.43,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 9674.05,
+       "methodology": "case rate",
+       "standard_charge_dollar": 9674.05,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 7887.97,
+       "methodology": "other",
+       "standard_charge_dollar": 7887.97,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 8682.5,
+       "methodology": "case rate",
+       "standard_charge_dollar": 8682.5,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 7565.14,
+       "methodology": "case rate",
+       "standard_charge_dollar": 7565.14,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Kidney and urinary tract infections without MCC",
+   "code_information": [
+    {
+     "code": "690",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 10499.07,
+     "discounted_cash": 3930.19,
+     "minimum": 4278.24,
+     "maximum": 5843.32,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 5255.32,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5255.32,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 5217.89,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5217.89,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 5653.1,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5653.1,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 5843.32,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5843.32,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 4831.49,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4831.49,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 4404.02,
+       "methodology": "other",
+       "standard_charge_dollar": 4404.02,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 4621.5,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4621.5,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 4278.24,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4278.24,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
+   "code_information": [
+    {
+     "code": "392",
+     "type": "MS-DRG"
+    }
+   ],
+   "standard_charges": [
+    {
+     "setting": "inpatient",
+     "billing_class": "facility",
+     "gross_charge": 9490.74,
+     "discounted_cash": 3638.8,
+     "minimum": 1887.17,
+     "maximum": 5114.19,
+     "payers_information": [
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "PPO",
+       "estimated_amount": 4822.4,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4822.4,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Northwind Health Plans",
+       "plan_name": "HMO",
+       "estimated_amount": 4641.04,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4641.04,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "PPO",
+       "estimated_amount": 4895.46,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4895.46,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Summit Mutual",
+       "plan_name": "HMO",
+       "estimated_amount": 5114.19,
+       "methodology": "case rate",
+       "standard_charge_dollar": 5114.19,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "PPO",
+       "estimated_amount": 4202.19,
+       "methodology": "case rate",
+       "standard_charge_dollar": 4202.19,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Harborlight Insurance",
+       "plan_name": "HMO",
+       "estimated_amount": 4169.01,
+       "methodology": "other",
+       "standard_charge_dollar": 4169.01,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": "Contract formula: 118 percent of the fictional reference fee schedule"
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "PPO",
+       "estimated_amount": 3774.35,
+       "methodology": "case rate",
+       "standard_charge_dollar": 3774.35,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      },
+      {
+       "payer_name": "Prairie Health Alliance",
+       "plan_name": "HMO",
+       "estimated_amount": 3865.85,
+       "methodology": "case rate",
+       "standard_charge_dollar": 3865.85,
+       "standard_charge_percentage": null,
+       "standard_charge_algorithm": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

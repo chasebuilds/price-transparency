@@ -1,0 +1,95 @@
+price-transparency report: Synthetic hospital price files (fictional)
+Synthetic data only. Flags are for review. The layout is modeled on the CMS hospital price transparency template; this tool does not certify CMS compliance.
+
+Files
+  File            Format       Rows   Used  Codes  Err  Warn  Name
+  alder_valley    csv-tall      434    392     33    9    11  Alder Valley Medical Center (fictional)
+  birchwood       csv-wide      350    319     32    4    12  Birchwood Regional Hospital (fictional)
+  cedar_point     json          257    236     30    7    10  Cedar Point Community Hospital (fictional)
+
+Flags by rule
+  PT001     2  warning  Required header field missing
+  PT002     1  warning  Attestation missing or not affirmed
+  PT003     3  warning  Item description missing
+  PT004     3  error    Code missing
+  PT005     4  error    Code type invalid or code does not fit its type
+  PT006     3  warning  Gross charge missing
+  PT007     3  warning  Discounted cash price missing
+  PT008     4  error    Negotiated rate with no payer or plan
+  PT009     6  warning  Methodology inconsistent with the rate given
+  PT010     4  warning  Minimum or maximum does not match the payer rates
+  PT011     5  error    Price is zero or negative
+  PT012     4  error    Duplicate row
+  PT013     6  warning  Implausible outlier within its code
+  PT014     2  warning  Wide-format column does not parse to payer and plan
+  PT015     3  warning  Price text is not a number
+
+Widest price spread within a code (max / min of negotiated dollar rates)
+  File            Code           Rates        Min     Median        Max   Ratio  Cash/med
+  birchwood       MS-DRG 690        10   5,230.53   7,060.41 124,160.70  23.74x     0.79x
+  alder_valley    MS-DRG 690        12   4,937.21   5,793.03 113,242.80  22.94x     0.86x
+  birchwood       CPT 43239         10   1,633.15   1,950.13  32,904.75  20.15x     0.80x
+  alder_valley    CPT 64483         12     892.10   1,189.74  17,026.50  19.09x     0.83x
+  cedar_point     CPT 71046          8      64.27      80.91   1,081.95  16.83x     0.77x
+  cedar_point     CPT 47562          8   4,121.43   4,824.34  67,849.50  16.46x     0.90x
+  birchwood       CPT 80053         10      38.49      54.30      67.35   1.75x     0.83x
+  birchwood       MS-DRG 775        10   6,096.41   8,863.81  10,599.98   1.74x     0.81x
+  birchwood       CPT 36415          9      10.24      13.17      17.51   1.71x     0.94x
+  alder_valley    CPT 81001         12      13.47      16.86      22.82   1.69x     0.89x
+  alder_valley    CPT 80053         11      34.82      47.45      58.88   1.69x     0.73x
+  alder_valley    CPT 93000         12      54.80      75.86      91.75   1.67x     0.78x
+  Cash vs median: discounted cash price divided by the median negotiated dollar rate.
+
+Hospital comparison on shared codes (36 codes, widest first)
+  Code          Low             High             High/low
+  CPT 47562     cedar_point     birchwood           1.52x
+  MS-DRG 775    cedar_point     birchwood           1.51x
+  CPT 36415     cedar_point     birchwood           1.49x
+  MS-DRG 392    cedar_point     birchwood           1.49x
+  MS-DRG 291    cedar_point     birchwood           1.47x
+  CPT 66984     cedar_point     birchwood           1.46x
+  MS-DRG 292    cedar_point     birchwood           1.46x
+  CPT 81001     cedar_point     birchwood           1.46x
+  CPT 80053     cedar_point     birchwood           1.46x
+  MS-DRG 460    cedar_point     birchwood           1.46x
+  CPT 43239     cedar_point     birchwood           1.45x
+  CPT 45378     cedar_point     birchwood           1.45x
+
+Shoppable services (illustrative)
+  Illustrative list of commonly shoppable codes, set in policy.toml. It is not the CMS list of 300 shoppable services.
+  Code              alder_valley       birchwood     cedar_point
+  CPT 99213               137.29          166.21               -
+  CPT 99214               200.67          224.18          161.38
+  CPT 99283               387.06          417.80          305.64
+  CPT 70450               523.47               -          425.87
+  CPT 71046                    -          110.94           80.91
+  CPT 73721               923.46        1,111.37          789.81
+  CPT 74177             1,087.59               -          890.06
+  CPT 76805               251.33          308.96               -
+  CPT 77067               207.95          240.55          175.04
+  CPT 80053                47.45           54.30           37.22
+  CPT 85025                28.84           34.29               -
+  CPT 93000                75.86           84.44           59.33
+  CPT 45378                    -        2,168.68        1,500.02
+  CPT 29881             4,745.11               -        3,775.65
+  CPT 47562             6,120.92        7,339.83        4,824.34
+  CPT 66984             3,321.99        3,983.78        2,723.51
+  CPT 27447                    -               -               -
+  MS-DRG 470           26,087.92       26,221.01       19,163.93
+  MS-DRG 775            6,990.38        8,863.81        5,888.26
+  MS-DRG 788           11,773.94       13,496.33        9,973.51
+  (median negotiated dollar rate; - means the code was not found)
+
+Flags (53; showing 12)
+  alder_valley  PT001-001  warning  header: required header field version is missing or empty
+  alder_valley  PT003-001  warning  line 305: item description is missing
+  alder_valley  PT004-001  error    line 148: no code for 'Colonoscopy, diagnostic'
+  alder_valley  PT005-001  error    line 52: code type 'CPTX' is not a recognized type
+  alder_valley  PT005-002  error    line 268: code 'J225Z' does not look like a HCPCS code
+  alder_valley  PT006-001  warning  line 28: gross charge is missing
+  alder_valley  PT007-001  warning  line 220: discounted cash price is missing
+  alder_valley  PT008-001  error    line 91: negotiated rate has no payer or plan name
+  alder_valley  PT008-002  error    line 175: negotiated rate has no payer or plan name
+  alder_valley  PT009-001  warning  line 355: a rate is given with no methodology
+  alder_valley  PT009-002  warning  line 374: methodology is a percentage but no percentage is given
+  alder_valley  PT010-001  warning  line 293: maximum 8.54 differs from the highest payer rate 17.09; minimum is above maximum

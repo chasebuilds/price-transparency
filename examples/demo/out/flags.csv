@@ -1,0 +1,54 @@
+file,flag_id,rule,severity,where,message
+alder_valley,PT001-001,PT001,warning,header,required header field version is missing or empty
+alder_valley,PT003-001,PT003,warning,line 305,item description is missing
+alder_valley,PT004-001,PT004,error,line 148,"no code for 'Colonoscopy, diagnostic'"
+alder_valley,PT005-001,PT005,error,line 52,code type 'CPTX' is not a recognized type
+alder_valley,PT005-002,PT005,error,line 268,code 'J225Z' does not look like a HCPCS code
+alder_valley,PT006-001,PT006,warning,line 28,gross charge is missing
+alder_valley,PT007-001,PT007,warning,line 220,discounted cash price is missing
+alder_valley,PT008-001,PT008,error,line 91,negotiated rate has no payer or plan name
+alder_valley,PT008-002,PT008,error,line 175,negotiated rate has no payer or plan name
+alder_valley,PT009-001,PT009,warning,line 355,a rate is given with no methodology
+alder_valley,PT009-002,PT009,warning,line 374,methodology is a percentage but no percentage is given
+alder_valley,PT010-001,PT010,warning,line 293,maximum 8.54 differs from the highest payer rate 17.09; minimum is above maximum
+alder_valley,PT010-002,PT010,warning,line 377,"minimum 3,020.53 differs from the lowest payer rate 6,041.06"
+alder_valley,PT011-001,PT011,error,line 41,negotiated dollar amount is zero or negative
+alder_valley,PT011-002,PT011,error,line 323,negotiated dollar amount is zero or negative
+alder_valley,PT012-001,PT012,error,line 285,same content as line 284
+alder_valley,PT012-002,PT012,error,line 435,same content as line 434
+alder_valley,PT013-001,PT013,warning,line 212,"Harborlight Insurance / PPO rate 17,026.50 vs code median 1,189.74 (robust z +13.6 on log price)"
+alder_valley,PT013-002,PT013,warning,line 421,"Evergreen Care / PPO rate 113,242.80 vs code median 5,793.03 (robust z +19.8 on log price)"
+alder_valley,PT015-001,PT015,warning,line 116,price text is not a number in: dollar
+birchwood,PT002-001,PT002,warning,header,attestation is missing or not affirmed
+birchwood,PT003-001,PT003,warning,line 20,item description is missing
+birchwood,PT004-001,PT004,error,line 23,"no code for 'Injection, dexamethasone sodium phosphate, 1 mg'"
+birchwood,PT005-001,PT005,error,line 9,code type 'CPTX' is not a recognized type
+birchwood,PT006-001,PT006,warning,line 11,gross charge is missing
+birchwood,PT007-001,PT007,warning,line 24,discounted cash price is missing
+birchwood,PT009-001,PT009,warning,line 4,methodology is a percentage but no percentage is given
+birchwood,PT009-002,PT009,warning,line 22,a rate is given with no methodology
+birchwood,PT010-001,PT010,warning,line 27,minimum 27.05 differs from the lowest payer rate 54.09
+birchwood,PT011-001,PT011,error,line 5,negotiated dollar amount is zero or negative
+birchwood,PT012-001,PT012,error,line 34,same content as line 33
+birchwood,PT013-001,PT013,warning,line 16,"Summit Mutual / PPO rate 32,904.75 vs code median 1,950.13 (robust z +14.4 on log price)"
+birchwood,PT013-002,PT013,warning,line 37,"Evergreen Care / HMO rate 124,160.70 vs code median 7,060.41 (robust z +15.1 on log price)"
+birchwood,PT014-001,PT014,warning,header,"column 'standard_charge|Summit Mutual|negotiated_dollar' does not parse to payer, plan and field"
+birchwood,PT014-002,PT014,warning,header,"column 'standard_charge|Evergreen Care|PPO|negotiated_rate' does not parse to payer, plan and field"
+birchwood,PT015-001,PT015,warning,line 21,price text is not a number in: dollar
+cedar_point,PT001-001,PT001,warning,header,required header field license_number is missing or empty
+cedar_point,PT003-001,PT003,warning,item 12 charge 1 payer 1,item description is missing
+cedar_point,PT004-001,PT004,error,item 10 charge 1 payer 1,no code for 'Complete blood count with differential'
+cedar_point,PT005-001,PT005,error,item 1 charge 1 payer 1,code type 'CPTX' is not a recognized type
+cedar_point,PT006-001,PT006,warning,item 25 charge 1 payer 1,gross charge is missing
+cedar_point,PT007-001,PT007,warning,item 17 charge 1 payer 1,discounted cash price is missing
+cedar_point,PT008-001,PT008,error,item 2 charge 1 payer 2,negotiated rate has no payer or plan name
+cedar_point,PT008-002,PT008,error,item 20 charge 1 payer 8,negotiated rate has no payer or plan name
+cedar_point,PT009-001,PT009,warning,item 6 charge 1 payer 7,methodology is a percentage but no percentage is given
+cedar_point,PT009-002,PT009,warning,item 14 charge 1 payer 7,a rate is given with no methodology
+cedar_point,PT010-001,PT010,warning,item 32 charge 1 payer 1,"minimum 1,887.17 differs from the lowest payer rate 3,774.35"
+cedar_point,PT011-001,PT011,error,item 7 charge 1 payer 3,negotiated dollar amount is zero or negative
+cedar_point,PT011-002,PT011,error,item 18 charge 1 payer 5,negotiated dollar amount is zero or negative
+cedar_point,PT012-001,PT012,error,item 26 charge 1 payer 7,same content as item 26 charge 1 payer 6
+cedar_point,PT013-001,PT013,warning,item 5 charge 1 payer 5,"Harborlight Insurance / PPO rate 1,081.95 vs code median 80.91 (robust z +11.1 on log price)"
+cedar_point,PT013-002,PT013,warning,item 15 charge 1 payer 5,"Harborlight Insurance / PPO rate 67,849.50 vs code median 4,824.34 (robust z +12.8 on log price)"
+cedar_point,PT015-001,PT015,warning,item 29 charge 1 payer 5,price text is not a number in: dollar

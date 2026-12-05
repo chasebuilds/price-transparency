@@ -1,0 +1,96 @@
+code_type,code,description,hospital,median_negotiated,discounted_cash,high_over_low,lowest_hospital,highest_hospital
+CPT,47562,Laparoscopic cholecystectomy,alder_valley,6120.92,5033.01,1.521,cedar_point,birchwood
+CPT,47562,Laparoscopic cholecystectomy,birchwood,7339.83,5723.67,1.521,cedar_point,birchwood
+CPT,47562,Laparoscopic cholecystectomy,cedar_point,4824.34,4345.69,1.521,cedar_point,birchwood
+MS-DRG,775,Vaginal delivery without complicating diagnoses,alder_valley,6990.38,5572.91,1.505,cedar_point,birchwood
+MS-DRG,775,Vaginal delivery without complicating diagnoses,birchwood,8863.81,7171.15,1.505,cedar_point,birchwood
+MS-DRG,775,Vaginal delivery without complicating diagnoses,cedar_point,5888.26,5057.3,1.505,cedar_point,birchwood
+CPT,36415,Collection of venous blood by venipuncture,alder_valley,11.85,9.32,1.492,cedar_point,birchwood
+CPT,36415,Collection of venous blood by venipuncture,birchwood,13.17,12.36,1.492,cedar_point,birchwood
+CPT,36415,Collection of venous blood by venipuncture,cedar_point,8.83,8.34,1.492,cedar_point,birchwood
+MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",alder_valley,5354.86,4359.34,1.488,cedar_point,birchwood
+MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",birchwood,6578.68,5444.76,1.488,cedar_point,birchwood
+MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",cedar_point,4421.61,3638.8,1.488,cedar_point,birchwood
+MS-DRG,291,Heart failure and shock with MCC,alder_valley,11887.38,11275.86,1.469,cedar_point,birchwood
+MS-DRG,291,Heart failure and shock with MCC,birchwood,14466.65,13158.39,1.469,cedar_point,birchwood
+MS-DRG,291,Heart failure and shock with MCC,cedar_point,9846.59,8367.87,1.469,cedar_point,birchwood
+CPT,66984,Cataract surgery with intraocular lens,alder_valley,3321.99,2691.96,1.463,cedar_point,birchwood
+CPT,66984,Cataract surgery with intraocular lens,birchwood,3983.78,3265.09,1.463,cedar_point,birchwood
+CPT,66984,Cataract surgery with intraocular lens,cedar_point,2723.51,2239.97,1.463,cedar_point,birchwood
+MS-DRG,292,Heart failure and shock with CC,alder_valley,7876.39,6642.63,1.461,cedar_point,birchwood
+MS-DRG,292,Heart failure and shock with CC,birchwood,9495.03,7048.79,1.461,cedar_point,birchwood
+MS-DRG,292,Heart failure and shock with CC,cedar_point,6499.51,5515.09,1.461,cedar_point,birchwood
+CPT,81001,"Urinalysis, automated, with microscopy",alder_valley,16.86,15.02,1.46,cedar_point,birchwood
+CPT,81001,"Urinalysis, automated, with microscopy",birchwood,20.69,16.15,1.46,cedar_point,birchwood
+CPT,81001,"Urinalysis, automated, with microscopy",cedar_point,14.17,11.52,1.46,cedar_point,birchwood
+CPT,80053,Comprehensive metabolic panel,alder_valley,47.45,34.44,1.459,cedar_point,birchwood
+CPT,80053,Comprehensive metabolic panel,birchwood,54.3,45.3,1.459,cedar_point,birchwood
+CPT,80053,Comprehensive metabolic panel,cedar_point,37.22,29.5,1.459,cedar_point,birchwood
+MS-DRG,460,Spinal fusion except cervical without MCC,alder_valley,37061.85,30804.28,1.458,cedar_point,birchwood
+MS-DRG,460,Spinal fusion except cervical without MCC,birchwood,43667.06,37479.13,1.458,cedar_point,birchwood
+MS-DRG,460,Spinal fusion except cervical without MCC,cedar_point,29940.28,25018.65,1.458,cedar_point,birchwood
+CPT,43239,Upper GI endoscopy with biopsy,alder_valley,1575.43,1312.07,1.446,cedar_point,birchwood
+CPT,43239,Upper GI endoscopy with biopsy,birchwood,1950.13,1551.08,1.446,cedar_point,birchwood
+CPT,43239,Upper GI endoscopy with biopsy,cedar_point,1348.63,1108.37,1.446,cedar_point,birchwood
+CPT,45378,"Colonoscopy, diagnostic",birchwood,2168.68,1777.55,1.446,cedar_point,birchwood
+CPT,45378,"Colonoscopy, diagnostic",cedar_point,1500.02,1186.33,1.446,cedar_point,birchwood
+CPT,64483,"Epidural injection, lumbar, with imaging",alder_valley,1189.74,992.8,1.434,cedar_point,birchwood
+CPT,64483,"Epidural injection, lumbar, with imaging",birchwood,1323.19,1155.86,1.434,cedar_point,birchwood
+CPT,64483,"Epidural injection, lumbar, with imaging",cedar_point,922.52,,1.434,cedar_point,birchwood
+HCPCS,G0008,Administration of influenza vaccine,alder_valley,34.61,28.33,1.429,cedar_point,birchwood
+HCPCS,G0008,Administration of influenza vaccine,birchwood,39.99,30.6,1.429,cedar_point,birchwood
+HCPCS,G0008,Administration of influenza vaccine,cedar_point,27.99,23.46,1.429,cedar_point,birchwood
+CPT,93000,"Electrocardiogram, routine, with interpretation",alder_valley,75.86,58.81,1.423,cedar_point,birchwood
+CPT,93000,"Electrocardiogram, routine, with interpretation",birchwood,84.44,70.02,1.423,cedar_point,birchwood
+CPT,93000,"Electrocardiogram, routine, with interpretation",cedar_point,59.33,53.4,1.423,cedar_point,birchwood
+CPT,73721,MRI lower extremity joint without contrast,alder_valley,923.46,791.19,1.407,cedar_point,birchwood
+CPT,73721,MRI lower extremity joint without contrast,birchwood,1111.37,987.04,1.407,cedar_point,birchwood
+CPT,73721,MRI lower extremity joint without contrast,cedar_point,789.81,716.59,1.407,cedar_point,birchwood
+MS-DRG,690,Kidney and urinary tract infections without MCC,alder_valley,5793.03,5002.12,1.405,cedar_point,birchwood
+MS-DRG,690,Kidney and urinary tract infections without MCC,birchwood,7060.41,5543.52,1.405,cedar_point,birchwood
+MS-DRG,690,Kidney and urinary tract infections without MCC,cedar_point,5024.69,3930.19,1.405,cedar_point,birchwood
+HCPCS,J2250,"Injection, midazolam, 1 mg",birchwood,5.63,,1.393,cedar_point,birchwood
+HCPCS,J2250,"Injection, midazolam, 1 mg",cedar_point,4.04,3.42,1.393,cedar_point,birchwood
+HCPCS,E0114,"Crutches, underarm, adjustable",alder_valley,53.51,42.44,1.389,cedar_point,birchwood
+HCPCS,E0114,"Crutches, underarm, adjustable",birchwood,60.75,49.77,1.389,cedar_point,birchwood
+HCPCS,E0114,"Crutches, underarm, adjustable",cedar_point,43.72,36.97,1.389,cedar_point,birchwood
+CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",alder_valley,200.67,174.46,1.389,cedar_point,birchwood
+CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",birchwood,224.18,188.81,1.389,cedar_point,birchwood
+CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",cedar_point,161.38,137.82,1.389,cedar_point,birchwood
+MS-DRG,871,Septicemia without mechanical ventilation with MCC,alder_valley,17655.71,13801.9,1.389,cedar_point,birchwood
+MS-DRG,871,Septicemia without mechanical ventilation with MCC,birchwood,19876.03,15316.38,1.389,cedar_point,birchwood
+MS-DRG,871,Septicemia without mechanical ventilation with MCC,cedar_point,14313.94,12180.54,1.389,cedar_point,birchwood
+CPT,77067,"Screening mammography, bilateral",alder_valley,207.95,166.29,1.374,cedar_point,birchwood
+CPT,77067,"Screening mammography, bilateral",birchwood,240.55,186.82,1.374,cedar_point,birchwood
+CPT,77067,"Screening mammography, bilateral",cedar_point,175.04,150.75,1.374,cedar_point,birchwood
+CPT,71046,"Chest X-ray, 2 views",birchwood,110.94,95.18,1.371,cedar_point,birchwood
+CPT,71046,"Chest X-ray, 2 views",cedar_point,80.91,62.54,1.371,cedar_point,birchwood
+MS-DRG,470,Major hip and knee joint replacement without MCC,alder_valley,26087.92,19220.74,1.368,cedar_point,birchwood
+MS-DRG,470,Major hip and knee joint replacement without MCC,birchwood,26221.01,22983.08,1.368,cedar_point,birchwood
+MS-DRG,470,Major hip and knee joint replacement without MCC,cedar_point,19163.93,16828.14,1.368,cedar_point,birchwood
+CPT,99283,"Emergency department visit, moderate severity",alder_valley,387.06,293.28,1.367,cedar_point,birchwood
+CPT,99283,"Emergency department visit, moderate severity",birchwood,417.8,348.03,1.367,cedar_point,birchwood
+CPT,99283,"Emergency department visit, moderate severity",cedar_point,305.64,251.85,1.367,cedar_point,birchwood
+MS-DRG,788,Cesarean section without sterilization without CC or MCC,alder_valley,11773.94,9261.0,1.353,cedar_point,birchwood
+MS-DRG,788,Cesarean section without sterilization without CC or MCC,birchwood,13496.33,11787.87,1.353,cedar_point,birchwood
+MS-DRG,788,Cesarean section without sterilization without CC or MCC,cedar_point,9973.51,8101.14,1.353,cedar_point,birchwood
+CPT,29881,Knee arthroscopy with meniscectomy,alder_valley,4745.11,3756.18,1.257,cedar_point,alder_valley
+CPT,29881,Knee arthroscopy with meniscectomy,cedar_point,3775.65,3376.69,1.257,cedar_point,alder_valley
+MS-DRG,194,Simple pneumonia and pleurisy with CC,alder_valley,7625.4,6245.28,1.241,alder_valley,birchwood
+MS-DRG,194,Simple pneumonia and pleurisy with CC,birchwood,9462.4,8003.95,1.241,alder_valley,birchwood
+CPT,76805,"Obstetric ultrasound, complete",alder_valley,251.33,195.52,1.229,alder_valley,birchwood
+CPT,76805,"Obstetric ultrasound, complete",birchwood,308.96,251.49,1.229,alder_valley,birchwood
+CPT,70450,CT head or brain without contrast,alder_valley,523.47,373.97,1.229,cedar_point,alder_valley
+CPT,70450,CT head or brain without contrast,cedar_point,425.87,322.53,1.229,cedar_point,alder_valley
+CPT,74177,CT abdomen and pelvis with contrast,alder_valley,1087.59,862.01,1.222,cedar_point,alder_valley
+CPT,74177,CT abdomen and pelvis with contrast,cedar_point,890.06,780.08,1.222,cedar_point,alder_valley
+HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",alder_valley,5.86,4.65,1.213,cedar_point,alder_valley
+HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",cedar_point,4.83,4.41,1.213,cedar_point,alder_valley
+CPT,99213,"Office or other outpatient visit, established patient, low complexity",alder_valley,137.29,110.81,1.211,alder_valley,birchwood
+CPT,99213,"Office or other outpatient visit, established patient, low complexity",birchwood,166.21,128.36,1.211,alder_valley,birchwood
+CPT,85025,Complete blood count with differential,alder_valley,28.84,22.48,1.189,alder_valley,birchwood
+CPT,85025,Complete blood count with differential,birchwood,34.29,28.9,1.189,alder_valley,birchwood
+HCPCS,A0425,"Ground ambulance mileage, per statute mile",alder_valley,14.59,11.08,1.1,alder_valley,birchwood
+HCPCS,A0425,"Ground ambulance mileage, per statute mile",birchwood,16.05,12.62,1.1,alder_valley,birchwood
+CPT,97110,"Therapeutic exercise, 15 minutes",alder_valley,72.3,,1.089,alder_valley,birchwood
+CPT,97110,"Therapeutic exercise, 15 minutes",birchwood,78.74,65.11,1.089,alder_valley,birchwood
