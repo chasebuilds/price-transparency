@@ -1,15 +1,35 @@
 # price-transparency
 
+[![ci](https://github.com/chasebuilds/price-transparency/actions/workflows/ci.yml/badge.svg)](https://github.com/chasebuilds/price-transparency/actions) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green)
+
 A hospital price transparency file validator and comparer for analysts. Point it at one or
 more hospital standard-charge files (CSV in the "tall" layout, CSV in the "wide" layout, or
 JSON) and it reads them into one model, flags rows that look wrong, and shows the price spread
 across payers for each code, cash price against the median negotiated rate, a comparison of
 hospitals on shared codes, and a shoppable-services view for a list of common codes.
 
+**Who it's for:** revenue cycle, pricing and compliance-adjacent analysts who need to read hospital standard-charge files, spot rows that need review, and compare prices across payers and hospitals.
+
 **All data in this repository is synthetic.** The three demo files come from a seeded
 generator in the repo. They describe no real hospital, payer or price, and no real hospital's
 file is stored here. To try it on a real public file, download that file yourself from the
 hospital's website and point the tool at it (see "Running it on a real file" below).
+
+![Overview of the price transparency report, light theme](docs/overview-light.png)
+
+![Flags table with rule filters, dark theme](docs/flags-dark.png)
+
+[Live example report](https://chasebuilds.github.io/price-transparency/example-report.html) (the committed demo, rendered from synthetic data).
+
+## What it answers
+
+Numbers below are from the committed synthetic demo.
+
+- How much data is in the files? 3 files, 1,041 rows read, 95 codes priced, 36 codes shared by more than one file.
+- Which rows need review? 53 flags, 20 of them errors (rules PT001 to PT015).
+- Where is the price spread within one code widest? MS-DRG 690 at Birchwood: 23.74x between the lowest and highest negotiated dollar rate (a flagged outlier, PT013).
+- How do hospitals compare on a shared code? Laparoscopic cholecystectomy (CPT 47562), median negotiated rate 7,339.83 at Birchwood vs 4,824.34 at Cedar Point, 1.52x.
+- How does cash compare with negotiated rates? At Alder Valley the discounted cash price for CPT 80053 is 0.73x the median negotiated rate.
 
 - Stdlib only at runtime (Python 3.11+). No numpy, no pandas.
 - Outputs: text, JSON, CSV, and a self-contained HTML report (no CDN, no external assets).
