@@ -1,39 +1,54 @@
 {
-  "note": "Synthetic data only. Flags are for review. The layout is modeled on the CMS hospital price transparency template; this tool does not certify CMS compliance.",
+  "note": "Synthetic data only. Flags are for review. Layouts follow the CMS hospital price transparency templates V3.0.0 and V2.x; this tool does not certify CMS compliance.",
   "shoppable_note": "Illustrative list of commonly shoppable codes, set in policy.toml. It is not the CMS list of 300 shoppable services.",
   "hospitals": [
     {
       "file": "alder_valley",
       "name": "Alder Valley Medical Center (fictional)",
       "format": "csv-tall",
+      "template": "v3",
       "rows_read": 434,
       "rows_used": 392,
       "codes_priced": 33,
-      "flags": 20,
+      "flags": 24,
       "errors": 9,
-      "warnings": 11
+      "warnings": 15
     },
     {
       "file": "birchwood",
       "name": "Birchwood Regional Hospital (fictional)",
       "format": "csv-wide",
+      "template": "v3",
       "rows_read": 350,
       "rows_used": 319,
       "codes_priced": 32,
-      "flags": 16,
+      "flags": 20,
       "errors": 4,
-      "warnings": 12
+      "warnings": 16
     },
     {
       "file": "cedar_point",
       "name": "Cedar Point Community Hospital (fictional)",
       "format": "json",
+      "template": "v3",
       "rows_read": 257,
       "rows_used": 236,
       "codes_priced": 30,
-      "flags": 17,
+      "flags": 22,
       "errors": 7,
-      "warnings": 10
+      "warnings": 15
+    },
+    {
+      "file": "dogwood_hollow",
+      "name": "Dogwood Hollow Hospital (fictional)",
+      "format": "csv-tall",
+      "template": "v2",
+      "rows_read": 193,
+      "rows_used": 185,
+      "codes_priced": 31,
+      "flags": 14,
+      "errors": 3,
+      "warnings": 11
     }
   ],
   "rules": {
@@ -111,24 +126,66 @@
       "title": "Price text is not a number",
       "severity": "warning",
       "effect": "none"
+    },
+    "PT016": {
+      "title": "Drug item missing unit or type of measurement",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT017": {
+      "title": "Allowed amount data missing for a rate",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT018": {
+      "title": "Allowed-amount percentiles out of order",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT019": {
+      "title": "Count of allowed amounts has an invalid value",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT020": {
+      "title": "Type 2 NPI is not 10 digits",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT021": {
+      "title": "Last updated date is not a valid date",
+      "severity": "warning",
+      "effect": "none"
+    },
+    "PT022": {
+      "title": "Minimum or maximum missing although dollar rates are given",
+      "severity": "warning",
+      "effect": "none"
     }
   },
   "flag_counts": {
     "PT001": 2,
-    "PT002": 1,
-    "PT003": 3,
+    "PT002": 2,
+    "PT003": 4,
     "PT004": 3,
-    "PT005": 4,
-    "PT006": 3,
-    "PT007": 3,
+    "PT005": 5,
+    "PT006": 4,
+    "PT007": 4,
     "PT008": 4,
-    "PT009": 6,
-    "PT010": 4,
-    "PT011": 5,
-    "PT012": 4,
-    "PT013": 6,
+    "PT009": 7,
+    "PT010": 5,
+    "PT011": 6,
+    "PT012": 5,
+    "PT013": 7,
     "PT014": 2,
-    "PT015": 3
+    "PT015": 4,
+    "PT016": 3,
+    "PT017": 4,
+    "PT018": 2,
+    "PT019": 2,
+    "PT020": 1,
+    "PT021": 1,
+    "PT022": 3
   },
   "flags": [
     {
@@ -144,7 +201,7 @@
       "rule": "PT003",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 305",
+      "where": "line 208",
       "message": "item description is missing"
     },
     {
@@ -152,31 +209,31 @@
       "rule": "PT004",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 148",
-      "message": "no code for 'Colonoscopy, diagnostic'"
+      "where": "line 40",
+      "message": "no code for 'CT head or brain without contrast'"
     },
     {
       "id": "PT005-001",
       "rule": "PT005",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 52",
-      "message": "code type 'CPTX' is not a recognized type"
+      "where": "line 136",
+      "message": "code '9300Z' does not look like a CPT code"
     },
     {
       "id": "PT005-002",
       "rule": "PT005",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 268",
-      "message": "code 'J225Z' does not look like a HCPCS code"
+      "where": "line 426",
+      "message": "code type 'MS-DRGX' is not a recognized type"
     },
     {
       "id": "PT006-001",
       "rule": "PT006",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 28",
+      "where": "line 64",
       "message": "gross charge is missing"
     },
     {
@@ -184,7 +241,7 @@
       "rule": "PT007",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 220",
+      "where": "line 28",
       "message": "discounted cash price is missing"
     },
     {
@@ -192,7 +249,7 @@
       "rule": "PT008",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 91",
+      "where": "line 10",
       "message": "negotiated rate has no payer or plan name"
     },
     {
@@ -200,7 +257,7 @@
       "rule": "PT008",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 175",
+      "where": "line 84",
       "message": "negotiated rate has no payer or plan name"
     },
     {
@@ -208,7 +265,7 @@
       "rule": "PT009",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 355",
+      "where": "line 234",
       "message": "a rate is given with no methodology"
     },
     {
@@ -216,7 +273,7 @@
       "rule": "PT009",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 374",
+      "where": "line 382",
       "message": "methodology is a percentage but no percentage is given"
     },
     {
@@ -224,23 +281,23 @@
       "rule": "PT010",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 293",
-      "message": "maximum 8.54 differs from the highest payer rate 17.09; minimum is above maximum"
+      "where": "line 148",
+      "message": "maximum 1,141.93 differs from the highest payer rate 2,283.86; minimum is above maximum"
     },
     {
       "id": "PT010-002",
       "rule": "PT010",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 377",
-      "message": "minimum 3,020.53 differs from the lowest payer rate 6,041.06"
+      "where": "line 390",
+      "message": "minimum 4,450.20 differs from the lowest payer rate 8,900.41"
     },
     {
       "id": "PT011-001",
       "rule": "PT011",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 41",
+      "where": "line 106",
       "message": "negotiated dollar amount is zero or negative"
     },
     {
@@ -248,7 +305,7 @@
       "rule": "PT011",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 323",
+      "where": "line 423",
       "message": "negotiated dollar amount is zero or negative"
     },
     {
@@ -256,40 +313,72 @@
       "rule": "PT012",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 285",
-      "message": "same content as line 284"
+      "where": "line 312",
+      "message": "same content as line 311"
     },
     {
       "id": "PT012-002",
       "rule": "PT012",
       "severity": "error",
       "file": "alder_valley",
-      "where": "line 435",
-      "message": "same content as line 434"
+      "where": "line 341",
+      "message": "same content as line 340"
     },
     {
       "id": "PT013-001",
       "rule": "PT013",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 212",
-      "message": "Harborlight Insurance / PPO rate 17,026.50 vs code median 1,189.74 (robust z +13.6 on log price)"
+      "where": "line 244",
+      "message": "Northwind Health Plans / PPO rate 258.00 vs code median 18.94 (robust z +14.3 on log price)"
     },
     {
       "id": "PT013-002",
       "rule": "PT013",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 421",
-      "message": "Evergreen Care / PPO rate 113,242.80 vs code median 5,793.03 (robust z +19.8 on log price)"
+      "where": "line 317",
+      "message": "Northwind Health Plans / PPO rate 387,669.15 vs code median 24,122.05 (robust z +18.7 on log price)"
     },
     {
       "id": "PT015-001",
       "rule": "PT015",
       "severity": "warning",
       "file": "alder_valley",
-      "where": "line 116",
+      "where": "line 283",
       "message": "price text is not a number in: dollar"
+    },
+    {
+      "id": "PT016-001",
+      "rule": "PT016",
+      "severity": "warning",
+      "file": "alder_valley",
+      "where": "line 268",
+      "message": "drug type of measurement is missing"
+    },
+    {
+      "id": "PT017-001",
+      "rule": "PT017",
+      "severity": "warning",
+      "file": "alder_valley",
+      "where": "line 126",
+      "message": "a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
+    },
+    {
+      "id": "PT018-001",
+      "rule": "PT018",
+      "severity": "warning",
+      "file": "alder_valley",
+      "where": "line 189",
+      "message": "10th percentile 6,461.69, median 5,384.74 and 90th percentile 4,577.03 are not in order"
+    },
+    {
+      "id": "PT022-001",
+      "rule": "PT022",
+      "severity": "warning",
+      "file": "alder_valley",
+      "where": "line 16",
+      "message": "payer dollar rates are given but the minimum is missing"
     },
     {
       "id": "PT002-001",
@@ -304,7 +393,7 @@
       "rule": "PT003",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 20",
+      "where": "line 10",
       "message": "item description is missing"
     },
     {
@@ -312,23 +401,23 @@
       "rule": "PT004",
       "severity": "error",
       "file": "birchwood",
-      "where": "line 23",
-      "message": "no code for 'Injection, dexamethasone sodium phosphate, 1 mg'"
+      "where": "line 35",
+      "message": "no code for 'Cesarean section without sterilization without CC or MCC'"
     },
     {
       "id": "PT005-001",
       "rule": "PT005",
       "severity": "error",
       "file": "birchwood",
-      "where": "line 9",
-      "message": "code type 'CPTX' is not a recognized type"
+      "where": "line 29",
+      "message": "code type 'MS-DRGX' is not a recognized type"
     },
     {
       "id": "PT006-001",
       "rule": "PT006",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 11",
+      "where": "line 31",
       "message": "gross charge is missing"
     },
     {
@@ -336,7 +425,7 @@
       "rule": "PT007",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 24",
+      "where": "line 17",
       "message": "discounted cash price is missing"
     },
     {
@@ -344,31 +433,31 @@
       "rule": "PT009",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 4",
-      "message": "methodology is a percentage but no percentage is given"
+      "where": "line 28",
+      "message": "a rate is given with no methodology"
     },
     {
       "id": "PT009-002",
       "rule": "PT009",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 22",
-      "message": "a rate is given with no methodology"
+      "where": "line 36",
+      "message": "methodology is a percentage but no percentage is given"
     },
     {
       "id": "PT010-001",
       "rule": "PT010",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 27",
-      "message": "minimum 27.05 differs from the lowest payer rate 54.09"
+      "where": "line 9",
+      "message": "minimum 534.81 differs from the lowest payer rate 1,069.62"
     },
     {
       "id": "PT011-001",
       "rule": "PT011",
       "severity": "error",
       "file": "birchwood",
-      "where": "line 5",
+      "where": "line 22",
       "message": "negotiated dollar amount is zero or negative"
     },
     {
@@ -376,24 +465,24 @@
       "rule": "PT012",
       "severity": "error",
       "file": "birchwood",
-      "where": "line 34",
-      "message": "same content as line 33"
+      "where": "line 26",
+      "message": "same content as line 25"
     },
     {
       "id": "PT013-001",
       "rule": "PT013",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 16",
-      "message": "Summit Mutual / PPO rate 32,904.75 vs code median 1,950.13 (robust z +14.4 on log price)"
+      "where": "line 13",
+      "message": "Prairie Health Alliance / PPO rate 450.45 vs code median 34.49 (robust z +17.3 on log price)"
     },
     {
       "id": "PT013-002",
       "rule": "PT013",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 37",
-      "message": "Evergreen Care / HMO rate 124,160.70 vs code median 7,060.41 (robust z +15.1 on log price)"
+      "where": "line 19",
+      "message": "Prairie Health Alliance / PPO rate 17,357.70 vs code median 1,445.85 (robust z +13.9 on log price)"
     },
     {
       "id": "PT014-001",
@@ -416,8 +505,40 @@
       "rule": "PT015",
       "severity": "warning",
       "file": "birchwood",
-      "where": "line 21",
+      "where": "line 7",
       "message": "price text is not a number in: dollar"
+    },
+    {
+      "id": "PT017-001",
+      "rule": "PT017",
+      "severity": "warning",
+      "file": "birchwood",
+      "where": "line 34",
+      "message": "a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
+    },
+    {
+      "id": "PT018-001",
+      "rule": "PT018",
+      "severity": "warning",
+      "file": "birchwood",
+      "where": "line 18",
+      "message": "10th percentile 3,969.79, median 3,308.16 and 90th percentile 2,811.94 are not in order"
+    },
+    {
+      "id": "PT019-001",
+      "rule": "PT019",
+      "severity": "warning",
+      "file": "birchwood",
+      "where": "line 5",
+      "message": "count '1,250' must be 0, 1 through 10, or a whole number of 11 or more with no separators"
+    },
+    {
+      "id": "PT020-001",
+      "rule": "PT020",
+      "severity": "warning",
+      "file": "birchwood",
+      "where": "header",
+      "message": "type_2_npi '99900001' is not 10 digits"
     },
     {
       "id": "PT001-001",
@@ -425,14 +546,22 @@
       "severity": "warning",
       "file": "cedar_point",
       "where": "header",
-      "message": "required header field license_number is missing or empty"
+      "message": "license state is missing or not a two-letter state code (the header should read license_number|STATE)"
+    },
+    {
+      "id": "PT002-001",
+      "rule": "PT002",
+      "severity": "warning",
+      "file": "cedar_point",
+      "where": "header",
+      "message": "attester name is missing"
     },
     {
       "id": "PT003-001",
       "rule": "PT003",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 12 charge 1 payer 1",
+      "where": "item 9 charge 1 payer 1",
       "message": "item description is missing"
     },
     {
@@ -440,15 +569,15 @@
       "rule": "PT004",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 10 charge 1 payer 1",
-      "message": "no code for 'Complete blood count with differential'"
+      "where": "item 11 charge 1 payer 1",
+      "message": "no code for 'Electrocardiogram, routine, with interpretation'"
     },
     {
       "id": "PT005-001",
       "rule": "PT005",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 1 charge 1 payer 1",
+      "where": "item 18 charge 1 payer 1",
       "message": "code type 'CPTX' is not a recognized type"
     },
     {
@@ -456,7 +585,7 @@
       "rule": "PT006",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 25 charge 1 payer 1",
+      "where": "item 27 charge 1 payer 1",
       "message": "gross charge is missing"
     },
     {
@@ -464,7 +593,7 @@
       "rule": "PT007",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 17 charge 1 payer 1",
+      "where": "item 13 charge 1 payer 1",
       "message": "discounted cash price is missing"
     },
     {
@@ -472,7 +601,7 @@
       "rule": "PT008",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 2 charge 1 payer 2",
+      "where": "item 4 charge 1 payer 2",
       "message": "negotiated rate has no payer or plan name"
     },
     {
@@ -480,7 +609,7 @@
       "rule": "PT008",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 20 charge 1 payer 8",
+      "where": "item 14 charge 1 payer 1",
       "message": "negotiated rate has no payer or plan name"
     },
     {
@@ -488,31 +617,31 @@
       "rule": "PT009",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 6 charge 1 payer 7",
-      "message": "methodology is a percentage but no percentage is given"
+      "where": "item 22 charge 1 payer 8",
+      "message": "a rate is given with no methodology"
     },
     {
       "id": "PT009-002",
       "rule": "PT009",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 14 charge 1 payer 7",
-      "message": "a rate is given with no methodology"
+      "where": "item 28 charge 1 payer 2",
+      "message": "methodology is a percentage but no percentage is given"
     },
     {
       "id": "PT010-001",
       "rule": "PT010",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 32 charge 1 payer 1",
-      "message": "minimum 1,887.17 differs from the lowest payer rate 3,774.35"
+      "where": "item 19 charge 1 payer 1",
+      "message": "minimum 6.45 differs from the lowest payer rate 12.89"
     },
     {
       "id": "PT011-001",
       "rule": "PT011",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 7 charge 1 payer 3",
+      "where": "item 2 charge 1 payer 3",
       "message": "negotiated dollar amount is zero or negative"
     },
     {
@@ -520,7 +649,7 @@
       "rule": "PT011",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 18 charge 1 payer 5",
+      "where": "item 29 charge 1 payer 2",
       "message": "negotiated dollar amount is zero or negative"
     },
     {
@@ -528,32 +657,176 @@
       "rule": "PT012",
       "severity": "error",
       "file": "cedar_point",
-      "where": "item 26 charge 1 payer 7",
-      "message": "same content as item 26 charge 1 payer 6"
+      "where": "item 17 charge 1 payer 6",
+      "message": "same content as item 17 charge 1 payer 5"
     },
     {
       "id": "PT013-001",
       "rule": "PT013",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 5 charge 1 payer 5",
-      "message": "Harborlight Insurance / PPO rate 1,081.95 vs code median 80.91 (robust z +11.1 on log price)"
+      "where": "item 1 charge 1 payer 2",
+      "message": "Northwind Health Plans / HMO rate 1,677.15 vs code median 114.55 (robust z +13.5 on log price)"
     },
     {
       "id": "PT013-002",
       "rule": "PT013",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 15 charge 1 payer 5",
-      "message": "Harborlight Insurance / PPO rate 67,849.50 vs code median 4,824.34 (robust z +12.8 on log price)"
+      "where": "item 16 charge 1 payer 1",
+      "message": "Northwind Health Plans / PPO rate 43,087.35 vs code median 2,727.87 (robust z +12.0 on log price)"
     },
     {
       "id": "PT015-001",
       "rule": "PT015",
       "severity": "warning",
       "file": "cedar_point",
-      "where": "item 29 charge 1 payer 5",
+      "where": "item 26 charge 1 payer 1",
       "message": "price text is not a number in: dollar"
+    },
+    {
+      "id": "PT016-001",
+      "rule": "PT016",
+      "severity": "warning",
+      "file": "cedar_point",
+      "where": "item 21 charge 1 payer 1",
+      "message": "drug type of measurement is missing"
+    },
+    {
+      "id": "PT017-001",
+      "rule": "PT017",
+      "severity": "warning",
+      "file": "cedar_point",
+      "where": "item 3 charge 1 payer 4",
+      "message": "a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
+    },
+    {
+      "id": "PT019-001",
+      "rule": "PT019",
+      "severity": "warning",
+      "file": "cedar_point",
+      "where": "item 6 charge 1 payer 6",
+      "message": "count '1,250' must be 0, 1 through 10, or a whole number of 11 or more with no separators"
+    },
+    {
+      "id": "PT022-001",
+      "rule": "PT022",
+      "severity": "warning",
+      "file": "cedar_point",
+      "where": "item 25 charge 1 payer 1",
+      "message": "payer dollar rates are given but the minimum is missing"
+    },
+    {
+      "id": "PT003-001",
+      "rule": "PT003",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 22",
+      "message": "item description is missing"
+    },
+    {
+      "id": "PT005-001",
+      "rule": "PT005",
+      "severity": "error",
+      "file": "dogwood_hollow",
+      "where": "line 161",
+      "message": "code type 'MS-DRGX' is not a recognized type"
+    },
+    {
+      "id": "PT006-001",
+      "rule": "PT006",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 88",
+      "message": "gross charge is missing"
+    },
+    {
+      "id": "PT007-001",
+      "rule": "PT007",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 130",
+      "message": "discounted cash price is missing"
+    },
+    {
+      "id": "PT009-001",
+      "rule": "PT009",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 94",
+      "message": "a rate is given with no methodology"
+    },
+    {
+      "id": "PT010-001",
+      "rule": "PT010",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 70",
+      "message": "minimum 762.16 differs from the lowest payer rate 1,524.32"
+    },
+    {
+      "id": "PT011-001",
+      "rule": "PT011",
+      "severity": "error",
+      "file": "dogwood_hollow",
+      "where": "line 144",
+      "message": "negotiated dollar amount is zero or negative"
+    },
+    {
+      "id": "PT012-001",
+      "rule": "PT012",
+      "severity": "error",
+      "file": "dogwood_hollow",
+      "where": "line 152",
+      "message": "same content as line 151"
+    },
+    {
+      "id": "PT013-001",
+      "rule": "PT013",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 18",
+      "message": "Summit Mutual / PPO rate 7,672.35 vs code median 368.36 (robust z +20.5 on log price)"
+    },
+    {
+      "id": "PT015-001",
+      "rule": "PT015",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 167",
+      "message": "price text is not a number in: dollar"
+    },
+    {
+      "id": "PT016-001",
+      "rule": "PT016",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 118",
+      "message": "drug type of measurement is missing"
+    },
+    {
+      "id": "PT017-001",
+      "rule": "PT017",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 139",
+      "message": "a percentage or algorithm rate has no estimated_amount"
+    },
+    {
+      "id": "PT021-001",
+      "rule": "PT021",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "header",
+      "message": "last_updated_on '2026-13-02' is not YYYY-MM-DD (M/D/YYYY is also accepted)"
+    },
+    {
+      "id": "PT022-001",
+      "rule": "PT022",
+      "severity": "warning",
+      "file": "dogwood_hollow",
+      "where": "line 124",
+      "message": "payer dollar rates are given but the minimum is missing"
     }
   ],
   "spread": [
@@ -562,18 +835,18 @@
       "code_type": "CPT",
       "code": "29881",
       "description": "Knee arthroscopy with meniscectomy",
-      "rates": 11,
-      "payer_plans": 11,
-      "min": 3746.57,
-      "q1": 4342.85,
-      "median": 4745.11,
-      "q3": 5202.42,
-      "max": 5666.96,
-      "iqr": 859.58,
-      "max_over_min": 1.513,
-      "gross": 9869.37,
-      "discounted_cash": 3756.18,
-      "cash_vs_median": 0.792
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 3694.04,
+      "q1": 4021.06,
+      "median": 4553.19,
+      "q3": 5029.61,
+      "max": 5852.16,
+      "iqr": 1008.55,
+      "max_over_min": 1.584,
+      "gross": 9440.19,
+      "discounted_cash": 3779.46,
+      "cash_vs_median": 0.83
     },
     {
       "hospital": "alder_valley",
@@ -582,16 +855,16 @@
       "description": "Collection of venous blood by venipuncture",
       "rates": 12,
       "payer_plans": 12,
-      "min": 9.65,
-      "q1": 10.48,
-      "median": 11.85,
-      "q3": 12.96,
-      "max": 13.88,
-      "iqr": 2.48,
-      "max_over_min": 1.438,
-      "gross": 23.9,
-      "discounted_cash": 9.32,
-      "cash_vs_median": 0.786
+      "min": 9.55,
+      "q1": 10.5,
+      "median": 12.33,
+      "q3": 13.04,
+      "max": 14.51,
+      "iqr": 2.55,
+      "max_over_min": 1.519,
+      "gross": 23.67,
+      "discounted_cash": 9.91,
+      "cash_vs_median": 0.804
     },
     {
       "hospital": "alder_valley",
@@ -600,16 +873,34 @@
       "description": "Upper GI endoscopy with biopsy",
       "rates": 12,
       "payer_plans": 12,
-      "min": 1291.44,
-      "q1": 1505.68,
-      "median": 1575.43,
-      "q3": 1837.9,
-      "max": 1933.88,
-      "iqr": 332.23,
-      "max_over_min": 1.497,
-      "gross": 3279.03,
-      "discounted_cash": 1312.07,
-      "cash_vs_median": 0.833
+      "min": 1187.14,
+      "q1": 1445.87,
+      "median": 1639.82,
+      "q3": 1743.47,
+      "max": 1927.22,
+      "iqr": 297.6,
+      "max_over_min": 1.623,
+      "gross": 3171.78,
+      "discounted_cash": 1359.04,
+      "cash_vs_median": 0.829
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "45378",
+      "description": "Colonoscopy, diagnostic",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 1415.33,
+      "q1": 1594.51,
+      "median": 1840.03,
+      "q3": 1957.57,
+      "max": 2283.86,
+      "iqr": 363.06,
+      "max_over_min": 1.614,
+      "gross": 3626.67,
+      "discounted_cash": 1350.55,
+      "cash_vs_median": 0.734
     },
     {
       "hospital": "alder_valley",
@@ -618,268 +909,250 @@
       "description": "Laparoscopic cholecystectomy",
       "rates": 12,
       "payer_plans": 12,
-      "min": 4897.5,
-      "q1": 5514.99,
-      "median": 6120.92,
-      "q3": 6373.11,
-      "max": 7896.79,
-      "iqr": 858.12,
-      "max_over_min": 1.612,
-      "gross": 12203.29,
-      "discounted_cash": 5033.01,
-      "cash_vs_median": 0.822
+      "min": 4895.16,
+      "q1": 5553.36,
+      "median": 6331.2,
+      "q3": 6570.41,
+      "max": 7159.17,
+      "iqr": 1017.05,
+      "max_over_min": 1.462,
+      "gross": 12027.17,
+      "discounted_cash": 4819.0,
+      "cash_vs_median": 0.761
     },
     {
       "hospital": "alder_valley",
       "code_type": "CPT",
       "code": "64483",
-      "description": "Epidural injection, lumbar, with imaging",
+      "description": "",
       "rates": 12,
       "payer_plans": 12,
-      "min": 892.1,
-      "q1": 1053.01,
-      "median": 1189.74,
-      "q3": 1372.63,
-      "max": 17026.5,
-      "iqr": 319.62,
-      "max_over_min": 19.086,
-      "gross": 2309.71,
-      "discounted_cash": 992.8,
-      "cash_vs_median": 0.834
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "66984",
-      "description": "Cataract surgery with intraocular lens",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 2658.72,
-      "q1": 2885.6,
-      "median": 3321.99,
-      "q3": 3451.25,
-      "max": 4183.04,
-      "iqr": 565.65,
-      "max_over_min": 1.573,
-      "gross": 6817.62,
-      "discounted_cash": 2691.96,
-      "cash_vs_median": 0.81
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "70450",
-      "description": "CT head or brain without contrast",
-      "rates": 11,
-      "payer_plans": 11,
-      "min": 411.68,
-      "q1": 452.81,
-      "median": 523.47,
-      "q3": 570.8,
-      "max": 614.68,
-      "iqr": 117.99,
-      "max_over_min": 1.493,
-      "gross": 1046.93,
-      "discounted_cash": 373.97,
-      "cash_vs_median": 0.714
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "73721",
-      "description": "MRI lower extremity joint without contrast",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 730.07,
-      "q1": 853.47,
-      "median": 923.46,
-      "q3": 1068.67,
-      "max": 1181.21,
-      "iqr": 215.2,
-      "max_over_min": 1.618,
-      "gross": 1862.41,
-      "discounted_cash": 791.19,
-      "cash_vs_median": 0.857
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "74177",
-      "description": "CT abdomen and pelvis with contrast",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 882.96,
-      "q1": 944.49,
-      "median": 1087.59,
-      "q3": 1103.35,
-      "max": 1275.37,
-      "iqr": 158.87,
-      "max_over_min": 1.444,
-      "gross": 2161.24,
-      "discounted_cash": 862.01,
-      "cash_vs_median": 0.793
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "76805",
-      "description": "Obstetric ultrasound, complete",
-      "rates": 11,
-      "payer_plans": 11,
-      "min": 208.46,
-      "q1": 226.99,
-      "median": 251.33,
-      "q3": 275.11,
-      "max": 334.48,
-      "iqr": 48.12,
-      "max_over_min": 1.605,
-      "gross": 520.37,
-      "discounted_cash": 195.52,
-      "cash_vs_median": 0.778
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "77067",
-      "description": "Screening mammography, bilateral",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 162.87,
-      "q1": 193.11,
-      "median": 207.95,
-      "q3": 229.69,
-      "max": 258.32,
-      "iqr": 36.57,
-      "max_over_min": 1.586,
-      "gross": 417.46,
-      "discounted_cash": 166.29,
-      "cash_vs_median": 0.8
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "80053",
-      "description": "Comprehensive metabolic panel",
-      "rates": 11,
-      "payer_plans": 11,
-      "min": 34.82,
-      "q1": 39.7,
-      "median": 47.45,
-      "q3": 48.73,
-      "max": 58.88,
-      "iqr": 9.03,
-      "max_over_min": 1.691,
-      "gross": 91.34,
-      "discounted_cash": 34.44,
-      "cash_vs_median": 0.726
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "81001",
-      "description": "Urinalysis, automated, with microscopy",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 13.47,
-      "q1": 16.63,
-      "median": 16.86,
-      "q3": 19.42,
-      "max": 22.82,
-      "iqr": 2.79,
-      "max_over_min": 1.694,
-      "gross": 36.86,
-      "discounted_cash": 15.02,
-      "cash_vs_median": 0.891
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "85025",
-      "description": "Complete blood count with differential",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 24.9,
-      "q1": 26.73,
-      "median": 28.84,
-      "q3": 33.34,
-      "max": 36.64,
-      "iqr": 6.62,
-      "max_over_min": 1.471,
-      "gross": 58.72,
-      "discounted_cash": 22.48,
-      "cash_vs_median": 0.779
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "93000",
-      "description": "Electrocardiogram, routine, with interpretation",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 54.8,
-      "q1": 67.48,
-      "median": 75.86,
-      "q3": 81.88,
-      "max": 91.75,
-      "iqr": 14.4,
-      "max_over_min": 1.674,
-      "gross": 150.13,
-      "discounted_cash": 58.81,
-      "cash_vs_median": 0.775
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "97110",
-      "description": "Therapeutic exercise, 15 minutes",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 55.86,
-      "q1": 67.14,
-      "median": 72.3,
-      "q3": 76.63,
-      "max": 88.37,
-      "iqr": 9.48,
-      "max_over_min": 1.582,
-      "gross": 144.52,
-      "discounted_cash": "",
-      "cash_vs_median": ""
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "CPT",
-      "code": "99213",
-      "description": "Office or other outpatient visit, established patient, low complexity",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 116.37,
-      "q1": 120.59,
-      "median": 137.29,
-      "q3": 151.69,
-      "max": 169.23,
-      "iqr": 31.09,
-      "max_over_min": 1.454,
-      "gross": 278.24,
-      "discounted_cash": 110.81,
+      "min": 923.37,
+      "q1": 995.88,
+      "median": 1130.13,
+      "q3": 1209.0,
+      "max": 1365.43,
+      "iqr": 213.12,
+      "max_over_min": 1.479,
+      "gross": 2300.21,
+      "discounted_cash": 911.94,
       "cash_vs_median": 0.807
     },
     {
       "hospital": "alder_valley",
       "code_type": "CPT",
+      "code": "66984",
+      "description": "Cataract surgery with intraocular lens",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 2595.8,
+      "q1": 3014.24,
+      "median": 3201.18,
+      "q3": 3511.7,
+      "max": 3756.8,
+      "iqr": 497.46,
+      "max_over_min": 1.447,
+      "gross": 6851.3,
+      "discounted_cash": 2519.48,
+      "cash_vs_median": 0.787
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "71046",
+      "description": "Chest X-ray, 2 views",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 74.1,
+      "q1": 79.02,
+      "median": 88.02,
+      "q3": 100.22,
+      "max": 109.56,
+      "iqr": 21.2,
+      "max_over_min": 1.479,
+      "gross": 194.25,
+      "discounted_cash": 76.25,
+      "cash_vs_median": 0.866
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "73721",
+      "description": "MRI lower extremity joint without contrast",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 778.55,
+      "q1": 871.88,
+      "median": 953.93,
+      "q3": 1003.15,
+      "max": 1255.45,
+      "iqr": 131.27,
+      "max_over_min": 1.613,
+      "gross": "",
+      "discounted_cash": 757.5,
+      "cash_vs_median": 0.794
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "74177",
+      "description": "CT abdomen and pelvis with contrast",
+      "rates": 11,
+      "payer_plans": 11,
+      "min": 803.64,
+      "q1": 988.7,
+      "median": 1040.78,
+      "q3": 1184.51,
+      "max": 1327.99,
+      "iqr": 195.8,
+      "max_over_min": 1.652,
+      "gross": 2211.42,
+      "discounted_cash": 852.46,
+      "cash_vs_median": 0.819
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "76805",
+      "description": "Obstetric ultrasound, complete",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 220.02,
+      "q1": 236.86,
+      "median": 268.66,
+      "q3": 273.65,
+      "max": 328.09,
+      "iqr": 36.79,
+      "max_over_min": 1.491,
+      "gross": 521.2,
+      "discounted_cash": 196.75,
+      "cash_vs_median": 0.732
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "77067",
+      "description": "Screening mammography, bilateral",
+      "rates": 11,
+      "payer_plans": 11,
+      "min": 159.36,
+      "q1": 189.97,
+      "median": 219.87,
+      "q3": 229.24,
+      "max": 268.29,
+      "iqr": 39.27,
+      "max_over_min": 1.684,
+      "gross": 422.82,
+      "discounted_cash": 164.8,
+      "cash_vs_median": 0.75
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "80053",
+      "description": "Comprehensive metabolic panel",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 34.57,
+      "q1": 40.22,
+      "median": 44.59,
+      "q3": 46.61,
+      "max": 49.23,
+      "iqr": 6.39,
+      "max_over_min": 1.424,
+      "gross": 90.27,
+      "discounted_cash": 33.25,
+      "cash_vs_median": 0.746
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "81001",
+      "description": "Urinalysis, automated, with microscopy",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 13.31,
+      "q1": 16.25,
+      "median": 18.94,
+      "q3": 20.16,
+      "max": 258.0,
+      "iqr": 3.91,
+      "max_over_min": 19.384,
+      "gross": 37.11,
+      "discounted_cash": 15.19,
+      "cash_vs_median": 0.802
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "85025",
+      "description": "Complete blood count with differential",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 23.89,
+      "q1": 27.38,
+      "median": 28.9,
+      "q3": 32.97,
+      "max": 36.91,
+      "iqr": 5.59,
+      "max_over_min": 1.545,
+      "gross": 59.62,
+      "discounted_cash": 23.86,
+      "cash_vs_median": 0.826
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "97110",
+      "description": "Therapeutic exercise, 15 minutes",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 58.18,
+      "q1": 62.81,
+      "median": 70.27,
+      "q3": 75.36,
+      "max": 85.57,
+      "iqr": 12.55,
+      "max_over_min": 1.471,
+      "gross": 138.83,
+      "discounted_cash": 54.07,
+      "cash_vs_median": 0.769
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
+      "code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "rates": 11,
+      "payer_plans": 11,
+      "min": 116.37,
+      "q1": 125.92,
+      "median": 140.49,
+      "q3": 151.27,
+      "max": 171.61,
+      "iqr": 25.36,
+      "max_over_min": 1.475,
+      "gross": 278.24,
+      "discounted_cash": 110.81,
+      "cash_vs_median": 0.789
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "CPT",
       "code": "99214",
       "description": "Office or other outpatient visit, established patient, moderate complexity",
       "rates": 12,
       "payer_plans": 12,
-      "min": 161.38,
-      "q1": 180.63,
-      "median": 200.67,
-      "q3": 218.73,
-      "max": 243.67,
-      "iqr": 38.1,
-      "max_over_min": 1.51,
-      "gross": 395.79,
-      "discounted_cash": 174.46,
-      "cash_vs_median": 0.869
+      "min": 156.34,
+      "q1": 192.45,
+      "median": 211.69,
+      "q3": 236.87,
+      "max": 259.96,
+      "iqr": 44.42,
+      "max_over_min": 1.663,
+      "gross": 399.4,
+      "discounted_cash": 170.52,
+      "cash_vs_median": 0.806
     },
     {
       "hospital": "alder_valley",
@@ -888,16 +1161,16 @@
       "description": "Emergency department visit, moderate severity",
       "rates": 12,
       "payer_plans": 12,
-      "min": 307.9,
-      "q1": 361.19,
-      "median": 387.06,
-      "q3": 406.22,
-      "max": 453.33,
-      "iqr": 45.03,
-      "max_over_min": 1.472,
-      "gross": "",
-      "discounted_cash": 293.28,
-      "cash_vs_median": 0.758
+      "min": 278.42,
+      "q1": 332.04,
+      "median": 364.52,
+      "q3": 398.44,
+      "max": 469.54,
+      "iqr": 66.4,
+      "max_over_min": 1.686,
+      "gross": 724.14,
+      "discounted_cash": "",
+      "cash_vs_median": ""
     },
     {
       "hospital": "alder_valley",
@@ -906,52 +1179,52 @@
       "description": "Ground ambulance mileage, per statute mile",
       "rates": 12,
       "payer_plans": 12,
-      "min": 10.82,
-      "q1": 12.62,
-      "median": 14.59,
-      "q3": 15.23,
-      "max": 17.09,
-      "iqr": 2.61,
-      "max_over_min": 1.579,
-      "gross": 28.16,
-      "discounted_cash": 11.08,
-      "cash_vs_median": 0.759
+      "min": 11.13,
+      "q1": 12.82,
+      "median": 14.07,
+      "q3": 14.79,
+      "max": 17.0,
+      "iqr": 1.96,
+      "max_over_min": 1.527,
+      "gross": 28.43,
+      "discounted_cash": 11.45,
+      "cash_vs_median": 0.813
     },
     {
       "hospital": "alder_valley",
       "code_type": "HCPCS",
       "code": "E0114",
-      "description": "",
+      "description": "Crutches, underarm, adjustable",
       "rates": 12,
       "payer_plans": 12,
-      "min": 41.77,
-      "q1": 47.54,
-      "median": 53.51,
-      "q3": 56.0,
-      "max": 65.18,
-      "iqr": 8.46,
-      "max_over_min": 1.56,
-      "gross": 111.81,
-      "discounted_cash": 42.44,
-      "cash_vs_median": 0.793
+      "min": 44.61,
+      "q1": 48.7,
+      "median": 52.73,
+      "q3": 58.19,
+      "max": 68.35,
+      "iqr": 9.48,
+      "max_over_min": 1.532,
+      "gross": 111.64,
+      "discounted_cash": 45.12,
+      "cash_vs_median": 0.856
     },
     {
       "hospital": "alder_valley",
       "code_type": "HCPCS",
       "code": "G0008",
       "description": "Administration of influenza vaccine",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 28.26,
-      "q1": 30.79,
-      "median": 34.61,
-      "q3": 36.59,
-      "max": 42.98,
-      "iqr": 5.8,
-      "max_over_min": 1.521,
-      "gross": 69.48,
-      "discounted_cash": 28.33,
-      "cash_vs_median": 0.819
+      "rates": 11,
+      "payer_plans": 11,
+      "min": 29.06,
+      "q1": 31.32,
+      "median": 32.56,
+      "q3": 35.95,
+      "max": 43.47,
+      "iqr": 4.63,
+      "max_over_min": 1.496,
+      "gross": 70.14,
+      "discounted_cash": 29.07,
+      "cash_vs_median": 0.893
     },
     {
       "hospital": "alder_valley",
@@ -960,16 +1233,34 @@
       "description": "Injection, dexamethasone sodium phosphate, 1 mg",
       "rates": 12,
       "payer_plans": 12,
-      "min": 4.87,
-      "q1": 5.3,
-      "median": 5.86,
-      "q3": 6.55,
-      "max": 6.75,
-      "iqr": 1.25,
-      "max_over_min": 1.386,
-      "gross": 12.27,
-      "discounted_cash": 4.65,
-      "cash_vs_median": 0.794
+      "min": 4.89,
+      "q1": 5.37,
+      "median": 6.02,
+      "q3": 6.43,
+      "max": 7.85,
+      "iqr": 1.06,
+      "max_over_min": 1.605,
+      "gross": 11.8,
+      "discounted_cash": 4.68,
+      "cash_vs_median": 0.777
+    },
+    {
+      "hospital": "alder_valley",
+      "code_type": "HCPCS",
+      "code": "J2250",
+      "description": "Injection, midazolam, 1 mg",
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 3.93,
+      "q1": 4.55,
+      "median": 4.64,
+      "q3": 5.68,
+      "max": 6.09,
+      "iqr": 1.12,
+      "max_over_min": 1.55,
+      "gross": 10.02,
+      "discounted_cash": 3.64,
+      "cash_vs_median": 0.784
     },
     {
       "hospital": "alder_valley",
@@ -978,16 +1269,16 @@
       "description": "Simple pneumonia and pleurisy with CC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 5737.97,
-      "q1": 6997.3,
-      "median": 7625.4,
-      "q3": 8686.61,
-      "max": 9517.97,
-      "iqr": 1689.31,
-      "max_over_min": 1.659,
-      "gross": 15296.65,
-      "discounted_cash": 6245.28,
-      "cash_vs_median": 0.819
+      "min": 6343.24,
+      "q1": 6824.89,
+      "median": 7292.96,
+      "q3": 7888.79,
+      "max": 9160.9,
+      "iqr": 1063.9,
+      "max_over_min": 1.444,
+      "gross": 15301.35,
+      "discounted_cash": 6012.25,
+      "cash_vs_median": 0.824
     },
     {
       "hospital": "alder_valley",
@@ -996,16 +1287,16 @@
       "description": "Heart failure and shock with MCC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 9629.45,
-      "q1": 11087.31,
-      "median": 11887.38,
-      "q3": 12728.01,
-      "max": 14953.6,
-      "iqr": 1640.7,
-      "max_over_min": 1.553,
-      "gross": 24718.12,
-      "discounted_cash": 11275.86,
-      "cash_vs_median": 0.949
+      "min": 9362.45,
+      "q1": 11408.14,
+      "median": 12088.52,
+      "q3": 13559.17,
+      "max": 15024.34,
+      "iqr": 2151.03,
+      "max_over_min": 1.605,
+      "gross": 25577.05,
+      "discounted_cash": 10278.43,
+      "cash_vs_median": 0.85
     },
     {
       "hospital": "alder_valley",
@@ -1014,34 +1305,16 @@
       "description": "Heart failure and shock with CC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 6778.16,
-      "q1": 7274.77,
-      "median": 7876.39,
-      "q3": 8407.04,
-      "max": 10829.56,
-      "iqr": 1132.27,
-      "max_over_min": 1.598,
-      "gross": 16379.49,
-      "discounted_cash": 6642.63,
-      "cash_vs_median": 0.843
-    },
-    {
-      "hospital": "alder_valley",
-      "code_type": "MS-DRG",
-      "code": "392",
-      "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 4419.42,
-      "q1": 4865.14,
-      "median": 5354.86,
-      "q3": 5999.43,
-      "max": 6788.56,
-      "iqr": 1134.3,
-      "max_over_min": 1.536,
-      "gross": 10819.93,
-      "discounted_cash": 4359.34,
-      "cash_vs_median": 0.814
+      "min": 5772.75,
+      "q1": 7497.89,
+      "median": 8304.65,
+      "q3": 8657.89,
+      "max": 9912.07,
+      "iqr": 1160.0,
+      "max_over_min": 1.717,
+      "gross": 16214.29,
+      "discounted_cash": 6754.16,
+      "cash_vs_median": 0.813
     },
     {
       "hospital": "alder_valley",
@@ -1050,52 +1323,52 @@
       "description": "Spinal fusion except cervical without MCC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 30726.59,
-      "q1": 33729.43,
-      "median": 37061.85,
-      "q3": 42145.39,
-      "max": 46346.52,
-      "iqr": 8415.96,
-      "max_over_min": 1.508,
-      "gross": 74872.43,
-      "discounted_cash": 30804.28,
-      "cash_vs_median": 0.831
+      "min": 29692.06,
+      "q1": 34482.11,
+      "median": 36168.71,
+      "q3": 40608.32,
+      "max": 48934.97,
+      "iqr": 6126.2,
+      "max_over_min": 1.648,
+      "gross": 73465.84,
+      "discounted_cash": 29373.16,
+      "cash_vs_median": 0.812
     },
     {
       "hospital": "alder_valley",
       "code_type": "MS-DRG",
       "code": "470",
       "description": "Major hip and knee joint replacement without MCC",
-      "rates": 11,
-      "payer_plans": 11,
-      "min": 19019.08,
-      "q1": 23190.36,
-      "median": 26087.92,
-      "q3": 26388.88,
-      "max": 29129.52,
-      "iqr": 3198.52,
-      "max_over_min": 1.532,
-      "gross": 49222.49,
-      "discounted_cash": 19220.74,
-      "cash_vs_median": 0.737
+      "rates": 12,
+      "payer_plans": 12,
+      "min": 20001.06,
+      "q1": 22186.58,
+      "median": 24122.05,
+      "q3": 26067.51,
+      "max": 387669.15,
+      "iqr": 3880.93,
+      "max_over_min": 19.382,
+      "gross": 49745.54,
+      "discounted_cash": 20308.96,
+      "cash_vs_median": 0.842
     },
     {
       "hospital": "alder_valley",
       "code_type": "MS-DRG",
       "code": "690",
       "description": "Kidney and urinary tract infections without MCC",
-      "rates": 12,
-      "payer_plans": 12,
-      "min": 4937.21,
-      "q1": 5404.76,
-      "median": 5793.03,
-      "q3": 6401.82,
-      "max": 113242.8,
-      "iqr": 997.06,
-      "max_over_min": 22.937,
-      "gross": 12165.84,
-      "discounted_cash": 5002.12,
-      "cash_vs_median": 0.863
+      "rates": 11,
+      "payer_plans": 11,
+      "min": 4572.23,
+      "q1": 5447.74,
+      "median": 6363.72,
+      "q3": 6641.87,
+      "max": 7238.91,
+      "iqr": 1194.13,
+      "max_over_min": 1.583,
+      "gross": 12322.84,
+      "discounted_cash": 4699.32,
+      "cash_vs_median": 0.738
     },
     {
       "hospital": "alder_valley",
@@ -1104,16 +1377,16 @@
       "description": "Vaginal delivery without complicating diagnoses",
       "rates": 12,
       "payer_plans": 12,
-      "min": 6041.06,
-      "q1": 6689.01,
-      "median": 6990.38,
-      "q3": 8093.32,
-      "max": 8685.64,
-      "iqr": 1404.31,
-      "max_over_min": 1.438,
-      "gross": 15021.05,
-      "discounted_cash": 5572.91,
-      "cash_vs_median": 0.797
+      "min": 5952.2,
+      "q1": 6540.45,
+      "median": 7240.41,
+      "q3": 7745.89,
+      "max": 9090.17,
+      "iqr": 1205.44,
+      "max_over_min": 1.527,
+      "gross": 14967.9,
+      "discounted_cash": 5623.69,
+      "cash_vs_median": 0.777
     },
     {
       "hospital": "alder_valley",
@@ -1122,16 +1395,16 @@
       "description": "Cesarean section without sterilization without CC or MCC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 9621.21,
-      "q1": 10785.48,
-      "median": 11773.94,
-      "q3": 13124.76,
-      "max": 13517.37,
-      "iqr": 2339.28,
-      "max_over_min": 1.405,
-      "gross": 23095.33,
-      "discounted_cash": 9261.0,
-      "cash_vs_median": 0.787
+      "min": 8900.41,
+      "q1": 10597.71,
+      "median": 11305.03,
+      "q3": 12668.77,
+      "max": 14524.14,
+      "iqr": 2071.06,
+      "max_over_min": 1.632,
+      "gross": 24104.81,
+      "discounted_cash": 9380.43,
+      "cash_vs_median": 0.83
     },
     {
       "hospital": "alder_valley",
@@ -1140,34 +1413,34 @@
       "description": "Septicemia without mechanical ventilation with MCC",
       "rates": 12,
       "payer_plans": 12,
-      "min": 14615.07,
-      "q1": 16698.8,
-      "median": 17655.71,
-      "q3": 18521.31,
-      "max": 22785.69,
-      "iqr": 1822.51,
-      "max_over_min": 1.559,
-      "gross": 36221.85,
-      "discounted_cash": 13801.9,
-      "cash_vs_median": 0.782
+      "min": 13944.33,
+      "q1": 15231.95,
+      "median": 17319.29,
+      "q3": 18321.55,
+      "max": 21950.56,
+      "iqr": 3089.6,
+      "max_over_min": 1.574,
+      "gross": 35006.26,
+      "discounted_cash": 13901.66,
+      "cash_vs_median": 0.803
     },
     {
       "hospital": "birchwood",
       "code_type": "CPT",
       "code": "36415",
       "description": "Collection of venous blood by venipuncture",
-      "rates": 9,
-      "payer_plans": 9,
-      "min": 10.24,
-      "q1": 11.95,
-      "median": 13.17,
-      "q3": 14.36,
-      "max": 17.51,
-      "iqr": 2.41,
-      "max_over_min": 1.71,
-      "gross": 27.87,
-      "discounted_cash": 12.36,
-      "cash_vs_median": 0.938
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 10.52,
+      "q1": 11.8,
+      "median": 12.81,
+      "q3": 14.97,
+      "max": 17.3,
+      "iqr": 3.17,
+      "max_over_min": 1.644,
+      "gross": 29.06,
+      "discounted_cash": 11.28,
+      "cash_vs_median": 0.881
     },
     {
       "hospital": "birchwood",
@@ -1176,16 +1449,16 @@
       "description": "Upper GI endoscopy with biopsy",
       "rates": 10,
       "payer_plans": 10,
-      "min": 1633.15,
-      "q1": 1723.66,
-      "median": 1950.13,
-      "q3": 2192.61,
-      "max": 32904.75,
-      "iqr": 468.95,
-      "max_over_min": 20.148,
-      "gross": 3760.39,
-      "discounted_cash": 1551.08,
-      "cash_vs_median": 0.795
+      "min": 1480.89,
+      "q1": 1718.45,
+      "median": 1922.66,
+      "q3": 2061.59,
+      "max": 2398.58,
+      "iqr": 343.14,
+      "max_over_min": 1.62,
+      "gross": 3874.31,
+      "discounted_cash": 1506.17,
+      "cash_vs_median": 0.783
     },
     {
       "hospital": "birchwood",
@@ -1194,16 +1467,16 @@
       "description": "Colonoscopy, diagnostic",
       "rates": 10,
       "payer_plans": 10,
-      "min": 1750.07,
-      "q1": 1899.34,
-      "median": 2168.68,
-      "q3": 2364.84,
-      "max": 2674.19,
-      "iqr": 465.49,
-      "max_over_min": 1.528,
-      "gross": 4274.78,
-      "discounted_cash": 1777.55,
-      "cash_vs_median": 0.82
+      "min": 1727.33,
+      "q1": 1942.56,
+      "median": 2143.53,
+      "q3": 2411.36,
+      "max": 2558.24,
+      "iqr": 468.81,
+      "max_over_min": 1.481,
+      "gross": 4526.11,
+      "discounted_cash": 1632.7,
+      "cash_vs_median": 0.762
     },
     {
       "hospital": "birchwood",
@@ -1212,16 +1485,16 @@
       "description": "Laparoscopic cholecystectomy",
       "rates": 10,
       "payer_plans": 10,
-      "min": 5637.33,
-      "q1": 6486.82,
-      "median": 7339.83,
-      "q3": 7768.19,
-      "max": 8694.06,
-      "iqr": 1281.37,
+      "min": 5723.39,
+      "q1": 5960.22,
+      "median": 6903.75,
+      "q3": 7680.02,
+      "max": 8826.95,
+      "iqr": 1719.8,
       "max_over_min": 1.542,
-      "gross": 14787.14,
-      "discounted_cash": 5723.67,
-      "cash_vs_median": 0.78
+      "gross": 14793.89,
+      "discounted_cash": "",
+      "cash_vs_median": ""
     },
     {
       "hospital": "birchwood",
@@ -1230,16 +1503,16 @@
       "description": "Epidural injection, lumbar, with imaging",
       "rates": 10,
       "payer_plans": 10,
-      "min": 1082.0,
-      "q1": 1159.56,
-      "median": 1323.19,
-      "q3": 1456.04,
-      "max": 1619.51,
-      "iqr": 296.48,
-      "max_over_min": 1.497,
-      "gross": 2656.39,
-      "discounted_cash": 1155.86,
-      "cash_vs_median": 0.874
+      "min": 1020.95,
+      "q1": 1226.34,
+      "median": 1445.85,
+      "q3": 1552.4,
+      "max": 17357.7,
+      "iqr": 326.07,
+      "max_over_min": 17.002,
+      "gross": 2695.19,
+      "discounted_cash": 1077.96,
+      "cash_vs_median": 0.746
     },
     {
       "hospital": "birchwood",
@@ -1248,34 +1521,34 @@
       "description": "Cataract surgery with intraocular lens",
       "rates": 10,
       "payer_plans": 10,
-      "min": 3090.65,
-      "q1": 3459.54,
-      "median": 3983.78,
-      "q3": 4097.51,
-      "max": 4438.02,
-      "iqr": 637.97,
-      "max_over_min": 1.436,
-      "gross": 7778.27,
-      "discounted_cash": 3265.09,
-      "cash_vs_median": 0.82
+      "min": 3222.88,
+      "q1": 3641.69,
+      "median": 3950.41,
+      "q3": 4376.48,
+      "max": 4796.66,
+      "iqr": 734.78,
+      "max_over_min": 1.488,
+      "gross": 7856.65,
+      "discounted_cash": 3046.9,
+      "cash_vs_median": 0.771
     },
     {
       "hospital": "birchwood",
       "code_type": "CPT",
       "code": "71046",
       "description": "Chest X-ray, 2 views",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 88.51,
-      "q1": 97.76,
-      "median": 110.94,
-      "q3": 126.84,
-      "max": 130.36,
-      "iqr": 29.09,
-      "max_over_min": 1.473,
-      "gross": 223.02,
-      "discounted_cash": 95.18,
-      "cash_vs_median": 0.858
+      "rates": 9,
+      "payer_plans": 9,
+      "min": 86.92,
+      "q1": 99.22,
+      "median": 106.25,
+      "q3": 125.09,
+      "max": 129.44,
+      "iqr": 25.87,
+      "max_over_min": 1.489,
+      "gross": 223.98,
+      "discounted_cash": 91.6,
+      "cash_vs_median": 0.862
     },
     {
       "hospital": "birchwood",
@@ -1284,34 +1557,52 @@
       "description": "MRI lower extremity joint without contrast",
       "rates": 10,
       "payer_plans": 10,
-      "min": 925.64,
-      "q1": 1037.61,
-      "median": 1111.37,
-      "q3": 1256.38,
-      "max": 1396.75,
-      "iqr": 218.77,
-      "max_over_min": 1.509,
-      "gross": 2322.82,
-      "discounted_cash": 987.04,
-      "cash_vs_median": 0.888
+      "min": 947.57,
+      "q1": 989.02,
+      "median": 1157.87,
+      "q3": 1262.53,
+      "max": 1389.16,
+      "iqr": 273.51,
+      "max_over_min": 1.466,
+      "gross": 2405.58,
+      "discounted_cash": 898.71,
+      "cash_vs_median": 0.776
+    },
+    {
+      "hospital": "birchwood",
+      "code_type": "CPT",
+      "code": "74177",
+      "description": "CT abdomen and pelvis with contrast",
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 1069.62,
+      "q1": 1121.63,
+      "median": 1270.24,
+      "q3": 1402.1,
+      "max": 1455.39,
+      "iqr": 280.46,
+      "max_over_min": 1.361,
+      "gross": 2519.67,
+      "discounted_cash": 1041.44,
+      "cash_vs_median": 0.82
     },
     {
       "hospital": "birchwood",
       "code_type": "CPT",
       "code": "76805",
-      "description": "Obstetric ultrasound, complete",
+      "description": "",
       "rates": 10,
       "payer_plans": 10,
-      "min": 246.66,
-      "q1": 261.98,
-      "median": 308.96,
-      "q3": 325.74,
-      "max": 373.48,
-      "iqr": 63.76,
-      "max_over_min": 1.514,
-      "gross": 624.02,
-      "discounted_cash": 251.49,
-      "cash_vs_median": 0.814
+      "min": 236.84,
+      "q1": 259.46,
+      "median": 282.21,
+      "q3": 335.24,
+      "max": 363.89,
+      "iqr": 75.78,
+      "max_over_min": 1.536,
+      "gross": 606.72,
+      "discounted_cash": 240.76,
+      "cash_vs_median": 0.853
     },
     {
       "hospital": "birchwood",
@@ -1320,16 +1611,16 @@
       "description": "Screening mammography, bilateral",
       "rates": 10,
       "payer_plans": 10,
-      "min": 198.45,
-      "q1": 216.88,
-      "median": 240.55,
-      "q3": 265.49,
-      "max": 283.06,
-      "iqr": 48.61,
-      "max_over_min": 1.426,
-      "gross": "",
-      "discounted_cash": 186.82,
-      "cash_vs_median": 0.777
+      "min": 202.33,
+      "q1": 208.35,
+      "median": 240.26,
+      "q3": 276.11,
+      "max": 308.99,
+      "iqr": 67.75,
+      "max_over_min": 1.527,
+      "gross": 495.17,
+      "discounted_cash": 195.13,
+      "cash_vs_median": 0.812
     },
     {
       "hospital": "birchwood",
@@ -1338,34 +1629,34 @@
       "description": "Comprehensive metabolic panel",
       "rates": 10,
       "payer_plans": 10,
-      "min": 38.49,
-      "q1": 44.34,
-      "median": 54.3,
-      "q3": 56.6,
-      "max": 67.35,
-      "iqr": 12.25,
-      "max_over_min": 1.75,
-      "gross": 104.85,
-      "discounted_cash": 45.3,
-      "cash_vs_median": 0.834
+      "min": 41.64,
+      "q1": 47.33,
+      "median": 52.28,
+      "q3": 57.5,
+      "max": 60.56,
+      "iqr": 10.17,
+      "max_over_min": 1.454,
+      "gross": 110.41,
+      "discounted_cash": 46.78,
+      "cash_vs_median": 0.895
     },
     {
       "hospital": "birchwood",
       "code_type": "CPT",
       "code": "81001",
       "description": "Urinalysis, automated, with microscopy",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 17.43,
-      "q1": 18.44,
-      "median": 20.69,
-      "q3": 23.65,
-      "max": 25.58,
-      "iqr": 5.21,
-      "max_over_min": 1.468,
-      "gross": 41.17,
-      "discounted_cash": 16.15,
-      "cash_vs_median": 0.781
+      "rates": 9,
+      "payer_plans": 9,
+      "min": 15.7,
+      "q1": 19.09,
+      "median": 21.69,
+      "q3": 22.95,
+      "max": 24.91,
+      "iqr": 3.86,
+      "max_over_min": 1.587,
+      "gross": 43.02,
+      "discounted_cash": 17.68,
+      "cash_vs_median": 0.815
     },
     {
       "hospital": "birchwood",
@@ -1374,88 +1665,88 @@
       "description": "Complete blood count with differential",
       "rates": 10,
       "payer_plans": 10,
-      "min": 26.38,
-      "q1": 29.43,
-      "median": 34.29,
-      "q3": 36.2,
-      "max": 43.16,
-      "iqr": 6.77,
-      "max_over_min": 1.636,
-      "gross": 71.61,
-      "discounted_cash": 28.9,
-      "cash_vs_median": 0.843
-    },
-    {
-      "hospital": "birchwood",
-      "code_type": "CPT",
-      "code": "93000",
-      "description": "Electrocardiogram, routine, with interpretation",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 73.03,
-      "q1": 75.79,
-      "median": 84.44,
-      "q3": 96.19,
-      "max": 112.21,
-      "iqr": 20.4,
-      "max_over_min": 1.536,
-      "gross": 173.27,
-      "discounted_cash": 70.02,
-      "cash_vs_median": 0.829
-    },
-    {
-      "hospital": "birchwood",
-      "code_type": "CPT",
-      "code": "97110",
-      "description": "",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 68.69,
-      "q1": 72.92,
-      "median": 78.74,
-      "q3": 87.31,
-      "max": 96.99,
-      "iqr": 14.39,
-      "max_over_min": 1.412,
-      "gross": 170.06,
-      "discounted_cash": 65.11,
-      "cash_vs_median": 0.827
-    },
-    {
-      "hospital": "birchwood",
-      "code_type": "CPT",
-      "code": "99213",
-      "description": "Office or other outpatient visit, established patient, low complexity",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 123.45,
-      "q1": 143.88,
-      "median": 166.21,
-      "q3": 187.43,
-      "max": 201.47,
-      "iqr": 43.55,
-      "max_over_min": 1.632,
-      "gross": 333.25,
-      "discounted_cash": 128.36,
+      "min": 28.19,
+      "q1": 31.83,
+      "median": 34.49,
+      "q3": 41.22,
+      "max": 450.45,
+      "iqr": 9.39,
+      "max_over_min": 15.979,
+      "gross": 68.77,
+      "discounted_cash": 26.62,
       "cash_vs_median": 0.772
     },
     {
       "hospital": "birchwood",
       "code_type": "CPT",
+      "code": "93000",
+      "description": "Electrocardiogram, routine, with interpretation",
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 68.06,
+      "q1": 74.68,
+      "median": 83.5,
+      "q3": 91.25,
+      "max": 105.55,
+      "iqr": 16.57,
+      "max_over_min": 1.551,
+      "gross": 175.12,
+      "discounted_cash": 76.41,
+      "cash_vs_median": 0.915
+    },
+    {
+      "hospital": "birchwood",
+      "code_type": "CPT",
+      "code": "97110",
+      "description": "Therapeutic exercise, 15 minutes",
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 68.06,
+      "q1": 72.59,
+      "median": 79.9,
+      "q3": 89.22,
+      "max": 98.38,
+      "iqr": 16.63,
+      "max_over_min": 1.445,
+      "gross": 164.58,
+      "discounted_cash": 67.56,
+      "cash_vs_median": 0.846
+    },
+    {
+      "hospital": "birchwood",
+      "code_type": "CPT",
+      "code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 135.53,
+      "q1": 144.29,
+      "median": 162.71,
+      "q3": 172.98,
+      "max": 199.05,
+      "iqr": 28.69,
+      "max_over_min": 1.469,
+      "gross": 314.22,
+      "discounted_cash": 134.97,
+      "cash_vs_median": 0.83
+    },
+    {
+      "hospital": "birchwood",
+      "code_type": "CPT",
       "code": "99214",
       "description": "Office or other outpatient visit, established patient, moderate complexity",
-      "rates": 9,
-      "payer_plans": 9,
-      "min": 182.19,
-      "q1": 213.99,
-      "median": 224.18,
-      "q3": 236.59,
-      "max": 265.27,
-      "iqr": 22.6,
-      "max_over_min": 1.456,
-      "gross": 491.19,
-      "discounted_cash": 188.81,
-      "cash_vs_median": 0.842
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 185.78,
+      "q1": 214.44,
+      "median": 220.14,
+      "q3": 266.29,
+      "max": 277.88,
+      "iqr": 51.86,
+      "max_over_min": 1.496,
+      "gross": 478.16,
+      "discounted_cash": 193.53,
+      "cash_vs_median": 0.879
     },
     {
       "hospital": "birchwood",
@@ -1464,16 +1755,16 @@
       "description": "Emergency department visit, moderate severity",
       "rates": 10,
       "payer_plans": 10,
-      "min": 344.2,
-      "q1": 375.17,
-      "median": 417.8,
-      "q3": 487.69,
-      "max": 550.72,
-      "iqr": 112.52,
-      "max_over_min": 1.6,
-      "gross": 932.95,
-      "discounted_cash": 348.03,
-      "cash_vs_median": 0.833
+      "min": 369.6,
+      "q1": 406.62,
+      "median": 432.03,
+      "q3": 497.47,
+      "max": 573.51,
+      "iqr": 90.85,
+      "max_over_min": 1.552,
+      "gross": 897.77,
+      "discounted_cash": 357.23,
+      "cash_vs_median": 0.827
     },
     {
       "hospital": "birchwood",
@@ -1482,16 +1773,16 @@
       "description": "Ground ambulance mileage, per statute mile",
       "rates": 10,
       "payer_plans": 10,
-      "min": 13.09,
-      "q1": 14.38,
-      "median": 16.05,
-      "q3": 18.03,
-      "max": 19.42,
-      "iqr": 3.66,
-      "max_over_min": 1.484,
-      "gross": 33.46,
-      "discounted_cash": 12.62,
-      "cash_vs_median": 0.787
+      "min": 13.6,
+      "q1": 14.64,
+      "median": 15.73,
+      "q3": 16.79,
+      "max": 19.26,
+      "iqr": 2.15,
+      "max_over_min": 1.416,
+      "gross": 32.89,
+      "discounted_cash": 12.22,
+      "cash_vs_median": 0.777
     },
     {
       "hospital": "birchwood",
@@ -1500,16 +1791,16 @@
       "description": "Crutches, underarm, adjustable",
       "rates": 10,
       "payer_plans": 10,
-      "min": 54.09,
-      "q1": 55.97,
-      "median": 60.75,
-      "q3": 69.19,
-      "max": 75.92,
-      "iqr": 13.23,
-      "max_over_min": 1.404,
-      "gross": 129.81,
-      "discounted_cash": 49.77,
-      "cash_vs_median": 0.819
+      "min": 52.6,
+      "q1": 55.69,
+      "median": 65.47,
+      "q3": 72.9,
+      "max": 76.31,
+      "iqr": 17.2,
+      "max_over_min": 1.451,
+      "gross": 128.55,
+      "discounted_cash": 57.47,
+      "cash_vs_median": 0.878
     },
     {
       "hospital": "birchwood",
@@ -1518,16 +1809,34 @@
       "description": "Administration of influenza vaccine",
       "rates": 10,
       "payer_plans": 10,
-      "min": 32.03,
-      "q1": 34.57,
-      "median": 39.99,
-      "q3": 45.16,
-      "max": 49.88,
-      "iqr": 10.59,
-      "max_over_min": 1.557,
-      "gross": 82.2,
-      "discounted_cash": 30.6,
-      "cash_vs_median": 0.765
+      "min": 30.8,
+      "q1": 36.44,
+      "median": 39.0,
+      "q3": 44.95,
+      "max": 51.92,
+      "iqr": 8.51,
+      "max_over_min": 1.686,
+      "gross": 79.3,
+      "discounted_cash": 30.2,
+      "cash_vs_median": 0.774
+    },
+    {
+      "hospital": "birchwood",
+      "code_type": "HCPCS",
+      "code": "J1100",
+      "description": "Injection, dexamethasone sodium phosphate, 1 mg",
+      "rates": 10,
+      "payer_plans": 10,
+      "min": 5.82,
+      "q1": 6.27,
+      "median": 6.79,
+      "q3": 7.79,
+      "max": 8.42,
+      "iqr": 1.52,
+      "max_over_min": 1.447,
+      "gross": 14.11,
+      "discounted_cash": 6.18,
+      "cash_vs_median": 0.911
     },
     {
       "hospital": "birchwood",
@@ -1536,16 +1845,16 @@
       "description": "Injection, midazolam, 1 mg",
       "rates": 10,
       "payer_plans": 10,
-      "min": 4.33,
-      "q1": 5.01,
-      "median": 5.63,
-      "q3": 6.18,
-      "max": 7.1,
-      "iqr": 1.17,
-      "max_over_min": 1.64,
-      "gross": 12.11,
-      "discounted_cash": "",
-      "cash_vs_median": ""
+      "min": 4.63,
+      "q1": 5.04,
+      "median": 5.53,
+      "q3": 6.42,
+      "max": 6.66,
+      "iqr": 1.38,
+      "max_over_min": 1.438,
+      "gross": 12.18,
+      "discounted_cash": 4.82,
+      "cash_vs_median": 0.872
     },
     {
       "hospital": "birchwood",
@@ -1554,16 +1863,16 @@
       "description": "Simple pneumonia and pleurisy with CC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 7469.56,
-      "q1": 8525.77,
-      "median": 9462.4,
-      "q3": 10407.31,
-      "max": 10855.88,
-      "iqr": 1881.54,
-      "max_over_min": 1.453,
-      "gross": 19088.94,
-      "discounted_cash": 8003.95,
-      "cash_vs_median": 0.846
+      "min": 7177.39,
+      "q1": 7657.14,
+      "median": 8841.38,
+      "q3": 9953.81,
+      "max": 11704.48,
+      "iqr": 2296.67,
+      "max_over_min": 1.631,
+      "gross": 18702.57,
+      "discounted_cash": 7052.48,
+      "cash_vs_median": 0.798
     },
     {
       "hospital": "birchwood",
@@ -1572,16 +1881,16 @@
       "description": "Heart failure and shock with MCC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 10395.79,
-      "q1": 12449.66,
-      "median": 14466.65,
-      "q3": 15582.35,
-      "max": 17107.86,
-      "iqr": 3132.69,
-      "max_over_min": 1.646,
-      "gross": 29188.55,
-      "discounted_cash": 13158.39,
-      "cash_vs_median": 0.91
+      "min": 11036.38,
+      "q1": 12405.65,
+      "median": 14164.49,
+      "q3": 16033.78,
+      "max": 16879.11,
+      "iqr": 3628.13,
+      "max_over_min": 1.529,
+      "gross": "",
+      "discounted_cash": 11456.79,
+      "cash_vs_median": 0.809
     },
     {
       "hospital": "birchwood",
@@ -1590,16 +1899,16 @@
       "description": "Heart failure and shock with CC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 7492.26,
-      "q1": 8050.35,
-      "median": 9495.03,
-      "q3": 11026.12,
-      "max": 11889.53,
-      "iqr": 2975.76,
-      "max_over_min": 1.587,
-      "gross": 19499.62,
-      "discounted_cash": 7048.79,
-      "cash_vs_median": 0.742
+      "min": 7925.01,
+      "q1": 8400.46,
+      "median": 9035.9,
+      "q3": 10374.31,
+      "max": 12009.42,
+      "iqr": 1973.85,
+      "max_over_min": 1.515,
+      "gross": 19560.42,
+      "discounted_cash": 8534.95,
+      "cash_vs_median": 0.945
     },
     {
       "hospital": "birchwood",
@@ -1608,16 +1917,16 @@
       "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 5294.66,
-      "q1": 5814.82,
-      "median": 6578.68,
-      "q3": 7181.74,
-      "max": 7774.38,
-      "iqr": 1366.91,
-      "max_over_min": 1.468,
-      "gross": 13049.01,
-      "discounted_cash": 5444.76,
-      "cash_vs_median": 0.828
+      "min": 5152.24,
+      "q1": 5985.85,
+      "median": 6417.28,
+      "q3": 7215.14,
+      "max": 7860.49,
+      "iqr": 1229.29,
+      "max_over_min": 1.526,
+      "gross": 13115.69,
+      "discounted_cash": 4986.19,
+      "cash_vs_median": 0.777
     },
     {
       "hospital": "birchwood",
@@ -1626,34 +1935,16 @@
       "description": "Spinal fusion except cervical without MCC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 34112.08,
-      "q1": 40275.52,
-      "median": 43667.06,
-      "q3": 48978.87,
-      "max": 54085.08,
-      "iqr": 8703.35,
-      "max_over_min": 1.586,
-      "gross": 90314.04,
-      "discounted_cash": 37479.13,
-      "cash_vs_median": 0.858
-    },
-    {
-      "hospital": "birchwood",
-      "code_type": "MS-DRG",
-      "code": "470",
-      "description": "Major hip and knee joint replacement without MCC",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 23612.84,
-      "q1": 25875.76,
-      "median": 26221.01,
-      "q3": 30059.39,
-      "max": 34094.2,
-      "iqr": 4183.62,
-      "max_over_min": 1.444,
-      "gross": 58804.79,
-      "discounted_cash": 22983.08,
-      "cash_vs_median": 0.877
+      "min": 34587.79,
+      "q1": 39376.67,
+      "median": 43079.18,
+      "q3": 52337.94,
+      "max": 56268.19,
+      "iqr": 12961.28,
+      "max_over_min": 1.627,
+      "gross": 89213.81,
+      "discounted_cash": 34750.5,
+      "cash_vs_median": 0.807
     },
     {
       "hospital": "birchwood",
@@ -1662,16 +1953,16 @@
       "description": "Kidney and urinary tract infections without MCC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 5230.53,
-      "q1": 6388.32,
-      "median": 7060.41,
-      "q3": 8093.69,
-      "max": 124160.7,
-      "iqr": 1705.37,
-      "max_over_min": 23.738,
-      "gross": 13711.77,
-      "discounted_cash": 5543.52,
-      "cash_vs_median": 0.785
+      "min": 5768.85,
+      "q1": 6632.58,
+      "median": 6984.6,
+      "q3": 7913.59,
+      "max": 8759.01,
+      "iqr": 1281.01,
+      "max_over_min": 1.518,
+      "gross": 14493.17,
+      "discounted_cash": 6154.83,
+      "cash_vs_median": 0.881
     },
     {
       "hospital": "birchwood",
@@ -1680,34 +1971,16 @@
       "description": "Vaginal delivery without complicating diagnoses",
       "rates": 10,
       "payer_plans": 10,
-      "min": 6096.41,
-      "q1": 7685.28,
-      "median": 8863.81,
-      "q3": 9687.19,
-      "max": 10599.98,
-      "iqr": 2001.91,
-      "max_over_min": 1.739,
-      "gross": 17276.39,
-      "discounted_cash": 7171.15,
-      "cash_vs_median": 0.809
-    },
-    {
-      "hospital": "birchwood",
-      "code_type": "MS-DRG",
-      "code": "788",
-      "description": "Cesarean section without sterilization without CC or MCC",
-      "rates": 10,
-      "payer_plans": 10,
-      "min": 10462.26,
-      "q1": 11825.94,
-      "median": 13496.33,
-      "q3": 14988.33,
-      "max": 17079.46,
-      "iqr": 3162.39,
-      "max_over_min": 1.632,
-      "gross": 28201.67,
-      "discounted_cash": 11787.87,
-      "cash_vs_median": 0.873
+      "min": 7094.41,
+      "q1": 7715.4,
+      "median": 8559.57,
+      "q3": 9457.6,
+      "max": 10261.41,
+      "iqr": 1742.2,
+      "max_over_min": 1.446,
+      "gross": 17836.25,
+      "discounted_cash": 6866.83,
+      "cash_vs_median": 0.802
     },
     {
       "hospital": "birchwood",
@@ -1716,52 +1989,34 @@
       "description": "Septicemia without mechanical ventilation with MCC",
       "rates": 10,
       "payer_plans": 10,
-      "min": 16716.06,
-      "q1": 18152.31,
-      "median": 19876.03,
-      "q3": 22473.1,
-      "max": 24427.87,
-      "iqr": 4320.78,
-      "max_over_min": 1.461,
-      "gross": 42593.71,
-      "discounted_cash": 15316.38,
-      "cash_vs_median": 0.771
+      "min": 15396.72,
+      "q1": 18587.82,
+      "median": 19956.79,
+      "q3": 20449.94,
+      "max": 23185.92,
+      "iqr": 1862.12,
+      "max_over_min": 1.506,
+      "gross": 41280.47,
+      "discounted_cash": 17245.68,
+      "cash_vs_median": 0.864
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
       "code": "29881",
       "description": "Knee arthroscopy with meniscectomy",
-      "rates": 8,
-      "payer_plans": 8,
-      "min": 3239.94,
-      "q1": 3434.76,
-      "median": 3775.65,
-      "q3": 4000.86,
-      "max": 4950.78,
-      "iqr": 566.09,
-      "max_over_min": 1.528,
-      "gross": 8313.24,
-      "discounted_cash": 3376.69,
-      "cash_vs_median": 0.894
-    },
-    {
-      "hospital": "cedar_point",
-      "code_type": "CPT",
-      "code": "36415",
-      "description": "Collection of venous blood by venipuncture",
       "rates": 7,
       "payer_plans": 7,
-      "min": 8.16,
-      "q1": 8.55,
-      "median": 8.83,
-      "q3": 10.55,
-      "max": 11.68,
-      "iqr": 2.0,
-      "max_over_min": 1.431,
-      "gross": 20.76,
-      "discounted_cash": 8.34,
-      "cash_vs_median": 0.945
+      "min": 3281.66,
+      "q1": 3660.44,
+      "median": 3958.92,
+      "q3": 4227.83,
+      "max": 4788.35,
+      "iqr": 567.39,
+      "max_over_min": 1.459,
+      "gross": 8444.85,
+      "discounted_cash": 3597.46,
+      "cash_vs_median": 0.909
     },
     {
       "hospital": "cedar_point",
@@ -1770,34 +2025,34 @@
       "description": "Upper GI endoscopy with biopsy",
       "rates": 8,
       "payer_plans": 8,
-      "min": 1102.37,
-      "q1": 1241.01,
-      "median": 1348.63,
-      "q3": 1458.24,
-      "max": 1632.35,
-      "iqr": 217.24,
-      "max_over_min": 1.481,
-      "gross": 2837.04,
-      "discounted_cash": 1108.37,
-      "cash_vs_median": 0.822
+      "min": 1137.19,
+      "q1": 1263.16,
+      "median": 1414.56,
+      "q3": 1468.12,
+      "max": 1648.84,
+      "iqr": 204.96,
+      "max_over_min": 1.45,
+      "gross": 2943.45,
+      "discounted_cash": "",
+      "cash_vs_median": ""
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
       "code": "45378",
-      "description": "",
+      "description": "Colonoscopy, diagnostic",
       "rates": 8,
       "payer_plans": 8,
-      "min": 1247.88,
-      "q1": 1438.64,
-      "median": 1500.02,
-      "q3": 1611.43,
-      "max": 1754.98,
-      "iqr": 172.79,
-      "max_over_min": 1.406,
-      "gross": 3179.84,
-      "discounted_cash": 1186.33,
-      "cash_vs_median": 0.791
+      "min": 1215.71,
+      "q1": 1333.05,
+      "median": 1429.34,
+      "q3": 1627.94,
+      "max": 1933.86,
+      "iqr": 294.89,
+      "max_over_min": 1.591,
+      "gross": 3195.28,
+      "discounted_cash": 1214.24,
+      "cash_vs_median": 0.85
     },
     {
       "hospital": "cedar_point",
@@ -1806,16 +2061,16 @@
       "description": "Laparoscopic cholecystectomy",
       "rates": 8,
       "payer_plans": 8,
-      "min": 4121.43,
-      "q1": 4474.88,
-      "median": 4824.34,
-      "q3": 5957.41,
-      "max": 67849.5,
-      "iqr": 1482.53,
-      "max_over_min": 16.463,
-      "gross": 10584.11,
-      "discounted_cash": 4345.69,
-      "cash_vs_median": 0.901
+      "min": 4117.29,
+      "q1": 4313.14,
+      "median": 4950.78,
+      "q3": 5321.79,
+      "max": 5962.34,
+      "iqr": 1008.65,
+      "max_over_min": 1.448,
+      "gross": 10896.96,
+      "discounted_cash": 4150.95,
+      "cash_vs_median": 0.838
     },
     {
       "hospital": "cedar_point",
@@ -1824,16 +2079,16 @@
       "description": "Epidural injection, lumbar, with imaging",
       "rates": 8,
       "payer_plans": 8,
-      "min": 743.99,
-      "q1": 871.95,
-      "median": 922.52,
-      "q3": 993.57,
-      "max": 1058.64,
-      "iqr": 121.63,
-      "max_over_min": 1.423,
-      "gross": 1986.76,
-      "discounted_cash": "",
-      "cash_vs_median": ""
+      "min": 761.65,
+      "q1": 892.21,
+      "median": 946.24,
+      "q3": 1007.6,
+      "max": 1148.44,
+      "iqr": 115.39,
+      "max_over_min": 1.508,
+      "gross": 1926.19,
+      "discounted_cash": 816.09,
+      "cash_vs_median": 0.862
     },
     {
       "hospital": "cedar_point",
@@ -1842,34 +2097,34 @@
       "description": "Cataract surgery with intraocular lens",
       "rates": 8,
       "payer_plans": 8,
-      "min": 2273.85,
-      "q1": 2367.44,
-      "median": 2723.51,
-      "q3": 2816.64,
-      "max": 3038.31,
-      "iqr": 449.2,
-      "max_over_min": 1.336,
-      "gross": 5540.5,
-      "discounted_cash": 2239.97,
-      "cash_vs_median": 0.822
+      "min": 2280.8,
+      "q1": 2433.22,
+      "median": 2727.87,
+      "q3": 3317.85,
+      "max": 43087.35,
+      "iqr": 884.62,
+      "max_over_min": 18.891,
+      "gross": 5883.63,
+      "discounted_cash": 2328.47,
+      "cash_vs_median": 0.854
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
       "code": "70450",
       "description": "CT head or brain without contrast",
-      "rates": 8,
-      "payer_plans": 8,
-      "min": 344.02,
-      "q1": 355.02,
-      "median": 425.87,
-      "q3": 443.57,
-      "max": 524.48,
-      "iqr": 88.55,
-      "max_over_min": 1.525,
-      "gross": 855.2,
-      "discounted_cash": 322.53,
-      "cash_vs_median": 0.757
+      "rates": 7,
+      "payer_plans": 7,
+      "min": 333.21,
+      "q1": 383.59,
+      "median": 413.74,
+      "q3": 464.98,
+      "max": 522.58,
+      "iqr": 81.39,
+      "max_over_min": 1.568,
+      "gross": 898.56,
+      "discounted_cash": 396.05,
+      "cash_vs_median": 0.957
     },
     {
       "hospital": "cedar_point",
@@ -1878,16 +2133,16 @@
       "description": "Chest X-ray, 2 views",
       "rates": 8,
       "payer_plans": 8,
-      "min": 64.27,
-      "q1": 70.25,
-      "median": 80.91,
-      "q3": 89.02,
-      "max": 1081.95,
-      "iqr": 18.77,
-      "max_over_min": 16.834,
-      "gross": 166.52,
-      "discounted_cash": 62.54,
-      "cash_vs_median": 0.773
+      "min": 67.19,
+      "q1": 69.83,
+      "median": 75.92,
+      "q3": 80.9,
+      "max": 92.95,
+      "iqr": 11.06,
+      "max_over_min": 1.383,
+      "gross": 161.05,
+      "discounted_cash": 61.71,
+      "cash_vs_median": 0.813
     },
     {
       "hospital": "cedar_point",
@@ -1896,34 +2151,34 @@
       "description": "MRI lower extremity joint without contrast",
       "rates": 8,
       "payer_plans": 8,
-      "min": 610.42,
-      "q1": 730.46,
-      "median": 789.81,
-      "q3": 912.24,
-      "max": 943.95,
-      "iqr": 181.78,
-      "max_over_min": 1.546,
-      "gross": 1808.44,
-      "discounted_cash": 716.59,
-      "cash_vs_median": 0.907
+      "min": 673.99,
+      "q1": 695.2,
+      "median": 791.05,
+      "q3": 847.25,
+      "max": 890.7,
+      "iqr": 152.05,
+      "max_over_min": 1.322,
+      "gross": 1659.69,
+      "discounted_cash": 627.52,
+      "cash_vs_median": 0.793
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
       "code": "74177",
       "description": "CT abdomen and pelvis with contrast",
-      "rates": 7,
-      "payer_plans": 7,
-      "min": 749.85,
-      "q1": 821.04,
-      "median": 890.06,
-      "q3": 912.62,
-      "max": 940.91,
-      "iqr": 91.58,
-      "max_over_min": 1.255,
-      "gross": 1902.78,
-      "discounted_cash": 780.08,
-      "cash_vs_median": 0.876
+      "rates": 8,
+      "payer_plans": 8,
+      "min": 709.24,
+      "q1": 842.92,
+      "median": 902.13,
+      "q3": 955.73,
+      "max": 1056.22,
+      "iqr": 112.8,
+      "max_over_min": 1.489,
+      "gross": 2003.03,
+      "discounted_cash": 739.8,
+      "cash_vs_median": 0.82
     },
     {
       "hospital": "cedar_point",
@@ -1932,34 +2187,34 @@
       "description": "Screening mammography, bilateral",
       "rates": 8,
       "payer_plans": 8,
-      "min": 143.25,
-      "q1": 155.52,
-      "median": 175.04,
-      "q3": 193.91,
-      "max": 205.75,
-      "iqr": 38.39,
-      "max_over_min": 1.436,
-      "gross": 358.72,
-      "discounted_cash": 150.75,
-      "cash_vs_median": 0.861
+      "min": 149.2,
+      "q1": 161.44,
+      "median": 181.95,
+      "q3": 186.66,
+      "max": 200.66,
+      "iqr": 25.23,
+      "max_over_min": 1.345,
+      "gross": 362.89,
+      "discounted_cash": 133.21,
+      "cash_vs_median": 0.732
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
       "code": "80053",
-      "description": "Comprehensive metabolic panel",
+      "description": "",
       "rates": 8,
       "payer_plans": 8,
-      "min": 31.55,
-      "q1": 34.34,
-      "median": 37.22,
-      "q3": 39.2,
-      "max": 44.63,
-      "iqr": 4.86,
-      "max_over_min": 1.415,
-      "gross": 76.93,
-      "discounted_cash": 29.5,
-      "cash_vs_median": 0.793
+      "min": 31.58,
+      "q1": 33.59,
+      "median": 34.5,
+      "q3": 37.23,
+      "max": 42.25,
+      "iqr": 3.64,
+      "max_over_min": 1.338,
+      "gross": 77.1,
+      "discounted_cash": 27.8,
+      "cash_vs_median": 0.806
     },
     {
       "hospital": "cedar_point",
@@ -1968,34 +2223,52 @@
       "description": "Urinalysis, automated, with microscopy",
       "rates": 8,
       "payer_plans": 8,
-      "min": 11.67,
-      "q1": 13.41,
-      "median": 14.17,
-      "q3": 15.56,
-      "max": 16.96,
-      "iqr": 2.15,
-      "max_over_min": 1.453,
-      "gross": 29.94,
-      "discounted_cash": 11.52,
-      "cash_vs_median": 0.813
+      "min": 12.89,
+      "q1": 13.82,
+      "median": 14.38,
+      "q3": 15.82,
+      "max": 17.77,
+      "iqr": 2.0,
+      "max_over_min": 1.379,
+      "gross": 31.46,
+      "discounted_cash": 12.5,
+      "cash_vs_median": 0.87
     },
     {
       "hospital": "cedar_point",
       "code_type": "CPT",
-      "code": "93000",
-      "description": "Electrocardiogram, routine, with interpretation",
+      "code": "85025",
+      "description": "Complete blood count with differential",
       "rates": 8,
       "payer_plans": 8,
-      "min": 50.27,
-      "q1": 55.31,
-      "median": 59.33,
-      "q3": 68.97,
-      "max": 74.03,
-      "iqr": 13.66,
-      "max_over_min": 1.473,
-      "gross": 127.27,
-      "discounted_cash": 53.4,
-      "cash_vs_median": 0.9
+      "min": 20.4,
+      "q1": 21.89,
+      "median": 23.44,
+      "q3": 25.3,
+      "max": 33.17,
+      "iqr": 3.4,
+      "max_over_min": 1.626,
+      "gross": 51.38,
+      "discounted_cash": 20.4,
+      "cash_vs_median": 0.87
+    },
+    {
+      "hospital": "cedar_point",
+      "code_type": "CPT",
+      "code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "rates": 8,
+      "payer_plans": 8,
+      "min": 94.69,
+      "q1": 102.77,
+      "median": 114.55,
+      "q3": 135.19,
+      "max": 1677.15,
+      "iqr": 32.42,
+      "max_over_min": 17.712,
+      "gross": 245.37,
+      "discounted_cash": 88.44,
+      "cash_vs_median": 0.772
     },
     {
       "hospital": "cedar_point",
@@ -2004,16 +2277,16 @@
       "description": "Office or other outpatient visit, established patient, moderate complexity",
       "rates": 7,
       "payer_plans": 7,
-      "min": 144.96,
-      "q1": 152.14,
-      "median": 161.38,
-      "q3": 173.43,
-      "max": 215.34,
-      "iqr": 21.28,
-      "max_over_min": 1.486,
-      "gross": 343.26,
-      "discounted_cash": 137.82,
-      "cash_vs_median": 0.854
+      "min": 142.29,
+      "q1": 151.24,
+      "median": 161.68,
+      "q3": 167.31,
+      "max": 181.14,
+      "iqr": 16.07,
+      "max_over_min": 1.273,
+      "gross": 350.13,
+      "discounted_cash": 141.06,
+      "cash_vs_median": 0.872
     },
     {
       "hospital": "cedar_point",
@@ -2022,16 +2295,16 @@
       "description": "Emergency department visit, moderate severity",
       "rates": 8,
       "payer_plans": 8,
-      "min": 257.53,
-      "q1": 285.3,
-      "median": 305.64,
-      "q3": 320.0,
-      "max": 379.11,
-      "iqr": 34.69,
-      "max_over_min": 1.472,
-      "gross": 651.4,
-      "discounted_cash": 251.85,
-      "cash_vs_median": 0.824
+      "min": 278.04,
+      "q1": 296.04,
+      "median": 310.97,
+      "q3": 328.78,
+      "max": 341.53,
+      "iqr": 32.74,
+      "max_over_min": 1.228,
+      "gross": 663.2,
+      "discounted_cash": 258.77,
+      "cash_vs_median": 0.832
     },
     {
       "hospital": "cedar_point",
@@ -2040,16 +2313,16 @@
       "description": "Crutches, underarm, adjustable",
       "rates": 8,
       "payer_plans": 8,
-      "min": 37.89,
-      "q1": 39.95,
-      "median": 43.72,
-      "q3": 49.4,
-      "max": 50.75,
-      "iqr": 9.45,
-      "max_over_min": 1.339,
-      "gross": 97.46,
-      "discounted_cash": 36.97,
-      "cash_vs_median": 0.846
+      "min": 37.15,
+      "q1": 38.99,
+      "median": 42.52,
+      "q3": 47.25,
+      "max": 53.65,
+      "iqr": 8.26,
+      "max_over_min": 1.444,
+      "gross": 95.49,
+      "discounted_cash": 40.09,
+      "cash_vs_median": 0.943
     },
     {
       "hospital": "cedar_point",
@@ -2058,34 +2331,34 @@
       "description": "Administration of influenza vaccine",
       "rates": 8,
       "payer_plans": 8,
-      "min": 22.58,
-      "q1": 27.09,
-      "median": 27.99,
-      "q3": 30.79,
-      "max": 36.28,
-      "iqr": 3.7,
-      "max_over_min": 1.607,
-      "gross": 59.82,
-      "discounted_cash": 23.46,
-      "cash_vs_median": 0.838
+      "min": 21.23,
+      "q1": 24.0,
+      "median": 27.68,
+      "q3": 30.36,
+      "max": 35.4,
+      "iqr": 6.36,
+      "max_over_min": 1.667,
+      "gross": 59.37,
+      "discounted_cash": 26.28,
+      "cash_vs_median": 0.95
     },
     {
       "hospital": "cedar_point",
       "code_type": "HCPCS",
       "code": "J1100",
       "description": "Injection, dexamethasone sodium phosphate, 1 mg",
-      "rates": 7,
-      "payer_plans": 7,
-      "min": 4.25,
-      "q1": 4.61,
-      "median": 4.83,
-      "q3": 5.34,
-      "max": 5.73,
-      "iqr": 0.74,
-      "max_over_min": 1.348,
-      "gross": 10.39,
-      "discounted_cash": 4.41,
-      "cash_vs_median": 0.913
+      "rates": 8,
+      "payer_plans": 8,
+      "min": 3.96,
+      "q1": 4.38,
+      "median": 4.86,
+      "q3": 5.31,
+      "max": 5.6,
+      "iqr": 0.93,
+      "max_over_min": 1.414,
+      "gross": 10.41,
+      "discounted_cash": 4.03,
+      "cash_vs_median": 0.83
     },
     {
       "hospital": "cedar_point",
@@ -2094,34 +2367,34 @@
       "description": "Injection, midazolam, 1 mg",
       "rates": 8,
       "payer_plans": 8,
-      "min": 3.33,
-      "q1": 3.65,
+      "min": 3.19,
+      "q1": 3.67,
       "median": 4.04,
-      "q3": 4.4,
-      "max": 4.61,
-      "iqr": 0.76,
-      "max_over_min": 1.384,
-      "gross": 8.59,
-      "discounted_cash": 3.42,
-      "cash_vs_median": 0.845
+      "q3": 4.38,
+      "max": 5.01,
+      "iqr": 0.72,
+      "max_over_min": 1.571,
+      "gross": 8.73,
+      "discounted_cash": 3.25,
+      "cash_vs_median": 0.803
     },
     {
       "hospital": "cedar_point",
       "code_type": "MS-DRG",
       "code": "291",
       "description": "Heart failure and shock with MCC",
-      "rates": 8,
-      "payer_plans": 8,
-      "min": 7925.28,
-      "q1": 8981.4,
-      "median": 9846.59,
-      "q3": 10476.37,
-      "max": 12702.09,
-      "iqr": 1494.97,
-      "max_over_min": 1.603,
-      "gross": 21196.46,
-      "discounted_cash": 8367.87,
-      "cash_vs_median": 0.85
+      "rates": 7,
+      "payer_plans": 7,
+      "min": 8331.6,
+      "q1": 9238.13,
+      "median": 9504.99,
+      "q3": 10756.83,
+      "max": 11706.89,
+      "iqr": 1518.7,
+      "max_over_min": 1.405,
+      "gross": 21814.8,
+      "discounted_cash": 9388.36,
+      "cash_vs_median": 0.988
     },
     {
       "hospital": "cedar_point",
@@ -2130,16 +2403,16 @@
       "description": "Heart failure and shock with CC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 5388.28,
-      "q1": 5781.96,
-      "median": 6499.51,
-      "q3": 6980.64,
-      "max": 8079.84,
-      "iqr": 1198.68,
-      "max_over_min": 1.5,
-      "gross": 13981.81,
-      "discounted_cash": 5515.09,
-      "cash_vs_median": 0.849
+      "min": 5803.04,
+      "q1": 6138.0,
+      "median": 6490.49,
+      "q3": 7273.5,
+      "max": 8550.53,
+      "iqr": 1135.5,
+      "max_over_min": 1.473,
+      "gross": "",
+      "discounted_cash": 5228.38,
+      "cash_vs_median": 0.806
     },
     {
       "hospital": "cedar_point",
@@ -2148,16 +2421,16 @@
       "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 3774.35,
-      "q1": 4093.22,
-      "median": 4421.61,
-      "q3": 4840.66,
-      "max": 5114.19,
-      "iqr": 747.44,
-      "max_over_min": 1.355,
-      "gross": 9490.74,
-      "discounted_cash": 3638.8,
-      "cash_vs_median": 0.823
+      "min": 3770.69,
+      "q1": 4126.86,
+      "median": 4596.81,
+      "q3": 5093.61,
+      "max": 5224.69,
+      "iqr": 966.74,
+      "max_over_min": 1.386,
+      "gross": 9792.55,
+      "discounted_cash": 4055.8,
+      "cash_vs_median": 0.882
     },
     {
       "hospital": "cedar_point",
@@ -2166,16 +2439,16 @@
       "description": "Spinal fusion except cervical without MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 26699.15,
-      "q1": 27759.75,
-      "median": 29940.28,
-      "q3": 32113.28,
-      "max": 35953.36,
-      "iqr": 4353.53,
-      "max_over_min": 1.347,
-      "gross": "",
-      "discounted_cash": 25018.65,
-      "cash_vs_median": 0.836
+      "min": 25997.84,
+      "q1": 26621.39,
+      "median": 31677.06,
+      "q3": 32738.62,
+      "max": 39898.06,
+      "iqr": 6117.22,
+      "max_over_min": 1.535,
+      "gross": 66860.55,
+      "discounted_cash": 26583.59,
+      "cash_vs_median": 0.839
     },
     {
       "hospital": "cedar_point",
@@ -2184,16 +2457,16 @@
       "description": "Major hip and knee joint replacement without MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 17298.59,
-      "q1": 17763.71,
-      "median": 19163.93,
-      "q3": 20801.5,
-      "max": 26067.52,
-      "iqr": 3037.8,
-      "max_over_min": 1.507,
-      "gross": 42570.06,
-      "discounted_cash": 16828.14,
-      "cash_vs_median": 0.878
+      "min": 16953.13,
+      "q1": 19424.56,
+      "median": 20682.85,
+      "q3": 21249.23,
+      "max": 22398.64,
+      "iqr": 1824.67,
+      "max_over_min": 1.321,
+      "gross": 41696.46,
+      "discounted_cash": 17414.81,
+      "cash_vs_median": 0.842
     },
     {
       "hospital": "cedar_point",
@@ -2202,16 +2475,16 @@
       "description": "Kidney and urinary tract infections without MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 4278.24,
-      "q1": 4567.13,
-      "median": 5024.69,
-      "q3": 5354.76,
-      "max": 5843.32,
-      "iqr": 787.63,
-      "max_over_min": 1.366,
-      "gross": 10499.07,
-      "discounted_cash": 3930.19,
-      "cash_vs_median": 0.782
+      "min": 4240.9,
+      "q1": 4459.75,
+      "median": 5128.59,
+      "q3": 5430.62,
+      "max": 5848.08,
+      "iqr": 970.87,
+      "max_over_min": 1.379,
+      "gross": 10576.25,
+      "discounted_cash": 4209.63,
+      "cash_vs_median": 0.821
     },
     {
       "hospital": "cedar_point",
@@ -2220,16 +2493,16 @@
       "description": "Vaginal delivery without complicating diagnoses",
       "rates": 7,
       "payer_plans": 7,
-      "min": 4962.49,
-      "q1": 5363.08,
-      "median": 5888.26,
-      "q3": 6871.46,
-      "max": 7745.38,
-      "iqr": 1508.38,
-      "max_over_min": 1.561,
-      "gross": 12341.04,
-      "discounted_cash": 5057.3,
-      "cash_vs_median": 0.859
+      "min": 5041.97,
+      "q1": 5372.9,
+      "median": 5614.68,
+      "q3": 6584.95,
+      "max": 7117.2,
+      "iqr": 1212.05,
+      "max_over_min": 1.412,
+      "gross": 12875.01,
+      "discounted_cash": 4484.4,
+      "cash_vs_median": 0.799
     },
     {
       "hospital": "cedar_point",
@@ -2238,16 +2511,16 @@
       "description": "Cesarean section without sterilization without CC or MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 7565.14,
-      "q1": 8483.87,
-      "median": 9973.51,
-      "q3": 10719.07,
-      "max": 10828.63,
-      "iqr": 2235.2,
-      "max_over_min": 1.431,
-      "gross": 19804.32,
-      "discounted_cash": 8101.14,
-      "cash_vs_median": 0.812
+      "min": 7656.2,
+      "q1": 8897.32,
+      "median": 9205.51,
+      "q3": 10541.25,
+      "max": 11356.21,
+      "iqr": 1643.93,
+      "max_over_min": 1.483,
+      "gross": 19887.78,
+      "discounted_cash": 7538.32,
+      "cash_vs_median": 0.819
     },
     {
       "hospital": "cedar_point",
@@ -2256,640 +2529,1246 @@
       "description": "Septicemia without mechanical ventilation with MCC",
       "rates": 8,
       "payer_plans": 8,
-      "min": 11922.58,
-      "q1": 13379.61,
-      "median": 14313.94,
-      "q3": 16386.28,
-      "max": 16660.97,
-      "iqr": 3006.67,
-      "max_over_min": 1.397,
-      "gross": 30997.96,
-      "discounted_cash": 12180.54,
+      "min": 11234.16,
+      "q1": 12365.45,
+      "median": 13727.82,
+      "q3": 15115.93,
+      "max": 16330.53,
+      "iqr": 2750.47,
+      "max_over_min": 1.454,
+      "gross": 29235.52,
+      "discounted_cash": 11758.5,
+      "cash_vs_median": 0.857
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "29881",
+      "description": "Knee arthroscopy with meniscectomy",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 4202.03,
+      "q1": 4408.87,
+      "median": 4622.8,
+      "q3": 5065.57,
+      "max": 5812.51,
+      "iqr": 656.7,
+      "max_over_min": 1.383,
+      "gross": 10016.86,
+      "discounted_cash": 3902.8,
+      "cash_vs_median": 0.844
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "36415",
+      "description": "Collection of venous blood by venipuncture",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 11.14,
+      "q1": 11.9,
+      "median": 12.98,
+      "q3": 13.23,
+      "max": 14.37,
+      "iqr": 1.33,
+      "max_over_min": 1.29,
+      "gross": 25.91,
+      "discounted_cash": 10.3,
+      "cash_vs_median": 0.794
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "43239",
+      "description": "Upper GI endoscopy with biopsy",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 1524.32,
+      "q1": 1691.91,
+      "median": 1760.46,
+      "q3": 1795.73,
+      "max": 2023.26,
+      "iqr": 103.82,
+      "max_over_min": 1.327,
+      "gross": 3482.71,
+      "discounted_cash": 1357.84,
+      "cash_vs_median": 0.771
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "45378",
+      "description": "Colonoscopy, diagnostic",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 1619.66,
+      "q1": 1775.1,
+      "median": 1854.7,
+      "q3": 2002.82,
+      "max": 2102.93,
+      "iqr": 227.73,
+      "max_over_min": 1.298,
+      "gross": 3761.35,
+      "discounted_cash": 1528.29,
+      "cash_vs_median": 0.824
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "47562",
+      "description": "Laparoscopic cholecystectomy",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 5439.89,
+      "q1": 6082.61,
+      "median": 6428.39,
+      "q3": 6845.9,
+      "max": 7155.58,
+      "iqr": 763.28,
+      "max_over_min": 1.315,
+      "gross": 13026.41,
+      "discounted_cash": 5395.04,
+      "cash_vs_median": 0.839
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "64483",
+      "description": "Epidural injection, lumbar, with imaging",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 1008.01,
+      "q1": 1065.66,
+      "median": 1125.68,
+      "q3": 1253.1,
+      "max": 1420.1,
+      "iqr": 187.43,
+      "max_over_min": 1.409,
+      "gross": 2389.68,
+      "discounted_cash": 988.14,
+      "cash_vs_median": 0.878
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "66984",
+      "description": "Cataract surgery with intraocular lens",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 2891.86,
+      "q1": 3295.86,
+      "median": 3356.39,
+      "q3": 3592.95,
+      "max": 3915.59,
+      "iqr": 297.09,
+      "max_over_min": 1.354,
+      "gross": "",
+      "discounted_cash": 2787.67,
+      "cash_vs_median": 0.831
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "70450",
+      "description": "",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 477.76,
+      "q1": 510.47,
+      "median": 517.84,
+      "q3": 552.39,
+      "max": 631.78,
+      "iqr": 41.92,
+      "max_over_min": 1.322,
+      "gross": 1111.64,
+      "discounted_cash": 427.66,
+      "cash_vs_median": 0.826
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "71046",
+      "description": "Chest X-ray, 2 views",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 87.57,
+      "q1": 90.56,
+      "median": 98.22,
+      "q3": 105.93,
+      "max": 107.76,
+      "iqr": 15.37,
+      "max_over_min": 1.231,
+      "gross": 200.63,
+      "discounted_cash": 82.9,
+      "cash_vs_median": 0.844
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "74177",
+      "description": "CT abdomen and pelvis with contrast",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 980.56,
+      "q1": 1045.79,
+      "median": 1129.29,
+      "q3": 1208.45,
+      "max": 1252.71,
+      "iqr": 162.65,
+      "max_over_min": 1.278,
+      "gross": 2342.85,
+      "discounted_cash": 952.02,
+      "cash_vs_median": 0.843
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "76805",
+      "description": "Obstetric ultrasound, complete",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 245.75,
+      "q1": 247.24,
+      "median": 252.56,
+      "q3": 265.27,
+      "max": 271.87,
+      "iqr": 18.03,
+      "max_over_min": 1.106,
+      "gross": 532.67,
+      "discounted_cash": 228.8,
+      "cash_vs_median": 0.906
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "77067",
+      "description": "Screening mammography, bilateral",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 186.53,
+      "q1": 194.69,
+      "median": 201.74,
+      "q3": 224.75,
+      "max": 261.34,
+      "iqr": 30.06,
+      "max_over_min": 1.401,
+      "gross": 439.79,
+      "discounted_cash": 175.06,
+      "cash_vs_median": 0.868
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "80053",
+      "description": "Comprehensive metabolic panel",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 38.78,
+      "q1": 43.18,
+      "median": 47.59,
+      "q3": 49.5,
+      "max": 52.22,
+      "iqr": 6.32,
+      "max_over_min": 1.347,
+      "gross": 96.94,
+      "discounted_cash": 37.63,
+      "cash_vs_median": 0.791
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "85025",
+      "description": "Complete blood count with differential",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 26.28,
+      "q1": 27.74,
+      "median": 29.92,
+      "q3": 31.99,
+      "max": 34.09,
+      "iqr": 4.25,
+      "max_over_min": 1.297,
+      "gross": 59.53,
+      "discounted_cash": 25.43,
+      "cash_vs_median": 0.85
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "97110",
+      "description": "Therapeutic exercise, 15 minutes",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 59.06,
+      "q1": 68.39,
+      "median": 71.42,
+      "q3": 74.17,
+      "max": 76.61,
+      "iqr": 5.78,
+      "max_over_min": 1.297,
+      "gross": 152.07,
+      "discounted_cash": 61.29,
+      "cash_vs_median": 0.858
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 122.27,
+      "q1": 132.74,
+      "median": 141.27,
+      "q3": 158.19,
+      "max": 167.43,
+      "iqr": 25.44,
+      "max_over_min": 1.369,
+      "gross": 291.32,
+      "discounted_cash": 111.29,
+      "cash_vs_median": 0.788
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "99214",
+      "description": "Office or other outpatient visit, established patient, moderate complexity",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 187.66,
+      "q1": 193.87,
+      "median": 201.85,
+      "q3": 220.37,
+      "max": 235.92,
+      "iqr": 26.5,
+      "max_over_min": 1.257,
+      "gross": 439.56,
+      "discounted_cash": 166.41,
+      "cash_vs_median": 0.824
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "CPT",
+      "code": "99283",
+      "description": "Emergency department visit, moderate severity",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 332.33,
+      "q1": 343.84,
+      "median": 368.36,
+      "q3": 393.19,
+      "max": 7672.35,
+      "iqr": 49.36,
+      "max_over_min": 23.087,
+      "gross": 772.63,
+      "discounted_cash": 312.91,
+      "cash_vs_median": 0.849
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "HCPCS",
+      "code": "A0425",
+      "description": "Ground ambulance mileage, per statute mile",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 12.16,
+      "q1": 13.81,
+      "median": 14.41,
+      "q3": 15.44,
+      "max": 16.44,
+      "iqr": 1.62,
+      "max_over_min": 1.352,
+      "gross": 29.38,
+      "discounted_cash": "",
+      "cash_vs_median": ""
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "HCPCS",
+      "code": "E0114",
+      "description": "Crutches, underarm, adjustable",
+      "rates": 5,
+      "payer_plans": 5,
+      "min": 47.17,
+      "q1": 49.35,
+      "median": 49.86,
+      "q3": 57.17,
+      "max": 63.83,
+      "iqr": 7.82,
+      "max_over_min": 1.353,
+      "gross": 113.28,
+      "discounted_cash": 43.6,
+      "cash_vs_median": 0.874
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "HCPCS",
+      "code": "G0008",
+      "description": "Administration of influenza vaccine",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 31.96,
+      "q1": 33.56,
+      "median": 36.52,
+      "q3": 38.97,
+      "max": 43.6,
+      "iqr": 5.41,
+      "max_over_min": 1.364,
+      "gross": 73.5,
+      "discounted_cash": 31.08,
       "cash_vs_median": 0.851
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "HCPCS",
+      "code": "J1100",
+      "description": "Injection, dexamethasone sodium phosphate, 1 mg",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 5.34,
+      "q1": 5.84,
+      "median": 5.92,
+      "q3": 6.31,
+      "max": 6.67,
+      "iqr": 0.47,
+      "max_over_min": 1.249,
+      "gross": 12.43,
+      "discounted_cash": 4.62,
+      "cash_vs_median": 0.78
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "HCPCS",
+      "code": "J2250",
+      "description": "Injection, midazolam, 1 mg",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 4.38,
+      "q1": 4.8,
+      "median": 5.1,
+      "q3": 5.4,
+      "max": 5.72,
+      "iqr": 0.6,
+      "max_over_min": 1.306,
+      "gross": 10.64,
+      "discounted_cash": 4.26,
+      "cash_vs_median": 0.836
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "194",
+      "description": "Simple pneumonia and pleurisy with CC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 6906.59,
+      "q1": 7559.68,
+      "median": 7880.34,
+      "q3": 8589.07,
+      "max": 9390.41,
+      "iqr": 1029.39,
+      "max_over_min": 1.36,
+      "gross": 16681.75,
+      "discounted_cash": 7035.24,
+      "cash_vs_median": 0.893
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "291",
+      "description": "Heart failure and shock with MCC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 10901.45,
+      "q1": 11559.94,
+      "median": 12744.84,
+      "q3": 13941.02,
+      "max": 15351.86,
+      "iqr": 2381.07,
+      "max_over_min": 1.408,
+      "gross": 25578.01,
+      "discounted_cash": 10137.97,
+      "cash_vs_median": 0.795
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "392",
+      "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 5220.88,
+      "q1": 5339.78,
+      "median": 5480.42,
+      "q3": 6222.15,
+      "max": 7022.7,
+      "iqr": 882.38,
+      "max_over_min": 1.345,
+      "gross": 12304.92,
+      "discounted_cash": 4898.81,
+      "cash_vs_median": 0.894
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "460",
+      "description": "Spinal fusion except cervical without MCC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 36129.41,
+      "q1": 36715.8,
+      "median": 38222.64,
+      "q3": 40292.77,
+      "max": 44700.5,
+      "iqr": 3576.97,
+      "max_over_min": 1.237,
+      "gross": 78405.03,
+      "discounted_cash": 32538.8,
+      "cash_vs_median": 0.851
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "470",
+      "description": "Major hip and knee joint replacement without MCC",
+      "rates": 5,
+      "payer_plans": 5,
+      "min": 20759.48,
+      "q1": 22899.51,
+      "median": 23515.53,
+      "q3": 25854.03,
+      "max": 27732.11,
+      "iqr": 2954.52,
+      "max_over_min": 1.336,
+      "gross": 50019.41,
+      "discounted_cash": 20334.44,
+      "cash_vs_median": 0.865
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "690",
+      "description": "Kidney and urinary tract infections without MCC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 5687.41,
+      "q1": 5716.62,
+      "median": 5937.16,
+      "q3": 6749.12,
+      "max": 7719.09,
+      "iqr": 1032.5,
+      "max_over_min": 1.357,
+      "gross": 12890.09,
+      "discounted_cash": 5098.85,
+      "cash_vs_median": 0.859
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "775",
+      "description": "Vaginal delivery without complicating diagnoses",
+      "rates": 5,
+      "payer_plans": 5,
+      "min": 6260.9,
+      "q1": 6787.58,
+      "median": 6800.17,
+      "q3": 8417.61,
+      "max": 9733.6,
+      "iqr": 1630.03,
+      "max_over_min": 1.555,
+      "gross": 15681.75,
+      "discounted_cash": 5752.88,
+      "cash_vs_median": 0.846
+    },
+    {
+      "hospital": "dogwood_hollow",
+      "code_type": "MS-DRG",
+      "code": "788",
+      "description": "Cesarean section without sterilization without CC or MCC",
+      "rates": 6,
+      "payer_plans": 6,
+      "min": 10898.67,
+      "q1": 11703.06,
+      "median": 11760.46,
+      "q3": 12305.36,
+      "max": 15087.37,
+      "iqr": 602.3,
+      "max_over_min": 1.384,
+      "gross": 24974.11,
+      "discounted_cash": 9830.48,
+      "cash_vs_median": 0.836
     }
   ],
   "compare": [
     {
-      "code_type": "CPT",
-      "code": "47562",
-      "description": "Laparoscopic cholecystectomy",
+      "code_type": "HCPCS",
+      "code": "E0114",
+      "description": "Crutches, underarm, adjustable",
       "median_negotiated": {
-        "alder_valley": 6120.92,
-        "birchwood": 7339.83,
-        "cedar_point": 4824.34
+        "alder_valley": 52.73,
+        "birchwood": 65.47,
+        "cedar_point": 42.52,
+        "dogwood_hollow": 49.86
       },
       "discounted_cash": {
-        "alder_valley": 5033.01,
-        "birchwood": 5723.67,
-        "cedar_point": 4345.69
+        "alder_valley": 45.12,
+        "birchwood": 57.47,
+        "cedar_point": 40.09,
+        "dogwood_hollow": 43.6
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.521
+      "high_over_low": 1.54
+    },
+    {
+      "code_type": "CPT",
+      "code": "64483",
+      "description": "Epidural injection, lumbar, with imaging",
+      "median_negotiated": {
+        "alder_valley": 1130.13,
+        "birchwood": 1445.85,
+        "cedar_point": 946.24,
+        "dogwood_hollow": 1125.68
+      },
+      "discounted_cash": {
+        "alder_valley": 911.94,
+        "birchwood": 1077.96,
+        "cedar_point": 816.09,
+        "dogwood_hollow": 988.14
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.528
     },
     {
       "code_type": "MS-DRG",
       "code": "775",
       "description": "Vaginal delivery without complicating diagnoses",
       "median_negotiated": {
-        "alder_valley": 6990.38,
-        "birchwood": 8863.81,
-        "cedar_point": 5888.26
+        "alder_valley": 7240.41,
+        "birchwood": 8559.57,
+        "cedar_point": 5614.68,
+        "dogwood_hollow": 6800.17
       },
       "discounted_cash": {
-        "alder_valley": 5572.91,
-        "birchwood": 7171.15,
-        "cedar_point": 5057.3
+        "alder_valley": 5623.69,
+        "birchwood": 6866.83,
+        "cedar_point": 4484.4,
+        "dogwood_hollow": 5752.88
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.505
-    },
-    {
-      "code_type": "CPT",
-      "code": "36415",
-      "description": "Collection of venous blood by venipuncture",
-      "median_negotiated": {
-        "alder_valley": 11.85,
-        "birchwood": 13.17,
-        "cedar_point": 8.83
-      },
-      "discounted_cash": {
-        "alder_valley": 9.32,
-        "birchwood": 12.36,
-        "cedar_point": 8.34
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.492
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "392",
-      "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
-      "median_negotiated": {
-        "alder_valley": 5354.86,
-        "birchwood": 6578.68,
-        "cedar_point": 4421.61
-      },
-      "discounted_cash": {
-        "alder_valley": 4359.34,
-        "birchwood": 5444.76,
-        "cedar_point": 3638.8
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.488
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "291",
-      "description": "Heart failure and shock with MCC",
-      "median_negotiated": {
-        "alder_valley": 11887.38,
-        "birchwood": 14466.65,
-        "cedar_point": 9846.59
-      },
-      "discounted_cash": {
-        "alder_valley": 11275.86,
-        "birchwood": 13158.39,
-        "cedar_point": 8367.87
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.469
-    },
-    {
-      "code_type": "CPT",
-      "code": "66984",
-      "description": "Cataract surgery with intraocular lens",
-      "median_negotiated": {
-        "alder_valley": 3321.99,
-        "birchwood": 3983.78,
-        "cedar_point": 2723.51
-      },
-      "discounted_cash": {
-        "alder_valley": 2691.96,
-        "birchwood": 3265.09,
-        "cedar_point": 2239.97
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.463
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "292",
-      "description": "Heart failure and shock with CC",
-      "median_negotiated": {
-        "alder_valley": 7876.39,
-        "birchwood": 9495.03,
-        "cedar_point": 6499.51
-      },
-      "discounted_cash": {
-        "alder_valley": 6642.63,
-        "birchwood": 7048.79,
-        "cedar_point": 5515.09
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.461
-    },
-    {
-      "code_type": "CPT",
-      "code": "81001",
-      "description": "Urinalysis, automated, with microscopy",
-      "median_negotiated": {
-        "alder_valley": 16.86,
-        "birchwood": 20.69,
-        "cedar_point": 14.17
-      },
-      "discounted_cash": {
-        "alder_valley": 15.02,
-        "birchwood": 16.15,
-        "cedar_point": 11.52
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.46
+      "high_over_low": 1.524
     },
     {
       "code_type": "CPT",
       "code": "80053",
       "description": "Comprehensive metabolic panel",
       "median_negotiated": {
-        "alder_valley": 47.45,
-        "birchwood": 54.3,
-        "cedar_point": 37.22
+        "alder_valley": 44.59,
+        "birchwood": 52.28,
+        "cedar_point": 34.5,
+        "dogwood_hollow": 47.59
       },
       "discounted_cash": {
-        "alder_valley": 34.44,
-        "birchwood": 45.3,
-        "cedar_point": 29.5
+        "alder_valley": 33.25,
+        "birchwood": 46.78,
+        "cedar_point": 27.8,
+        "dogwood_hollow": 37.63
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.459
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "460",
-      "description": "Spinal fusion except cervical without MCC",
-      "median_negotiated": {
-        "alder_valley": 37061.85,
-        "birchwood": 43667.06,
-        "cedar_point": 29940.28
-      },
-      "discounted_cash": {
-        "alder_valley": 30804.28,
-        "birchwood": 37479.13,
-        "cedar_point": 25018.65
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.458
+      "high_over_low": 1.515
     },
     {
       "code_type": "CPT",
-      "code": "43239",
-      "description": "Upper GI endoscopy with biopsy",
+      "code": "81001",
+      "description": "Urinalysis, automated, with microscopy",
       "median_negotiated": {
-        "alder_valley": 1575.43,
-        "birchwood": 1950.13,
-        "cedar_point": 1348.63
+        "alder_valley": 18.94,
+        "birchwood": 21.69,
+        "cedar_point": 14.38
       },
       "discounted_cash": {
-        "alder_valley": 1312.07,
-        "birchwood": 1551.08,
-        "cedar_point": 1108.37
+        "alder_valley": 15.19,
+        "birchwood": 17.68,
+        "cedar_point": 12.5
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.446
+      "high_over_low": 1.509
     },
     {
       "code_type": "CPT",
       "code": "45378",
       "description": "Colonoscopy, diagnostic",
       "median_negotiated": {
-        "birchwood": 2168.68,
-        "cedar_point": 1500.02
+        "alder_valley": 1840.03,
+        "birchwood": 2143.53,
+        "cedar_point": 1429.34,
+        "dogwood_hollow": 1854.7
       },
       "discounted_cash": {
-        "birchwood": 1777.55,
-        "cedar_point": 1186.33
+        "alder_valley": 1350.55,
+        "birchwood": 1632.7,
+        "cedar_point": 1214.24,
+        "dogwood_hollow": 1528.29
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.446
-    },
-    {
-      "code_type": "CPT",
-      "code": "64483",
-      "description": "Epidural injection, lumbar, with imaging",
-      "median_negotiated": {
-        "alder_valley": 1189.74,
-        "birchwood": 1323.19,
-        "cedar_point": 922.52
-      },
-      "discounted_cash": {
-        "alder_valley": 992.8,
-        "birchwood": 1155.86,
-        "cedar_point": ""
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.434
-    },
-    {
-      "code_type": "HCPCS",
-      "code": "G0008",
-      "description": "Administration of influenza vaccine",
-      "median_negotiated": {
-        "alder_valley": 34.61,
-        "birchwood": 39.99,
-        "cedar_point": 27.99
-      },
-      "discounted_cash": {
-        "alder_valley": 28.33,
-        "birchwood": 30.6,
-        "cedar_point": 23.46
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.429
-    },
-    {
-      "code_type": "CPT",
-      "code": "93000",
-      "description": "Electrocardiogram, routine, with interpretation",
-      "median_negotiated": {
-        "alder_valley": 75.86,
-        "birchwood": 84.44,
-        "cedar_point": 59.33
-      },
-      "discounted_cash": {
-        "alder_valley": 58.81,
-        "birchwood": 70.02,
-        "cedar_point": 53.4
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.423
-    },
-    {
-      "code_type": "CPT",
-      "code": "73721",
-      "description": "MRI lower extremity joint without contrast",
-      "median_negotiated": {
-        "alder_valley": 923.46,
-        "birchwood": 1111.37,
-        "cedar_point": 789.81
-      },
-      "discounted_cash": {
-        "alder_valley": 791.19,
-        "birchwood": 987.04,
-        "cedar_point": 716.59
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.407
+      "high_over_low": 1.5
     },
     {
       "code_type": "MS-DRG",
-      "code": "690",
-      "description": "Kidney and urinary tract infections without MCC",
+      "code": "291",
+      "description": "Heart failure and shock with MCC",
       "median_negotiated": {
-        "alder_valley": 5793.03,
-        "birchwood": 7060.41,
-        "cedar_point": 5024.69
+        "alder_valley": 12088.52,
+        "birchwood": 14164.49,
+        "cedar_point": 9504.99,
+        "dogwood_hollow": 12744.84
       },
       "discounted_cash": {
-        "alder_valley": 5002.12,
-        "birchwood": 5543.52,
-        "cedar_point": 3930.19
+        "alder_valley": 10278.43,
+        "birchwood": 11456.79,
+        "cedar_point": 9388.36,
+        "dogwood_hollow": 10137.97
       },
       "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.405
-    },
-    {
-      "code_type": "HCPCS",
-      "code": "J2250",
-      "description": "Injection, midazolam, 1 mg",
-      "median_negotiated": {
-        "birchwood": 5.63,
-        "cedar_point": 4.04
-      },
-      "discounted_cash": {
-        "birchwood": "",
-        "cedar_point": 3.42
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.393
-    },
-    {
-      "code_type": "HCPCS",
-      "code": "E0114",
-      "description": "Crutches, underarm, adjustable",
-      "median_negotiated": {
-        "alder_valley": 53.51,
-        "birchwood": 60.75,
-        "cedar_point": 43.72
-      },
-      "discounted_cash": {
-        "alder_valley": 42.44,
-        "birchwood": 49.77,
-        "cedar_point": 36.97
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.389
-    },
-    {
-      "code_type": "CPT",
-      "code": "99214",
-      "description": "Office or other outpatient visit, established patient, moderate complexity",
-      "median_negotiated": {
-        "alder_valley": 200.67,
-        "birchwood": 224.18,
-        "cedar_point": 161.38
-      },
-      "discounted_cash": {
-        "alder_valley": 174.46,
-        "birchwood": 188.81,
-        "cedar_point": 137.82
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.389
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "871",
-      "description": "Septicemia without mechanical ventilation with MCC",
-      "median_negotiated": {
-        "alder_valley": 17655.71,
-        "birchwood": 19876.03,
-        "cedar_point": 14313.94
-      },
-      "discounted_cash": {
-        "alder_valley": 13801.9,
-        "birchwood": 15316.38,
-        "cedar_point": 12180.54
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.389
-    },
-    {
-      "code_type": "CPT",
-      "code": "77067",
-      "description": "Screening mammography, bilateral",
-      "median_negotiated": {
-        "alder_valley": 207.95,
-        "birchwood": 240.55,
-        "cedar_point": 175.04
-      },
-      "discounted_cash": {
-        "alder_valley": 166.29,
-        "birchwood": 186.82,
-        "cedar_point": 150.75
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.374
-    },
-    {
-      "code_type": "CPT",
-      "code": "71046",
-      "description": "Chest X-ray, 2 views",
-      "median_negotiated": {
-        "birchwood": 110.94,
-        "cedar_point": 80.91
-      },
-      "discounted_cash": {
-        "birchwood": 95.18,
-        "cedar_point": 62.54
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.371
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "470",
-      "description": "Major hip and knee joint replacement without MCC",
-      "median_negotiated": {
-        "alder_valley": 26087.92,
-        "birchwood": 26221.01,
-        "cedar_point": 19163.93
-      },
-      "discounted_cash": {
-        "alder_valley": 19220.74,
-        "birchwood": 22983.08,
-        "cedar_point": 16828.14
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.368
-    },
-    {
-      "code_type": "CPT",
-      "code": "99283",
-      "description": "Emergency department visit, moderate severity",
-      "median_negotiated": {
-        "alder_valley": 387.06,
-        "birchwood": 417.8,
-        "cedar_point": 305.64
-      },
-      "discounted_cash": {
-        "alder_valley": 293.28,
-        "birchwood": 348.03,
-        "cedar_point": 251.85
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.367
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "788",
-      "description": "Cesarean section without sterilization without CC or MCC",
-      "median_negotiated": {
-        "alder_valley": 11773.94,
-        "birchwood": 13496.33,
-        "cedar_point": 9973.51
-      },
-      "discounted_cash": {
-        "alder_valley": 9261.0,
-        "birchwood": 11787.87,
-        "cedar_point": 8101.14
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.353
-    },
-    {
-      "code_type": "CPT",
-      "code": "29881",
-      "description": "Knee arthroscopy with meniscectomy",
-      "median_negotiated": {
-        "alder_valley": 4745.11,
-        "cedar_point": 3775.65
-      },
-      "discounted_cash": {
-        "alder_valley": 3756.18,
-        "cedar_point": 3376.69
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "alder_valley",
-      "high_over_low": 1.257
-    },
-    {
-      "code_type": "MS-DRG",
-      "code": "194",
-      "description": "Simple pneumonia and pleurisy with CC",
-      "median_negotiated": {
-        "alder_valley": 7625.4,
-        "birchwood": 9462.4
-      },
-      "discounted_cash": {
-        "alder_valley": 6245.28,
-        "birchwood": 8003.95
-      },
-      "lowest_hospital": "alder_valley",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.241
-    },
-    {
-      "code_type": "CPT",
-      "code": "76805",
-      "description": "Obstetric ultrasound, complete",
-      "median_negotiated": {
-        "alder_valley": 251.33,
-        "birchwood": 308.96
-      },
-      "discounted_cash": {
-        "alder_valley": 195.52,
-        "birchwood": 251.49
-      },
-      "lowest_hospital": "alder_valley",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.229
-    },
-    {
-      "code_type": "CPT",
-      "code": "70450",
-      "description": "CT head or brain without contrast",
-      "median_negotiated": {
-        "alder_valley": 523.47,
-        "cedar_point": 425.87
-      },
-      "discounted_cash": {
-        "alder_valley": 373.97,
-        "cedar_point": 322.53
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "alder_valley",
-      "high_over_low": 1.229
-    },
-    {
-      "code_type": "CPT",
-      "code": "74177",
-      "description": "CT abdomen and pelvis with contrast",
-      "median_negotiated": {
-        "alder_valley": 1087.59,
-        "cedar_point": 890.06
-      },
-      "discounted_cash": {
-        "alder_valley": 862.01,
-        "cedar_point": 780.08
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "alder_valley",
-      "high_over_low": 1.222
-    },
-    {
-      "code_type": "HCPCS",
-      "code": "J1100",
-      "description": "Injection, dexamethasone sodium phosphate, 1 mg",
-      "median_negotiated": {
-        "alder_valley": 5.86,
-        "cedar_point": 4.83
-      },
-      "discounted_cash": {
-        "alder_valley": 4.65,
-        "cedar_point": 4.41
-      },
-      "lowest_hospital": "cedar_point",
-      "highest_hospital": "alder_valley",
-      "high_over_low": 1.213
-    },
-    {
-      "code_type": "CPT",
-      "code": "99213",
-      "description": "Office or other outpatient visit, established patient, low complexity",
-      "median_negotiated": {
-        "alder_valley": 137.29,
-        "birchwood": 166.21
-      },
-      "discounted_cash": {
-        "alder_valley": 110.81,
-        "birchwood": 128.36
-      },
-      "lowest_hospital": "alder_valley",
-      "highest_hospital": "birchwood",
-      "high_over_low": 1.211
+      "high_over_low": 1.49
     },
     {
       "code_type": "CPT",
       "code": "85025",
       "description": "Complete blood count with differential",
       "median_negotiated": {
-        "alder_valley": 28.84,
-        "birchwood": 34.29
+        "alder_valley": 28.9,
+        "birchwood": 34.49,
+        "cedar_point": 23.44,
+        "dogwood_hollow": 29.92
       },
       "discounted_cash": {
-        "alder_valley": 22.48,
-        "birchwood": 28.9
+        "alder_valley": 23.86,
+        "birchwood": 26.62,
+        "cedar_point": 20.4,
+        "dogwood_hollow": 25.43
       },
-      "lowest_hospital": "alder_valley",
+      "lowest_hospital": "cedar_point",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.189
+      "high_over_low": 1.472
+    },
+    {
+      "code_type": "CPT",
+      "code": "73721",
+      "description": "MRI lower extremity joint without contrast",
+      "median_negotiated": {
+        "alder_valley": 953.93,
+        "birchwood": 1157.87,
+        "cedar_point": 791.05
+      },
+      "discounted_cash": {
+        "alder_valley": 757.5,
+        "birchwood": 898.71,
+        "cedar_point": 627.52
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.464
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "871",
+      "description": "Septicemia without mechanical ventilation with MCC",
+      "median_negotiated": {
+        "alder_valley": 17319.29,
+        "birchwood": 19956.79,
+        "cedar_point": 13727.82
+      },
+      "discounted_cash": {
+        "alder_valley": 13901.66,
+        "birchwood": 17245.68,
+        "cedar_point": 11758.5
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.454
+    },
+    {
+      "code_type": "CPT",
+      "code": "66984",
+      "description": "Cataract surgery with intraocular lens",
+      "median_negotiated": {
+        "alder_valley": 3201.18,
+        "birchwood": 3950.41,
+        "cedar_point": 2727.87,
+        "dogwood_hollow": 3356.39
+      },
+      "discounted_cash": {
+        "alder_valley": 2519.48,
+        "birchwood": 3046.9,
+        "cedar_point": 2328.47,
+        "dogwood_hollow": 2787.67
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.448
+    },
+    {
+      "code_type": "CPT",
+      "code": "99213",
+      "description": "Office or other outpatient visit, established patient, low complexity",
+      "median_negotiated": {
+        "alder_valley": 140.49,
+        "birchwood": 162.71,
+        "cedar_point": 114.55,
+        "dogwood_hollow": 141.27
+      },
+      "discounted_cash": {
+        "alder_valley": 110.81,
+        "birchwood": 134.97,
+        "cedar_point": 88.44,
+        "dogwood_hollow": 111.29
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.42
     },
     {
       "code_type": "HCPCS",
-      "code": "A0425",
-      "description": "Ground ambulance mileage, per statute mile",
+      "code": "G0008",
+      "description": "Administration of influenza vaccine",
       "median_negotiated": {
-        "alder_valley": 14.59,
-        "birchwood": 16.05
+        "alder_valley": 32.56,
+        "birchwood": 39.0,
+        "cedar_point": 27.68,
+        "dogwood_hollow": 36.52
       },
       "discounted_cash": {
-        "alder_valley": 11.08,
-        "birchwood": 12.62
+        "alder_valley": 29.07,
+        "birchwood": 30.2,
+        "cedar_point": 26.28,
+        "dogwood_hollow": 31.08
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.409
+    },
+    {
+      "code_type": "CPT",
+      "code": "74177",
+      "description": "CT abdomen and pelvis with contrast",
+      "median_negotiated": {
+        "alder_valley": 1040.78,
+        "birchwood": 1270.24,
+        "cedar_point": 902.13,
+        "dogwood_hollow": 1129.29
+      },
+      "discounted_cash": {
+        "alder_valley": 852.46,
+        "birchwood": 1041.44,
+        "cedar_point": 739.8,
+        "dogwood_hollow": 952.02
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.408
+    },
+    {
+      "code_type": "CPT",
+      "code": "71046",
+      "description": "Chest X-ray, 2 views",
+      "median_negotiated": {
+        "alder_valley": 88.02,
+        "birchwood": 106.25,
+        "cedar_point": 75.92,
+        "dogwood_hollow": 98.22
+      },
+      "discounted_cash": {
+        "alder_valley": 76.25,
+        "birchwood": 91.6,
+        "cedar_point": 61.71,
+        "dogwood_hollow": 82.9
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.399
+    },
+    {
+      "code_type": "HCPCS",
+      "code": "J1100",
+      "description": "Injection, dexamethasone sodium phosphate, 1 mg",
+      "median_negotiated": {
+        "alder_valley": 6.02,
+        "birchwood": 6.79,
+        "cedar_point": 4.86,
+        "dogwood_hollow": 5.92
+      },
+      "discounted_cash": {
+        "alder_valley": 4.68,
+        "birchwood": 6.18,
+        "cedar_point": 4.03,
+        "dogwood_hollow": 4.62
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.398
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "392",
+      "description": "Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",
+      "median_negotiated": {
+        "birchwood": 6417.28,
+        "cedar_point": 4596.81,
+        "dogwood_hollow": 5480.42
+      },
+      "discounted_cash": {
+        "birchwood": 4986.19,
+        "cedar_point": 4055.8,
+        "dogwood_hollow": 4898.81
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.396
+    },
+    {
+      "code_type": "CPT",
+      "code": "47562",
+      "description": "Laparoscopic cholecystectomy",
+      "median_negotiated": {
+        "alder_valley": 6331.2,
+        "birchwood": 6903.75,
+        "cedar_point": 4950.78,
+        "dogwood_hollow": 6428.39
+      },
+      "discounted_cash": {
+        "alder_valley": 4819.0,
+        "birchwood": "",
+        "cedar_point": 4150.95,
+        "dogwood_hollow": 5395.04
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.394
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "292",
+      "description": "Heart failure and shock with CC",
+      "median_negotiated": {
+        "alder_valley": 8304.65,
+        "birchwood": 9035.9,
+        "cedar_point": 6490.49
+      },
+      "discounted_cash": {
+        "alder_valley": 6754.16,
+        "birchwood": 8534.95,
+        "cedar_point": 5228.38
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.392
+    },
+    {
+      "code_type": "CPT",
+      "code": "99283",
+      "description": "Emergency department visit, moderate severity",
+      "median_negotiated": {
+        "alder_valley": 364.52,
+        "birchwood": 432.03,
+        "cedar_point": 310.97,
+        "dogwood_hollow": 368.36
+      },
+      "discounted_cash": {
+        "alder_valley": "",
+        "birchwood": 357.23,
+        "cedar_point": 258.77,
+        "dogwood_hollow": 312.91
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.389
+    },
+    {
+      "code_type": "HCPCS",
+      "code": "J2250",
+      "description": "Injection, midazolam, 1 mg",
+      "median_negotiated": {
+        "alder_valley": 4.64,
+        "birchwood": 5.53,
+        "cedar_point": 4.04,
+        "dogwood_hollow": 5.1
+      },
+      "discounted_cash": {
+        "alder_valley": 3.64,
+        "birchwood": 4.82,
+        "cedar_point": 3.25,
+        "dogwood_hollow": 4.26
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.366
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "690",
+      "description": "Kidney and urinary tract infections without MCC",
+      "median_negotiated": {
+        "alder_valley": 6363.72,
+        "birchwood": 6984.6,
+        "cedar_point": 5128.59,
+        "dogwood_hollow": 5937.16
+      },
+      "discounted_cash": {
+        "alder_valley": 4699.32,
+        "birchwood": 6154.83,
+        "cedar_point": 4209.63,
+        "dogwood_hollow": 5098.85
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.362
+    },
+    {
+      "code_type": "CPT",
+      "code": "99214",
+      "description": "Office or other outpatient visit, established patient, moderate complexity",
+      "median_negotiated": {
+        "alder_valley": 211.69,
+        "birchwood": 220.14,
+        "cedar_point": 161.68,
+        "dogwood_hollow": 201.85
+      },
+      "discounted_cash": {
+        "alder_valley": 170.52,
+        "birchwood": 193.53,
+        "cedar_point": 141.06,
+        "dogwood_hollow": 166.41
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.362
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "460",
+      "description": "Spinal fusion except cervical without MCC",
+      "median_negotiated": {
+        "alder_valley": 36168.71,
+        "birchwood": 43079.18,
+        "cedar_point": 31677.06,
+        "dogwood_hollow": 38222.64
+      },
+      "discounted_cash": {
+        "alder_valley": 29373.16,
+        "birchwood": 34750.5,
+        "cedar_point": 26583.59,
+        "dogwood_hollow": 32538.8
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.36
+    },
+    {
+      "code_type": "CPT",
+      "code": "43239",
+      "description": "Upper GI endoscopy with biopsy",
+      "median_negotiated": {
+        "alder_valley": 1639.82,
+        "birchwood": 1922.66,
+        "cedar_point": 1414.56,
+        "dogwood_hollow": 1760.46
+      },
+      "discounted_cash": {
+        "alder_valley": 1359.04,
+        "birchwood": 1506.17,
+        "cedar_point": "",
+        "dogwood_hollow": 1357.84
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.359
+    },
+    {
+      "code_type": "CPT",
+      "code": "77067",
+      "description": "Screening mammography, bilateral",
+      "median_negotiated": {
+        "alder_valley": 219.87,
+        "birchwood": 240.26,
+        "cedar_point": 181.95,
+        "dogwood_hollow": 201.74
+      },
+      "discounted_cash": {
+        "alder_valley": 164.8,
+        "birchwood": 195.13,
+        "cedar_point": 133.21,
+        "dogwood_hollow": 175.06
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.321
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "788",
+      "description": "Cesarean section without sterilization without CC or MCC",
+      "median_negotiated": {
+        "alder_valley": 11305.03,
+        "cedar_point": 9205.51,
+        "dogwood_hollow": 11760.46
+      },
+      "discounted_cash": {
+        "alder_valley": 9380.43,
+        "cedar_point": 7538.32,
+        "dogwood_hollow": 9830.48
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "dogwood_hollow",
+      "high_over_low": 1.278
+    },
+    {
+      "code_type": "CPT",
+      "code": "70450",
+      "description": "CT head or brain without contrast",
+      "median_negotiated": {
+        "cedar_point": 413.74,
+        "dogwood_hollow": 517.84
+      },
+      "discounted_cash": {
+        "cedar_point": 396.05,
+        "dogwood_hollow": 427.66
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "dogwood_hollow",
+      "high_over_low": 1.252
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "194",
+      "description": "Simple pneumonia and pleurisy with CC",
+      "median_negotiated": {
+        "alder_valley": 7292.96,
+        "birchwood": 8841.38,
+        "dogwood_hollow": 7880.34
+      },
+      "discounted_cash": {
+        "alder_valley": 6012.25,
+        "birchwood": 7052.48,
+        "dogwood_hollow": 7035.24
       },
       "lowest_hospital": "alder_valley",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.1
+      "high_over_low": 1.212
+    },
+    {
+      "code_type": "CPT",
+      "code": "29881",
+      "description": "Knee arthroscopy with meniscectomy",
+      "median_negotiated": {
+        "alder_valley": 4553.19,
+        "cedar_point": 3958.92,
+        "dogwood_hollow": 4622.8
+      },
+      "discounted_cash": {
+        "alder_valley": 3779.46,
+        "cedar_point": 3597.46,
+        "dogwood_hollow": 3902.8
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "dogwood_hollow",
+      "high_over_low": 1.168
+    },
+    {
+      "code_type": "MS-DRG",
+      "code": "470",
+      "description": "Major hip and knee joint replacement without MCC",
+      "median_negotiated": {
+        "alder_valley": 24122.05,
+        "cedar_point": 20682.85,
+        "dogwood_hollow": 23515.53
+      },
+      "discounted_cash": {
+        "alder_valley": 20308.96,
+        "cedar_point": 17414.81,
+        "dogwood_hollow": 20334.44
+      },
+      "lowest_hospital": "cedar_point",
+      "highest_hospital": "alder_valley",
+      "high_over_low": 1.166
     },
     {
       "code_type": "CPT",
       "code": "97110",
       "description": "Therapeutic exercise, 15 minutes",
       "median_negotiated": {
-        "alder_valley": 72.3,
-        "birchwood": 78.74
+        "alder_valley": 70.27,
+        "birchwood": 79.9,
+        "dogwood_hollow": 71.42
       },
       "discounted_cash": {
-        "alder_valley": "",
-        "birchwood": 65.11
+        "alder_valley": 54.07,
+        "birchwood": 67.56,
+        "dogwood_hollow": 61.29
       },
       "lowest_hospital": "alder_valley",
       "highest_hospital": "birchwood",
-      "high_over_low": 1.089
+      "high_over_low": 1.137
+    },
+    {
+      "code_type": "HCPCS",
+      "code": "A0425",
+      "description": "Ground ambulance mileage, per statute mile",
+      "median_negotiated": {
+        "alder_valley": 14.07,
+        "birchwood": 15.73,
+        "dogwood_hollow": 14.41
+      },
+      "discounted_cash": {
+        "alder_valley": 11.45,
+        "birchwood": 12.22,
+        "dogwood_hollow": ""
+      },
+      "lowest_hospital": "alder_valley",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.118
+    },
+    {
+      "code_type": "CPT",
+      "code": "76805",
+      "description": "Obstetric ultrasound, complete",
+      "median_negotiated": {
+        "alder_valley": 268.66,
+        "birchwood": 282.21,
+        "dogwood_hollow": 252.56
+      },
+      "discounted_cash": {
+        "alder_valley": 196.75,
+        "birchwood": 240.76,
+        "dogwood_hollow": 228.8
+      },
+      "lowest_hospital": "dogwood_hollow",
+      "highest_hospital": "birchwood",
+      "high_over_low": 1.117
+    },
+    {
+      "code_type": "CPT",
+      "code": "36415",
+      "description": "Collection of venous blood by venipuncture",
+      "median_negotiated": {
+        "alder_valley": 12.33,
+        "birchwood": 12.81,
+        "dogwood_hollow": 12.98
+      },
+      "discounted_cash": {
+        "alder_valley": 9.91,
+        "birchwood": 11.28,
+        "dogwood_hollow": 10.3
+      },
+      "lowest_hospital": "alder_valley",
+      "highest_hospital": "dogwood_hollow",
+      "high_over_low": 1.053
     }
   ],
   "shoppable": [
@@ -2899,20 +3778,33 @@
       "description": "Office or other outpatient visit, established patient, low complexity",
       "hospitals": {
         "alder_valley": {
-          "rates": 12,
+          "rates": 11,
           "min": 116.37,
-          "median": 137.29,
-          "max": 169.23,
+          "median": 140.49,
+          "max": 171.61,
           "discounted_cash": 110.81
         },
         "birchwood": {
           "rates": 10,
-          "min": 123.45,
-          "median": 166.21,
-          "max": 201.47,
-          "discounted_cash": 128.36
+          "min": 135.53,
+          "median": 162.71,
+          "max": 199.05,
+          "discounted_cash": 134.97
         },
-        "cedar_point": null
+        "cedar_point": {
+          "rates": 8,
+          "min": 94.69,
+          "median": 114.55,
+          "max": 1677.15,
+          "discounted_cash": 88.44
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 122.27,
+          "median": 141.27,
+          "max": 167.43,
+          "discounted_cash": 111.29
+        }
       }
     },
     {
@@ -2922,24 +3814,31 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 161.38,
-          "median": 200.67,
-          "max": 243.67,
-          "discounted_cash": 174.46
+          "min": 156.34,
+          "median": 211.69,
+          "max": 259.96,
+          "discounted_cash": 170.52
         },
         "birchwood": {
-          "rates": 9,
-          "min": 182.19,
-          "median": 224.18,
-          "max": 265.27,
-          "discounted_cash": 188.81
+          "rates": 10,
+          "min": 185.78,
+          "median": 220.14,
+          "max": 277.88,
+          "discounted_cash": 193.53
         },
         "cedar_point": {
           "rates": 7,
-          "min": 144.96,
-          "median": 161.38,
-          "max": 215.34,
-          "discounted_cash": 137.82
+          "min": 142.29,
+          "median": 161.68,
+          "max": 181.14,
+          "discounted_cash": 141.06
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 187.66,
+          "median": 201.85,
+          "max": 235.92,
+          "discounted_cash": 166.41
         }
       }
     },
@@ -2950,24 +3849,31 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 307.9,
-          "median": 387.06,
-          "max": 453.33,
-          "discounted_cash": 293.28
+          "min": 278.42,
+          "median": 364.52,
+          "max": 469.54,
+          "discounted_cash": ""
         },
         "birchwood": {
           "rates": 10,
-          "min": 344.2,
-          "median": 417.8,
-          "max": 550.72,
-          "discounted_cash": 348.03
+          "min": 369.6,
+          "median": 432.03,
+          "max": 573.51,
+          "discounted_cash": 357.23
         },
         "cedar_point": {
           "rates": 8,
-          "min": 257.53,
-          "median": 305.64,
-          "max": 379.11,
-          "discounted_cash": 251.85
+          "min": 278.04,
+          "median": 310.97,
+          "max": 341.53,
+          "discounted_cash": 258.77
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 332.33,
+          "median": 368.36,
+          "max": 7672.35,
+          "discounted_cash": 312.91
         }
       }
     },
@@ -2976,20 +3882,21 @@
       "code": "70450",
       "description": "CT head or brain without contrast",
       "hospitals": {
-        "alder_valley": {
-          "rates": 11,
-          "min": 411.68,
-          "median": 523.47,
-          "max": 614.68,
-          "discounted_cash": 373.97
-        },
+        "alder_valley": null,
         "birchwood": null,
         "cedar_point": {
-          "rates": 8,
-          "min": 344.02,
-          "median": 425.87,
-          "max": 524.48,
-          "discounted_cash": 322.53
+          "rates": 7,
+          "min": 333.21,
+          "median": 413.74,
+          "max": 522.58,
+          "discounted_cash": 396.05
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 477.76,
+          "median": 517.84,
+          "max": 631.78,
+          "discounted_cash": 427.66
         }
       }
     },
@@ -2998,20 +3905,33 @@
       "code": "71046",
       "description": "Chest X-ray, 2 views",
       "hospitals": {
-        "alder_valley": null,
+        "alder_valley": {
+          "rates": 12,
+          "min": 74.1,
+          "median": 88.02,
+          "max": 109.56,
+          "discounted_cash": 76.25
+        },
         "birchwood": {
-          "rates": 10,
-          "min": 88.51,
-          "median": 110.94,
-          "max": 130.36,
-          "discounted_cash": 95.18
+          "rates": 9,
+          "min": 86.92,
+          "median": 106.25,
+          "max": 129.44,
+          "discounted_cash": 91.6
         },
         "cedar_point": {
           "rates": 8,
-          "min": 64.27,
-          "median": 80.91,
-          "max": 1081.95,
-          "discounted_cash": 62.54
+          "min": 67.19,
+          "median": 75.92,
+          "max": 92.95,
+          "discounted_cash": 61.71
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 87.57,
+          "median": 98.22,
+          "max": 107.76,
+          "discounted_cash": 82.9
         }
       }
     },
@@ -3022,25 +3942,26 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 730.07,
-          "median": 923.46,
-          "max": 1181.21,
-          "discounted_cash": 791.19
+          "min": 778.55,
+          "median": 953.93,
+          "max": 1255.45,
+          "discounted_cash": 757.5
         },
         "birchwood": {
           "rates": 10,
-          "min": 925.64,
-          "median": 1111.37,
-          "max": 1396.75,
-          "discounted_cash": 987.04
+          "min": 947.57,
+          "median": 1157.87,
+          "max": 1389.16,
+          "discounted_cash": 898.71
         },
         "cedar_point": {
           "rates": 8,
-          "min": 610.42,
-          "median": 789.81,
-          "max": 943.95,
-          "discounted_cash": 716.59
-        }
+          "min": 673.99,
+          "median": 791.05,
+          "max": 890.7,
+          "discounted_cash": 627.52
+        },
+        "dogwood_hollow": null
       }
     },
     {
@@ -3049,19 +3970,32 @@
       "description": "CT abdomen and pelvis with contrast",
       "hospitals": {
         "alder_valley": {
-          "rates": 12,
-          "min": 882.96,
-          "median": 1087.59,
-          "max": 1275.37,
-          "discounted_cash": 862.01
+          "rates": 11,
+          "min": 803.64,
+          "median": 1040.78,
+          "max": 1327.99,
+          "discounted_cash": 852.46
         },
-        "birchwood": null,
+        "birchwood": {
+          "rates": 10,
+          "min": 1069.62,
+          "median": 1270.24,
+          "max": 1455.39,
+          "discounted_cash": 1041.44
+        },
         "cedar_point": {
-          "rates": 7,
-          "min": 749.85,
-          "median": 890.06,
-          "max": 940.91,
-          "discounted_cash": 780.08
+          "rates": 8,
+          "min": 709.24,
+          "median": 902.13,
+          "max": 1056.22,
+          "discounted_cash": 739.8
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 980.56,
+          "median": 1129.29,
+          "max": 1252.71,
+          "discounted_cash": 952.02
         }
       }
     },
@@ -3071,20 +4005,27 @@
       "description": "Obstetric ultrasound, complete",
       "hospitals": {
         "alder_valley": {
-          "rates": 11,
-          "min": 208.46,
-          "median": 251.33,
-          "max": 334.48,
-          "discounted_cash": 195.52
+          "rates": 12,
+          "min": 220.02,
+          "median": 268.66,
+          "max": 328.09,
+          "discounted_cash": 196.75
         },
         "birchwood": {
           "rates": 10,
-          "min": 246.66,
-          "median": 308.96,
-          "max": 373.48,
-          "discounted_cash": 251.49
+          "min": 236.84,
+          "median": 282.21,
+          "max": 363.89,
+          "discounted_cash": 240.76
         },
-        "cedar_point": null
+        "cedar_point": null,
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 245.75,
+          "median": 252.56,
+          "max": 271.87,
+          "discounted_cash": 228.8
+        }
       }
     },
     {
@@ -3093,25 +4034,32 @@
       "description": "Screening mammography, bilateral",
       "hospitals": {
         "alder_valley": {
-          "rates": 12,
-          "min": 162.87,
-          "median": 207.95,
-          "max": 258.32,
-          "discounted_cash": 166.29
+          "rates": 11,
+          "min": 159.36,
+          "median": 219.87,
+          "max": 268.29,
+          "discounted_cash": 164.8
         },
         "birchwood": {
           "rates": 10,
-          "min": 198.45,
-          "median": 240.55,
-          "max": 283.06,
-          "discounted_cash": 186.82
+          "min": 202.33,
+          "median": 240.26,
+          "max": 308.99,
+          "discounted_cash": 195.13
         },
         "cedar_point": {
           "rates": 8,
-          "min": 143.25,
-          "median": 175.04,
-          "max": 205.75,
-          "discounted_cash": 150.75
+          "min": 149.2,
+          "median": 181.95,
+          "max": 200.66,
+          "discounted_cash": 133.21
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 186.53,
+          "median": 201.74,
+          "max": 261.34,
+          "discounted_cash": 175.06
         }
       }
     },
@@ -3121,25 +4069,32 @@
       "description": "Comprehensive metabolic panel",
       "hospitals": {
         "alder_valley": {
-          "rates": 11,
-          "min": 34.82,
-          "median": 47.45,
-          "max": 58.88,
-          "discounted_cash": 34.44
+          "rates": 12,
+          "min": 34.57,
+          "median": 44.59,
+          "max": 49.23,
+          "discounted_cash": 33.25
         },
         "birchwood": {
           "rates": 10,
-          "min": 38.49,
-          "median": 54.3,
-          "max": 67.35,
-          "discounted_cash": 45.3
+          "min": 41.64,
+          "median": 52.28,
+          "max": 60.56,
+          "discounted_cash": 46.78
         },
         "cedar_point": {
           "rates": 8,
-          "min": 31.55,
-          "median": 37.22,
-          "max": 44.63,
-          "discounted_cash": 29.5
+          "min": 31.58,
+          "median": 34.5,
+          "max": 42.25,
+          "discounted_cash": 27.8
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 38.78,
+          "median": 47.59,
+          "max": 52.22,
+          "discounted_cash": 37.63
         }
       }
     },
@@ -3150,19 +4105,32 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 24.9,
-          "median": 28.84,
-          "max": 36.64,
-          "discounted_cash": 22.48
+          "min": 23.89,
+          "median": 28.9,
+          "max": 36.91,
+          "discounted_cash": 23.86
         },
         "birchwood": {
           "rates": 10,
-          "min": 26.38,
-          "median": 34.29,
-          "max": 43.16,
-          "discounted_cash": 28.9
+          "min": 28.19,
+          "median": 34.49,
+          "max": 450.45,
+          "discounted_cash": 26.62
         },
-        "cedar_point": null
+        "cedar_point": {
+          "rates": 8,
+          "min": 20.4,
+          "median": 23.44,
+          "max": 33.17,
+          "discounted_cash": 20.4
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 26.28,
+          "median": 29.92,
+          "max": 34.09,
+          "discounted_cash": 25.43
+        }
       }
     },
     {
@@ -3170,27 +4138,16 @@
       "code": "93000",
       "description": "Electrocardiogram, routine, with interpretation",
       "hospitals": {
-        "alder_valley": {
-          "rates": 12,
-          "min": 54.8,
-          "median": 75.86,
-          "max": 91.75,
-          "discounted_cash": 58.81
-        },
+        "alder_valley": null,
         "birchwood": {
           "rates": 10,
-          "min": 73.03,
-          "median": 84.44,
-          "max": 112.21,
-          "discounted_cash": 70.02
+          "min": 68.06,
+          "median": 83.5,
+          "max": 105.55,
+          "discounted_cash": 76.41
         },
-        "cedar_point": {
-          "rates": 8,
-          "min": 50.27,
-          "median": 59.33,
-          "max": 74.03,
-          "discounted_cash": 53.4
-        }
+        "cedar_point": null,
+        "dogwood_hollow": null
       }
     },
     {
@@ -3198,20 +4155,33 @@
       "code": "45378",
       "description": "Colonoscopy, diagnostic",
       "hospitals": {
-        "alder_valley": null,
+        "alder_valley": {
+          "rates": 12,
+          "min": 1415.33,
+          "median": 1840.03,
+          "max": 2283.86,
+          "discounted_cash": 1350.55
+        },
         "birchwood": {
           "rates": 10,
-          "min": 1750.07,
-          "median": 2168.68,
-          "max": 2674.19,
-          "discounted_cash": 1777.55
+          "min": 1727.33,
+          "median": 2143.53,
+          "max": 2558.24,
+          "discounted_cash": 1632.7
         },
         "cedar_point": {
           "rates": 8,
-          "min": 1247.88,
-          "median": 1500.02,
-          "max": 1754.98,
-          "discounted_cash": 1186.33
+          "min": 1215.71,
+          "median": 1429.34,
+          "max": 1933.86,
+          "discounted_cash": 1214.24
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 1619.66,
+          "median": 1854.7,
+          "max": 2102.93,
+          "discounted_cash": 1528.29
         }
       }
     },
@@ -3221,19 +4191,26 @@
       "description": "Knee arthroscopy with meniscectomy",
       "hospitals": {
         "alder_valley": {
-          "rates": 11,
-          "min": 3746.57,
-          "median": 4745.11,
-          "max": 5666.96,
-          "discounted_cash": 3756.18
+          "rates": 12,
+          "min": 3694.04,
+          "median": 4553.19,
+          "max": 5852.16,
+          "discounted_cash": 3779.46
         },
         "birchwood": null,
         "cedar_point": {
-          "rates": 8,
-          "min": 3239.94,
-          "median": 3775.65,
-          "max": 4950.78,
-          "discounted_cash": 3376.69
+          "rates": 7,
+          "min": 3281.66,
+          "median": 3958.92,
+          "max": 4788.35,
+          "discounted_cash": 3597.46
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 4202.03,
+          "median": 4622.8,
+          "max": 5812.51,
+          "discounted_cash": 3902.8
         }
       }
     },
@@ -3244,24 +4221,31 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 4897.5,
-          "median": 6120.92,
-          "max": 7896.79,
-          "discounted_cash": 5033.01
+          "min": 4895.16,
+          "median": 6331.2,
+          "max": 7159.17,
+          "discounted_cash": 4819.0
         },
         "birchwood": {
           "rates": 10,
-          "min": 5637.33,
-          "median": 7339.83,
-          "max": 8694.06,
-          "discounted_cash": 5723.67
+          "min": 5723.39,
+          "median": 6903.75,
+          "max": 8826.95,
+          "discounted_cash": ""
         },
         "cedar_point": {
           "rates": 8,
-          "min": 4121.43,
-          "median": 4824.34,
-          "max": 67849.5,
-          "discounted_cash": 4345.69
+          "min": 4117.29,
+          "median": 4950.78,
+          "max": 5962.34,
+          "discounted_cash": 4150.95
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 5439.89,
+          "median": 6428.39,
+          "max": 7155.58,
+          "discounted_cash": 5395.04
         }
       }
     },
@@ -3272,24 +4256,31 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 2658.72,
-          "median": 3321.99,
-          "max": 4183.04,
-          "discounted_cash": 2691.96
+          "min": 2595.8,
+          "median": 3201.18,
+          "max": 3756.8,
+          "discounted_cash": 2519.48
         },
         "birchwood": {
           "rates": 10,
-          "min": 3090.65,
-          "median": 3983.78,
-          "max": 4438.02,
-          "discounted_cash": 3265.09
+          "min": 3222.88,
+          "median": 3950.41,
+          "max": 4796.66,
+          "discounted_cash": 3046.9
         },
         "cedar_point": {
           "rates": 8,
-          "min": 2273.85,
-          "median": 2723.51,
-          "max": 3038.31,
-          "discounted_cash": 2239.97
+          "min": 2280.8,
+          "median": 2727.87,
+          "max": 43087.35,
+          "discounted_cash": 2328.47
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 2891.86,
+          "median": 3356.39,
+          "max": 3915.59,
+          "discounted_cash": 2787.67
         }
       }
     },
@@ -3300,7 +4291,8 @@
       "hospitals": {
         "alder_valley": null,
         "birchwood": null,
-        "cedar_point": null
+        "cedar_point": null,
+        "dogwood_hollow": null
       }
     },
     {
@@ -3309,25 +4301,26 @@
       "description": "Major hip and knee joint replacement without MCC",
       "hospitals": {
         "alder_valley": {
-          "rates": 11,
-          "min": 19019.08,
-          "median": 26087.92,
-          "max": 29129.52,
-          "discounted_cash": 19220.74
+          "rates": 12,
+          "min": 20001.06,
+          "median": 24122.05,
+          "max": 387669.15,
+          "discounted_cash": 20308.96
         },
-        "birchwood": {
-          "rates": 10,
-          "min": 23612.84,
-          "median": 26221.01,
-          "max": 34094.2,
-          "discounted_cash": 22983.08
-        },
+        "birchwood": null,
         "cedar_point": {
           "rates": 8,
-          "min": 17298.59,
-          "median": 19163.93,
-          "max": 26067.52,
-          "discounted_cash": 16828.14
+          "min": 16953.13,
+          "median": 20682.85,
+          "max": 22398.64,
+          "discounted_cash": 17414.81
+        },
+        "dogwood_hollow": {
+          "rates": 5,
+          "min": 20759.48,
+          "median": 23515.53,
+          "max": 27732.11,
+          "discounted_cash": 20334.44
         }
       }
     },
@@ -3338,24 +4331,31 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 6041.06,
-          "median": 6990.38,
-          "max": 8685.64,
-          "discounted_cash": 5572.91
+          "min": 5952.2,
+          "median": 7240.41,
+          "max": 9090.17,
+          "discounted_cash": 5623.69
         },
         "birchwood": {
           "rates": 10,
-          "min": 6096.41,
-          "median": 8863.81,
-          "max": 10599.98,
-          "discounted_cash": 7171.15
+          "min": 7094.41,
+          "median": 8559.57,
+          "max": 10261.41,
+          "discounted_cash": 6866.83
         },
         "cedar_point": {
           "rates": 7,
-          "min": 4962.49,
-          "median": 5888.26,
-          "max": 7745.38,
-          "discounted_cash": 5057.3
+          "min": 5041.97,
+          "median": 5614.68,
+          "max": 7117.2,
+          "discounted_cash": 4484.4
+        },
+        "dogwood_hollow": {
+          "rates": 5,
+          "min": 6260.9,
+          "median": 6800.17,
+          "max": 9733.6,
+          "discounted_cash": 5752.88
         }
       }
     },
@@ -3366,24 +4366,25 @@
       "hospitals": {
         "alder_valley": {
           "rates": 12,
-          "min": 9621.21,
-          "median": 11773.94,
-          "max": 13517.37,
-          "discounted_cash": 9261.0
+          "min": 8900.41,
+          "median": 11305.03,
+          "max": 14524.14,
+          "discounted_cash": 9380.43
         },
-        "birchwood": {
-          "rates": 10,
-          "min": 10462.26,
-          "median": 13496.33,
-          "max": 17079.46,
-          "discounted_cash": 11787.87
-        },
+        "birchwood": null,
         "cedar_point": {
           "rates": 8,
-          "min": 7565.14,
-          "median": 9973.51,
-          "max": 10828.63,
-          "discounted_cash": 8101.14
+          "min": 7656.2,
+          "median": 9205.51,
+          "max": 11356.21,
+          "discounted_cash": 7538.32
+        },
+        "dogwood_hollow": {
+          "rates": 6,
+          "min": 10898.67,
+          "median": 11760.46,
+          "max": 15087.37,
+          "discounted_cash": 9830.48
         }
       }
     }

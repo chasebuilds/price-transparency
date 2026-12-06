@@ -1,7 +1,7 @@
 import pytest
 from helpers import GOOD, Builder
 
-from price_transparency.model import REQUIRED_HEADER, Policy
+from price_transparency.model import REQUIRED_HEADER_V2, REQUIRED_HEADER_V3, Policy
 from price_transparency.quality import RULES, valid_code
 
 
@@ -18,12 +18,12 @@ def test_every_rule_has_title_severity_effect(rule):
     assert (sev == "error") == (effect in {"row", "rate"})
 
 
-def test_rule_ids_run_pt001_to_pt015():
-    assert list(RULES) == [f"PT{n:03d}" for n in range(1, 16)]
+def test_rule_ids_run_pt001_to_pt022():
+    assert list(RULES) == [f"PT{n:03d}" for n in range(1, 23)]
 
 
 # PT001 / PT002
-@pytest.mark.parametrize("field", REQUIRED_HEADER)
+@pytest.mark.parametrize("field", REQUIRED_HEADER_V3)
 @pytest.mark.parametrize("value", ["", "   ", None])
 def test_pt001_missing_or_blank_header_field(field, value):
     h = dict(GOOD)
@@ -48,19 +48,19 @@ def test_pt001_two_fields_two_flags():
 def test_pt002_affirmed(value):
     b = Builder()
     b.add()
-    assert "PT002" not in b.rules(header=dict(GOOD, affirmation=value))
+    assert "PT002" not in b.rules(header=dict(GOOD, attestation=value))
 
 
 @pytest.mark.parametrize("value", ["", "false", "no", "0", "n", "maybe"])
 def test_pt002_not_affirmed(value):
     b = Builder()
     b.add()
-    assert b.rules(header=dict(GOOD, affirmation=value)) == ["PT002"]
+    assert b.rules(header=dict(GOOD, attestation=value)) == ["PT002"]
 
 
 def test_pt002_missing_key():
     h = dict(GOOD)
-    del h["affirmation"]
+    del h["attestation"]
     b = Builder()
     b.add()
     assert b.rules(header=h) == ["PT002"]
@@ -190,9 +190,10 @@ def test_pt008_item_row_without_rate_is_fine():
     ("Fee   Schedule", {"dollar": 5.0}, False),
     ("percent of total billed charges", {"dollar": None, "pct": 0.5}, False),
     ("percent of total billed charges", {"dollar": 5.0, "pct": 0.5}, False),
-    ("other", {"dollar": None, "algo": "formula"}, False),
-    ("other", {"dollar": 5.0}, False),
-    ("other", {"dollar": None, "pct": 0.4}, False),
+    ("other", {"dollar": None, "algo": "formula", "notes": "explained"}, False),
+    ("other", {"dollar": 5.0, "notes": "explained"}, False),
+    ("other", {"dollar": None, "pct": 0.4, "notes": "explained"}, False),
+    ("other", {"dollar": 5.0, "algo": "formula"}, True),
     ("", {"dollar": 5.0}, True),
     ("", {"dollar": None, "pct": 0.5}, True),
     ("", {"dollar": None, "algo": "x"}, True),
@@ -213,13 +214,13 @@ def test_pt009_methodology(method, kw, flagged):
 
 def test_pt009_methodology_with_no_rate_still_checked():
     b = Builder()
-    b.add(dollar=None, methodology="fee schedule")
+    b.add(payer="", plan="", dollar=None, methodology="fee schedule")
     assert b.rules() == ["PT009"]
 
 
 def test_pt009_no_rate_no_methodology_is_fine():
     b = Builder()
-    b.add(dollar=None, methodology="")
+    b.add(payer="", plan="", dollar=None, methodology="")
     assert b.rules() == []
 
 
@@ -239,7 +240,7 @@ def test_pt010_min_max(mn, mx, flagged):
 
 
 def test_pt010_ignores_excluded_rates():
-    b = Builder()
+    b = Builder(auto_minmax=False)
     b.many([100, 120, 140], minimum=100.0, maximum=140.0)
     b.add(dollar=0.0)  # PT011, left out of the min and max check
     b.add(payer="", plan="", dollar=9999.0)  # PT008
@@ -248,7 +249,8 @@ def test_pt010_ignores_excluded_rates():
 
 def test_pt010_skipped_without_dollar_rates():
     b = Builder()
-    b.add(dollar=None, pct=0.5, methodology="percent of total billed charges", minimum=1.0)
+    b.add(dollar=None, pct=0.5, methodology="percent of total billed charges", minimum=1.0,
+          median=90.0, p10=70.0, p90=120.0, count="30")
     assert b.rules() == []
 
 
@@ -373,8 +375,8 @@ def test_pt013_is_per_code():
 
 def test_pt013_ignores_rates_already_excluded():
     b = Builder()
-    b.many([100, 100, 100, 100, 100])
-    b.add(payer="", plan="", dollar=9999.0)
+    b.many([100, 100, 100, 100, 100], minimum=100.0, maximum=100.0)
+    b.add(payer="", plan="", dollar=9999.0, minimum=100.0, maximum=100.0)
     assert b.rules() == ["PT008"]
 
 
@@ -425,3 +427,165 @@ def test_flag_carries_file_and_where():
     b.add(gross=None)
     f = b.validate().flags[0]
     assert (f.file, f.where) == ("myfile", "line 4")
+
+
+# V3.0.0 and V2.x rules, PT001 to PT002 variants and PT016 to PT022
+def test_pt001_v2_requires_no_npi_and_names_hospital_location():
+    h = dict(GOOD, version="2.0.0", location_name="")
+    del h["type_2_npi"]
+    b = Builder(spec="v2")
+    b.add()
+    flags = [f for f in b.validate(header=h).flags if f.rule == "PT001"]
+    assert len(flags) == 1 and "hospital_location" in flags[0].message
+    assert list(REQUIRED_HEADER_V2) == [f for f in REQUIRED_HEADER_V3 if f != "type_2_npi"]
+
+
+@pytest.mark.parametrize("state", ["", "XX", "Ohio", "[state]"])
+def test_pt001_license_state_must_be_a_state_code(state):
+    b = Builder()
+    b.add()
+    got = [f for f in b.validate(header=dict(GOOD, license_state=state)).flags]
+    assert [f.rule for f in got] == ["PT001"] and "license state" in got[0].message
+
+
+def test_pt001_blank_license_number_is_allowed():
+    b = Builder()
+    b.add()
+    assert b.rules(header=dict(GOOD, license_number="")) == []
+
+
+def test_pt002_v3_needs_attester_name_but_v2_does_not():
+    b = Builder()
+    b.add()
+    assert b.rules(header=dict(GOOD, attester_name="")) == ["PT002"]
+    b2 = Builder(spec="v2")
+    b2.add()
+    assert b2.rules(header=dict(GOOD, attester_name="")) == []
+
+
+@pytest.mark.parametrize("npi,flagged", [
+    ("9990000001", False), ("9990000001|9990000002", False), ("999000000", True),
+    ("99900000011", True), ("999000000A", True), ("9990000001|123", True)])
+def test_pt020_type_2_npi_is_10_digits(npi, flagged):
+    b = Builder()
+    b.add()
+    assert ("PT020" in b.rules(header=dict(GOOD, type_2_npi=npi))) is flagged
+
+
+def test_pt020_not_checked_for_v2():
+    b = Builder(spec="v2")
+    b.add()
+    assert "PT020" not in b.rules(header=dict(GOOD, type_2_npi="12"))
+
+
+@pytest.mark.parametrize("date,flagged", [
+    ("2026-11-02", False), ("11/2/2026", False), ("11/02/2026", False), ("2026-13-02", True),
+    ("2026-11-31", True), ("Nov 2 2026", True), ("20261102", True)])
+def test_pt021_date_format(date, flagged):
+    b = Builder()
+    b.add()
+    assert ("PT021" in b.rules(header=dict(GOOD, last_updated_on=date))) is flagged
+
+
+def test_pt004_code_type_without_code():
+    b = Builder()
+    b.many([100, 110], codes=(("99213", "CPT"), ("", "NDC")))
+    assert b.rules() == ["PT004"]
+
+
+@pytest.mark.parametrize("kw,flagged", [
+    ({"drug_unit": 1.0, "drug_type": "ME"}, False),
+    ({"drug_unit": None, "drug_type": "ME"}, True),
+    ({"drug_unit": 1.0, "drug_type": ""}, True),
+    ({"drug_unit": 1.0, "drug_type": "XX"}, True),
+    ({"drug_unit": None, "drug_type": ""}, True)])
+def test_pt016_ndc_needs_unit_and_type(kw, flagged):
+    b = Builder()
+    b.many([100, 110], codes=(("99999-0001-01", "NDC"),), **kw)
+    got = b.rules()
+    assert got == (["PT016"] if flagged else [])
+
+
+def test_pt016_not_raised_for_a_non_drug_item():
+    b = Builder()
+    b.many([100, 110])
+    assert "PT016" not in b.rules()
+
+
+PCT = {"dollar": None, "pct": 0.5, "methodology": "percent of total billed charges",
+       "minimum": 80.0, "maximum": 90.0}
+
+
+def test_pt017_v3_percentage_rate_needs_count_and_percentiles():
+    b = Builder()
+    b.add(**PCT)
+    v = b.validate()
+    assert [f.rule for f in v.flags] == ["PT017"]
+    assert "count" in v.flags[0].message and "median_amount" in v.flags[0].message
+
+
+def test_pt017_v3_complete_allowed_amounts_pass():
+    b = Builder()
+    b.add(**PCT, median=90.0, p10=70.0, p90=120.0, count="25")
+    assert b.rules() == []
+
+
+def test_pt017_v3_count_without_median():
+    b = Builder()
+    b.add(count="25")
+    assert b.rules() == ["PT017"]
+
+
+def test_pt017_v3_count_zero_needs_notes_but_no_percentiles():
+    b = Builder()
+    b.add(**PCT, count="0")
+    assert b.rules() == ["PT017"]
+    b2 = Builder()
+    b2.add(**PCT, count="0", notes="no remittances in the period")
+    assert b2.rules() == []
+
+
+def test_pt017_v2_percentage_needs_estimated_amount_unless_dollar_given():
+    b = Builder(spec="v2")
+    b.add(**PCT)
+    assert b.rules() == ["PT017"]
+    b2 = Builder(spec="v2")
+    b2.add(**PCT, estimated=88.0)
+    assert b2.rules() == []
+    b3 = Builder(spec="v2")
+    b3.add(**dict(PCT, dollar=85.0, minimum=85.0, maximum=85.0))
+    assert b3.rules() == []
+
+
+@pytest.mark.parametrize("p10,med,p90,flagged", [
+    (70.0, 90.0, 120.0, False), (90.0, 90.0, 90.0, False), (120.0, 90.0, 70.0, True),
+    (100.0, 90.0, 120.0, True), (70.0, 90.0, 80.0, True)])
+def test_pt018_percentile_order(p10, med, p90, flagged):
+    b = Builder()
+    b.add(median=med, p10=p10, p90=p90, count="25")
+    assert ("PT018" in b.rules()) is flagged
+
+
+@pytest.mark.parametrize("count,flagged", [
+    ("0", False), ("1 through 10", False), ("11", False), ("2025", False), ("1 Through 10", False),
+    ("1,250", True), ("5", True), ("10", True), ("many", True), ("1.5", True), ("011", True)])
+def test_pt019_count_values(count, flagged):
+    b = Builder()
+    b.add(median=90.0, p10=70.0, p90=120.0, count=count, notes="n")
+    assert ("PT019" in b.rules()) is flagged
+
+
+def test_pt022_min_and_max_missing_with_dollar_rates():
+    b = Builder(auto_minmax=False)
+    b.many([100, 120, 140])
+    v = b.validate()
+    assert [f.rule for f in v.flags] == ["PT022"] and "minimum and maximum" in v.flags[0].message
+    b2 = Builder(auto_minmax=False)
+    b2.many([100, 120, 140], minimum=100.0)
+    assert "maximum is missing" in b2.validate().flags[0].message
+
+
+def test_pt008_payer_named_with_no_rate():
+    b = Builder()
+    b.add(dollar=None, methodology="")
+    assert b.rules() == ["PT008"]

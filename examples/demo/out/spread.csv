@@ -1,96 +1,127 @@
 hospital,code_type,code,description,rates,payer_plans,min,q1,median,q3,max,iqr,max_over_min,gross,discounted_cash,cash_vs_median
-alder_valley,CPT,29881,Knee arthroscopy with meniscectomy,11,11,3746.57,4342.85,4745.11,5202.42,5666.96,859.58,1.513,9869.37,3756.18,0.792
-alder_valley,CPT,36415,Collection of venous blood by venipuncture,12,12,9.65,10.48,11.85,12.96,13.88,2.48,1.438,23.9,9.32,0.786
-alder_valley,CPT,43239,Upper GI endoscopy with biopsy,12,12,1291.44,1505.68,1575.43,1837.9,1933.88,332.23,1.497,3279.03,1312.07,0.833
-alder_valley,CPT,47562,Laparoscopic cholecystectomy,12,12,4897.5,5514.99,6120.92,6373.11,7896.79,858.12,1.612,12203.29,5033.01,0.822
-alder_valley,CPT,64483,"Epidural injection, lumbar, with imaging",12,12,892.1,1053.01,1189.74,1372.63,17026.5,319.62,19.086,2309.71,992.8,0.834
-alder_valley,CPT,66984,Cataract surgery with intraocular lens,12,12,2658.72,2885.6,3321.99,3451.25,4183.04,565.65,1.573,6817.62,2691.96,0.81
-alder_valley,CPT,70450,CT head or brain without contrast,11,11,411.68,452.81,523.47,570.8,614.68,117.99,1.493,1046.93,373.97,0.714
-alder_valley,CPT,73721,MRI lower extremity joint without contrast,12,12,730.07,853.47,923.46,1068.67,1181.21,215.2,1.618,1862.41,791.19,0.857
-alder_valley,CPT,74177,CT abdomen and pelvis with contrast,12,12,882.96,944.49,1087.59,1103.35,1275.37,158.87,1.444,2161.24,862.01,0.793
-alder_valley,CPT,76805,"Obstetric ultrasound, complete",11,11,208.46,226.99,251.33,275.11,334.48,48.12,1.605,520.37,195.52,0.778
-alder_valley,CPT,77067,"Screening mammography, bilateral",12,12,162.87,193.11,207.95,229.69,258.32,36.57,1.586,417.46,166.29,0.8
-alder_valley,CPT,80053,Comprehensive metabolic panel,11,11,34.82,39.7,47.45,48.73,58.88,9.03,1.691,91.34,34.44,0.726
-alder_valley,CPT,81001,"Urinalysis, automated, with microscopy",12,12,13.47,16.63,16.86,19.42,22.82,2.79,1.694,36.86,15.02,0.891
-alder_valley,CPT,85025,Complete blood count with differential,12,12,24.9,26.73,28.84,33.34,36.64,6.62,1.471,58.72,22.48,0.779
-alder_valley,CPT,93000,"Electrocardiogram, routine, with interpretation",12,12,54.8,67.48,75.86,81.88,91.75,14.4,1.674,150.13,58.81,0.775
-alder_valley,CPT,97110,"Therapeutic exercise, 15 minutes",12,12,55.86,67.14,72.3,76.63,88.37,9.48,1.582,144.52,,
-alder_valley,CPT,99213,"Office or other outpatient visit, established patient, low complexity",12,12,116.37,120.59,137.29,151.69,169.23,31.09,1.454,278.24,110.81,0.807
-alder_valley,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",12,12,161.38,180.63,200.67,218.73,243.67,38.1,1.51,395.79,174.46,0.869
-alder_valley,CPT,99283,"Emergency department visit, moderate severity",12,12,307.9,361.19,387.06,406.22,453.33,45.03,1.472,,293.28,0.758
-alder_valley,HCPCS,A0425,"Ground ambulance mileage, per statute mile",12,12,10.82,12.62,14.59,15.23,17.09,2.61,1.579,28.16,11.08,0.759
-alder_valley,HCPCS,E0114,,12,12,41.77,47.54,53.51,56.0,65.18,8.46,1.56,111.81,42.44,0.793
-alder_valley,HCPCS,G0008,Administration of influenza vaccine,12,12,28.26,30.79,34.61,36.59,42.98,5.8,1.521,69.48,28.33,0.819
-alder_valley,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",12,12,4.87,5.3,5.86,6.55,6.75,1.25,1.386,12.27,4.65,0.794
-alder_valley,MS-DRG,194,Simple pneumonia and pleurisy with CC,12,12,5737.97,6997.3,7625.4,8686.61,9517.97,1689.31,1.659,15296.65,6245.28,0.819
-alder_valley,MS-DRG,291,Heart failure and shock with MCC,12,12,9629.45,11087.31,11887.38,12728.01,14953.6,1640.7,1.553,24718.12,11275.86,0.949
-alder_valley,MS-DRG,292,Heart failure and shock with CC,12,12,6778.16,7274.77,7876.39,8407.04,10829.56,1132.27,1.598,16379.49,6642.63,0.843
-alder_valley,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",12,12,4419.42,4865.14,5354.86,5999.43,6788.56,1134.3,1.536,10819.93,4359.34,0.814
-alder_valley,MS-DRG,460,Spinal fusion except cervical without MCC,12,12,30726.59,33729.43,37061.85,42145.39,46346.52,8415.96,1.508,74872.43,30804.28,0.831
-alder_valley,MS-DRG,470,Major hip and knee joint replacement without MCC,11,11,19019.08,23190.36,26087.92,26388.88,29129.52,3198.52,1.532,49222.49,19220.74,0.737
-alder_valley,MS-DRG,690,Kidney and urinary tract infections without MCC,12,12,4937.21,5404.76,5793.03,6401.82,113242.8,997.06,22.937,12165.84,5002.12,0.863
-alder_valley,MS-DRG,775,Vaginal delivery without complicating diagnoses,12,12,6041.06,6689.01,6990.38,8093.32,8685.64,1404.31,1.438,15021.05,5572.91,0.797
-alder_valley,MS-DRG,788,Cesarean section without sterilization without CC or MCC,12,12,9621.21,10785.48,11773.94,13124.76,13517.37,2339.28,1.405,23095.33,9261.0,0.787
-alder_valley,MS-DRG,871,Septicemia without mechanical ventilation with MCC,12,12,14615.07,16698.8,17655.71,18521.31,22785.69,1822.51,1.559,36221.85,13801.9,0.782
-birchwood,CPT,36415,Collection of venous blood by venipuncture,9,9,10.24,11.95,13.17,14.36,17.51,2.41,1.71,27.87,12.36,0.938
-birchwood,CPT,43239,Upper GI endoscopy with biopsy,10,10,1633.15,1723.66,1950.13,2192.61,32904.75,468.95,20.148,3760.39,1551.08,0.795
-birchwood,CPT,45378,"Colonoscopy, diagnostic",10,10,1750.07,1899.34,2168.68,2364.84,2674.19,465.49,1.528,4274.78,1777.55,0.82
-birchwood,CPT,47562,Laparoscopic cholecystectomy,10,10,5637.33,6486.82,7339.83,7768.19,8694.06,1281.37,1.542,14787.14,5723.67,0.78
-birchwood,CPT,64483,"Epidural injection, lumbar, with imaging",10,10,1082.0,1159.56,1323.19,1456.04,1619.51,296.48,1.497,2656.39,1155.86,0.874
-birchwood,CPT,66984,Cataract surgery with intraocular lens,10,10,3090.65,3459.54,3983.78,4097.51,4438.02,637.97,1.436,7778.27,3265.09,0.82
-birchwood,CPT,71046,"Chest X-ray, 2 views",10,10,88.51,97.76,110.94,126.84,130.36,29.09,1.473,223.02,95.18,0.858
-birchwood,CPT,73721,MRI lower extremity joint without contrast,10,10,925.64,1037.61,1111.37,1256.38,1396.75,218.77,1.509,2322.82,987.04,0.888
-birchwood,CPT,76805,"Obstetric ultrasound, complete",10,10,246.66,261.98,308.96,325.74,373.48,63.76,1.514,624.02,251.49,0.814
-birchwood,CPT,77067,"Screening mammography, bilateral",10,10,198.45,216.88,240.55,265.49,283.06,48.61,1.426,,186.82,0.777
-birchwood,CPT,80053,Comprehensive metabolic panel,10,10,38.49,44.34,54.3,56.6,67.35,12.25,1.75,104.85,45.3,0.834
-birchwood,CPT,81001,"Urinalysis, automated, with microscopy",10,10,17.43,18.44,20.69,23.65,25.58,5.21,1.468,41.17,16.15,0.781
-birchwood,CPT,85025,Complete blood count with differential,10,10,26.38,29.43,34.29,36.2,43.16,6.77,1.636,71.61,28.9,0.843
-birchwood,CPT,93000,"Electrocardiogram, routine, with interpretation",10,10,73.03,75.79,84.44,96.19,112.21,20.4,1.536,173.27,70.02,0.829
-birchwood,CPT,97110,,10,10,68.69,72.92,78.74,87.31,96.99,14.39,1.412,170.06,65.11,0.827
-birchwood,CPT,99213,"Office or other outpatient visit, established patient, low complexity",10,10,123.45,143.88,166.21,187.43,201.47,43.55,1.632,333.25,128.36,0.772
-birchwood,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",9,9,182.19,213.99,224.18,236.59,265.27,22.6,1.456,491.19,188.81,0.842
-birchwood,CPT,99283,"Emergency department visit, moderate severity",10,10,344.2,375.17,417.8,487.69,550.72,112.52,1.6,932.95,348.03,0.833
-birchwood,HCPCS,A0425,"Ground ambulance mileage, per statute mile",10,10,13.09,14.38,16.05,18.03,19.42,3.66,1.484,33.46,12.62,0.787
-birchwood,HCPCS,E0114,"Crutches, underarm, adjustable",10,10,54.09,55.97,60.75,69.19,75.92,13.23,1.404,129.81,49.77,0.819
-birchwood,HCPCS,G0008,Administration of influenza vaccine,10,10,32.03,34.57,39.99,45.16,49.88,10.59,1.557,82.2,30.6,0.765
-birchwood,HCPCS,J2250,"Injection, midazolam, 1 mg",10,10,4.33,5.01,5.63,6.18,7.1,1.17,1.64,12.11,,
-birchwood,MS-DRG,194,Simple pneumonia and pleurisy with CC,10,10,7469.56,8525.77,9462.4,10407.31,10855.88,1881.54,1.453,19088.94,8003.95,0.846
-birchwood,MS-DRG,291,Heart failure and shock with MCC,10,10,10395.79,12449.66,14466.65,15582.35,17107.86,3132.69,1.646,29188.55,13158.39,0.91
-birchwood,MS-DRG,292,Heart failure and shock with CC,10,10,7492.26,8050.35,9495.03,11026.12,11889.53,2975.76,1.587,19499.62,7048.79,0.742
-birchwood,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",10,10,5294.66,5814.82,6578.68,7181.74,7774.38,1366.91,1.468,13049.01,5444.76,0.828
-birchwood,MS-DRG,460,Spinal fusion except cervical without MCC,10,10,34112.08,40275.52,43667.06,48978.87,54085.08,8703.35,1.586,90314.04,37479.13,0.858
-birchwood,MS-DRG,470,Major hip and knee joint replacement without MCC,10,10,23612.84,25875.76,26221.01,30059.39,34094.2,4183.62,1.444,58804.79,22983.08,0.877
-birchwood,MS-DRG,690,Kidney and urinary tract infections without MCC,10,10,5230.53,6388.32,7060.41,8093.69,124160.7,1705.37,23.738,13711.77,5543.52,0.785
-birchwood,MS-DRG,775,Vaginal delivery without complicating diagnoses,10,10,6096.41,7685.28,8863.81,9687.19,10599.98,2001.91,1.739,17276.39,7171.15,0.809
-birchwood,MS-DRG,788,Cesarean section without sterilization without CC or MCC,10,10,10462.26,11825.94,13496.33,14988.33,17079.46,3162.39,1.632,28201.67,11787.87,0.873
-birchwood,MS-DRG,871,Septicemia without mechanical ventilation with MCC,10,10,16716.06,18152.31,19876.03,22473.1,24427.87,4320.78,1.461,42593.71,15316.38,0.771
-cedar_point,CPT,29881,Knee arthroscopy with meniscectomy,8,8,3239.94,3434.76,3775.65,4000.86,4950.78,566.09,1.528,8313.24,3376.69,0.894
-cedar_point,CPT,36415,Collection of venous blood by venipuncture,7,7,8.16,8.55,8.83,10.55,11.68,2.0,1.431,20.76,8.34,0.945
-cedar_point,CPT,43239,Upper GI endoscopy with biopsy,8,8,1102.37,1241.01,1348.63,1458.24,1632.35,217.24,1.481,2837.04,1108.37,0.822
-cedar_point,CPT,45378,,8,8,1247.88,1438.64,1500.02,1611.43,1754.98,172.79,1.406,3179.84,1186.33,0.791
-cedar_point,CPT,47562,Laparoscopic cholecystectomy,8,8,4121.43,4474.88,4824.34,5957.41,67849.5,1482.53,16.463,10584.11,4345.69,0.901
-cedar_point,CPT,64483,"Epidural injection, lumbar, with imaging",8,8,743.99,871.95,922.52,993.57,1058.64,121.63,1.423,1986.76,,
-cedar_point,CPT,66984,Cataract surgery with intraocular lens,8,8,2273.85,2367.44,2723.51,2816.64,3038.31,449.2,1.336,5540.5,2239.97,0.822
-cedar_point,CPT,70450,CT head or brain without contrast,8,8,344.02,355.02,425.87,443.57,524.48,88.55,1.525,855.2,322.53,0.757
-cedar_point,CPT,71046,"Chest X-ray, 2 views",8,8,64.27,70.25,80.91,89.02,1081.95,18.77,16.834,166.52,62.54,0.773
-cedar_point,CPT,73721,MRI lower extremity joint without contrast,8,8,610.42,730.46,789.81,912.24,943.95,181.78,1.546,1808.44,716.59,0.907
-cedar_point,CPT,74177,CT abdomen and pelvis with contrast,7,7,749.85,821.04,890.06,912.62,940.91,91.58,1.255,1902.78,780.08,0.876
-cedar_point,CPT,77067,"Screening mammography, bilateral",8,8,143.25,155.52,175.04,193.91,205.75,38.39,1.436,358.72,150.75,0.861
-cedar_point,CPT,80053,Comprehensive metabolic panel,8,8,31.55,34.34,37.22,39.2,44.63,4.86,1.415,76.93,29.5,0.793
-cedar_point,CPT,81001,"Urinalysis, automated, with microscopy",8,8,11.67,13.41,14.17,15.56,16.96,2.15,1.453,29.94,11.52,0.813
-cedar_point,CPT,93000,"Electrocardiogram, routine, with interpretation",8,8,50.27,55.31,59.33,68.97,74.03,13.66,1.473,127.27,53.4,0.9
-cedar_point,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",7,7,144.96,152.14,161.38,173.43,215.34,21.28,1.486,343.26,137.82,0.854
-cedar_point,CPT,99283,"Emergency department visit, moderate severity",8,8,257.53,285.3,305.64,320.0,379.11,34.69,1.472,651.4,251.85,0.824
-cedar_point,HCPCS,E0114,"Crutches, underarm, adjustable",8,8,37.89,39.95,43.72,49.4,50.75,9.45,1.339,97.46,36.97,0.846
-cedar_point,HCPCS,G0008,Administration of influenza vaccine,8,8,22.58,27.09,27.99,30.79,36.28,3.7,1.607,59.82,23.46,0.838
-cedar_point,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",7,7,4.25,4.61,4.83,5.34,5.73,0.74,1.348,10.39,4.41,0.913
-cedar_point,HCPCS,J2250,"Injection, midazolam, 1 mg",8,8,3.33,3.65,4.04,4.4,4.61,0.76,1.384,8.59,3.42,0.845
-cedar_point,MS-DRG,291,Heart failure and shock with MCC,8,8,7925.28,8981.4,9846.59,10476.37,12702.09,1494.97,1.603,21196.46,8367.87,0.85
-cedar_point,MS-DRG,292,Heart failure and shock with CC,8,8,5388.28,5781.96,6499.51,6980.64,8079.84,1198.68,1.5,13981.81,5515.09,0.849
-cedar_point,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",8,8,3774.35,4093.22,4421.61,4840.66,5114.19,747.44,1.355,9490.74,3638.8,0.823
-cedar_point,MS-DRG,460,Spinal fusion except cervical without MCC,8,8,26699.15,27759.75,29940.28,32113.28,35953.36,4353.53,1.347,,25018.65,0.836
-cedar_point,MS-DRG,470,Major hip and knee joint replacement without MCC,8,8,17298.59,17763.71,19163.93,20801.5,26067.52,3037.8,1.507,42570.06,16828.14,0.878
-cedar_point,MS-DRG,690,Kidney and urinary tract infections without MCC,8,8,4278.24,4567.13,5024.69,5354.76,5843.32,787.63,1.366,10499.07,3930.19,0.782
-cedar_point,MS-DRG,775,Vaginal delivery without complicating diagnoses,7,7,4962.49,5363.08,5888.26,6871.46,7745.38,1508.38,1.561,12341.04,5057.3,0.859
-cedar_point,MS-DRG,788,Cesarean section without sterilization without CC or MCC,8,8,7565.14,8483.87,9973.51,10719.07,10828.63,2235.2,1.431,19804.32,8101.14,0.812
-cedar_point,MS-DRG,871,Septicemia without mechanical ventilation with MCC,8,8,11922.58,13379.61,14313.94,16386.28,16660.97,3006.67,1.397,30997.96,12180.54,0.851
+alder_valley,CPT,29881,Knee arthroscopy with meniscectomy,12,12,3694.04,4021.06,4553.19,5029.61,5852.16,1008.55,1.584,9440.19,3779.46,0.83
+alder_valley,CPT,36415,Collection of venous blood by venipuncture,12,12,9.55,10.5,12.33,13.04,14.51,2.55,1.519,23.67,9.91,0.804
+alder_valley,CPT,43239,Upper GI endoscopy with biopsy,12,12,1187.14,1445.87,1639.82,1743.47,1927.22,297.6,1.623,3171.78,1359.04,0.829
+alder_valley,CPT,45378,"Colonoscopy, diagnostic",12,12,1415.33,1594.51,1840.03,1957.57,2283.86,363.06,1.614,3626.67,1350.55,0.734
+alder_valley,CPT,47562,Laparoscopic cholecystectomy,12,12,4895.16,5553.36,6331.2,6570.41,7159.17,1017.05,1.462,12027.17,4819.0,0.761
+alder_valley,CPT,64483,,12,12,923.37,995.88,1130.13,1209.0,1365.43,213.12,1.479,2300.21,911.94,0.807
+alder_valley,CPT,66984,Cataract surgery with intraocular lens,12,12,2595.8,3014.24,3201.18,3511.7,3756.8,497.46,1.447,6851.3,2519.48,0.787
+alder_valley,CPT,71046,"Chest X-ray, 2 views",12,12,74.1,79.02,88.02,100.22,109.56,21.2,1.479,194.25,76.25,0.866
+alder_valley,CPT,73721,MRI lower extremity joint without contrast,12,12,778.55,871.88,953.93,1003.15,1255.45,131.27,1.613,,757.5,0.794
+alder_valley,CPT,74177,CT abdomen and pelvis with contrast,11,11,803.64,988.7,1040.78,1184.51,1327.99,195.8,1.652,2211.42,852.46,0.819
+alder_valley,CPT,76805,"Obstetric ultrasound, complete",12,12,220.02,236.86,268.66,273.65,328.09,36.79,1.491,521.2,196.75,0.732
+alder_valley,CPT,77067,"Screening mammography, bilateral",11,11,159.36,189.97,219.87,229.24,268.29,39.27,1.684,422.82,164.8,0.75
+alder_valley,CPT,80053,Comprehensive metabolic panel,12,12,34.57,40.22,44.59,46.61,49.23,6.39,1.424,90.27,33.25,0.746
+alder_valley,CPT,81001,"Urinalysis, automated, with microscopy",12,12,13.31,16.25,18.94,20.16,258.0,3.91,19.384,37.11,15.19,0.802
+alder_valley,CPT,85025,Complete blood count with differential,12,12,23.89,27.38,28.9,32.97,36.91,5.59,1.545,59.62,23.86,0.826
+alder_valley,CPT,97110,"Therapeutic exercise, 15 minutes",12,12,58.18,62.81,70.27,75.36,85.57,12.55,1.471,138.83,54.07,0.769
+alder_valley,CPT,99213,"Office or other outpatient visit, established patient, low complexity",11,11,116.37,125.92,140.49,151.27,171.61,25.36,1.475,278.24,110.81,0.789
+alder_valley,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",12,12,156.34,192.45,211.69,236.87,259.96,44.42,1.663,399.4,170.52,0.806
+alder_valley,CPT,99283,"Emergency department visit, moderate severity",12,12,278.42,332.04,364.52,398.44,469.54,66.4,1.686,724.14,,
+alder_valley,HCPCS,A0425,"Ground ambulance mileage, per statute mile",12,12,11.13,12.82,14.07,14.79,17.0,1.96,1.527,28.43,11.45,0.813
+alder_valley,HCPCS,E0114,"Crutches, underarm, adjustable",12,12,44.61,48.7,52.73,58.19,68.35,9.48,1.532,111.64,45.12,0.856
+alder_valley,HCPCS,G0008,Administration of influenza vaccine,11,11,29.06,31.32,32.56,35.95,43.47,4.63,1.496,70.14,29.07,0.893
+alder_valley,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",12,12,4.89,5.37,6.02,6.43,7.85,1.06,1.605,11.8,4.68,0.777
+alder_valley,HCPCS,J2250,"Injection, midazolam, 1 mg",12,12,3.93,4.55,4.64,5.68,6.09,1.12,1.55,10.02,3.64,0.784
+alder_valley,MS-DRG,194,Simple pneumonia and pleurisy with CC,12,12,6343.24,6824.89,7292.96,7888.79,9160.9,1063.9,1.444,15301.35,6012.25,0.824
+alder_valley,MS-DRG,291,Heart failure and shock with MCC,12,12,9362.45,11408.14,12088.52,13559.17,15024.34,2151.03,1.605,25577.05,10278.43,0.85
+alder_valley,MS-DRG,292,Heart failure and shock with CC,12,12,5772.75,7497.89,8304.65,8657.89,9912.07,1160.0,1.717,16214.29,6754.16,0.813
+alder_valley,MS-DRG,460,Spinal fusion except cervical without MCC,12,12,29692.06,34482.11,36168.71,40608.32,48934.97,6126.2,1.648,73465.84,29373.16,0.812
+alder_valley,MS-DRG,470,Major hip and knee joint replacement without MCC,12,12,20001.06,22186.58,24122.05,26067.51,387669.15,3880.93,19.382,49745.54,20308.96,0.842
+alder_valley,MS-DRG,690,Kidney and urinary tract infections without MCC,11,11,4572.23,5447.74,6363.72,6641.87,7238.91,1194.13,1.583,12322.84,4699.32,0.738
+alder_valley,MS-DRG,775,Vaginal delivery without complicating diagnoses,12,12,5952.2,6540.45,7240.41,7745.89,9090.17,1205.44,1.527,14967.9,5623.69,0.777
+alder_valley,MS-DRG,788,Cesarean section without sterilization without CC or MCC,12,12,8900.41,10597.71,11305.03,12668.77,14524.14,2071.06,1.632,24104.81,9380.43,0.83
+alder_valley,MS-DRG,871,Septicemia without mechanical ventilation with MCC,12,12,13944.33,15231.95,17319.29,18321.55,21950.56,3089.6,1.574,35006.26,13901.66,0.803
+birchwood,CPT,36415,Collection of venous blood by venipuncture,10,10,10.52,11.8,12.81,14.97,17.3,3.17,1.644,29.06,11.28,0.881
+birchwood,CPT,43239,Upper GI endoscopy with biopsy,10,10,1480.89,1718.45,1922.66,2061.59,2398.58,343.14,1.62,3874.31,1506.17,0.783
+birchwood,CPT,45378,"Colonoscopy, diagnostic",10,10,1727.33,1942.56,2143.53,2411.36,2558.24,468.81,1.481,4526.11,1632.7,0.762
+birchwood,CPT,47562,Laparoscopic cholecystectomy,10,10,5723.39,5960.22,6903.75,7680.02,8826.95,1719.8,1.542,14793.89,,
+birchwood,CPT,64483,"Epidural injection, lumbar, with imaging",10,10,1020.95,1226.34,1445.85,1552.4,17357.7,326.07,17.002,2695.19,1077.96,0.746
+birchwood,CPT,66984,Cataract surgery with intraocular lens,10,10,3222.88,3641.69,3950.41,4376.48,4796.66,734.78,1.488,7856.65,3046.9,0.771
+birchwood,CPT,71046,"Chest X-ray, 2 views",9,9,86.92,99.22,106.25,125.09,129.44,25.87,1.489,223.98,91.6,0.862
+birchwood,CPT,73721,MRI lower extremity joint without contrast,10,10,947.57,989.02,1157.87,1262.53,1389.16,273.51,1.466,2405.58,898.71,0.776
+birchwood,CPT,74177,CT abdomen and pelvis with contrast,10,10,1069.62,1121.63,1270.24,1402.1,1455.39,280.46,1.361,2519.67,1041.44,0.82
+birchwood,CPT,76805,,10,10,236.84,259.46,282.21,335.24,363.89,75.78,1.536,606.72,240.76,0.853
+birchwood,CPT,77067,"Screening mammography, bilateral",10,10,202.33,208.35,240.26,276.11,308.99,67.75,1.527,495.17,195.13,0.812
+birchwood,CPT,80053,Comprehensive metabolic panel,10,10,41.64,47.33,52.28,57.5,60.56,10.17,1.454,110.41,46.78,0.895
+birchwood,CPT,81001,"Urinalysis, automated, with microscopy",9,9,15.7,19.09,21.69,22.95,24.91,3.86,1.587,43.02,17.68,0.815
+birchwood,CPT,85025,Complete blood count with differential,10,10,28.19,31.83,34.49,41.22,450.45,9.39,15.979,68.77,26.62,0.772
+birchwood,CPT,93000,"Electrocardiogram, routine, with interpretation",10,10,68.06,74.68,83.5,91.25,105.55,16.57,1.551,175.12,76.41,0.915
+birchwood,CPT,97110,"Therapeutic exercise, 15 minutes",10,10,68.06,72.59,79.9,89.22,98.38,16.63,1.445,164.58,67.56,0.846
+birchwood,CPT,99213,"Office or other outpatient visit, established patient, low complexity",10,10,135.53,144.29,162.71,172.98,199.05,28.69,1.469,314.22,134.97,0.83
+birchwood,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",10,10,185.78,214.44,220.14,266.29,277.88,51.86,1.496,478.16,193.53,0.879
+birchwood,CPT,99283,"Emergency department visit, moderate severity",10,10,369.6,406.62,432.03,497.47,573.51,90.85,1.552,897.77,357.23,0.827
+birchwood,HCPCS,A0425,"Ground ambulance mileage, per statute mile",10,10,13.6,14.64,15.73,16.79,19.26,2.15,1.416,32.89,12.22,0.777
+birchwood,HCPCS,E0114,"Crutches, underarm, adjustable",10,10,52.6,55.69,65.47,72.9,76.31,17.2,1.451,128.55,57.47,0.878
+birchwood,HCPCS,G0008,Administration of influenza vaccine,10,10,30.8,36.44,39.0,44.95,51.92,8.51,1.686,79.3,30.2,0.774
+birchwood,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",10,10,5.82,6.27,6.79,7.79,8.42,1.52,1.447,14.11,6.18,0.911
+birchwood,HCPCS,J2250,"Injection, midazolam, 1 mg",10,10,4.63,5.04,5.53,6.42,6.66,1.38,1.438,12.18,4.82,0.872
+birchwood,MS-DRG,194,Simple pneumonia and pleurisy with CC,10,10,7177.39,7657.14,8841.38,9953.81,11704.48,2296.67,1.631,18702.57,7052.48,0.798
+birchwood,MS-DRG,291,Heart failure and shock with MCC,10,10,11036.38,12405.65,14164.49,16033.78,16879.11,3628.13,1.529,,11456.79,0.809
+birchwood,MS-DRG,292,Heart failure and shock with CC,10,10,7925.01,8400.46,9035.9,10374.31,12009.42,1973.85,1.515,19560.42,8534.95,0.945
+birchwood,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",10,10,5152.24,5985.85,6417.28,7215.14,7860.49,1229.29,1.526,13115.69,4986.19,0.777
+birchwood,MS-DRG,460,Spinal fusion except cervical without MCC,10,10,34587.79,39376.67,43079.18,52337.94,56268.19,12961.28,1.627,89213.81,34750.5,0.807
+birchwood,MS-DRG,690,Kidney and urinary tract infections without MCC,10,10,5768.85,6632.58,6984.6,7913.59,8759.01,1281.01,1.518,14493.17,6154.83,0.881
+birchwood,MS-DRG,775,Vaginal delivery without complicating diagnoses,10,10,7094.41,7715.4,8559.57,9457.6,10261.41,1742.2,1.446,17836.25,6866.83,0.802
+birchwood,MS-DRG,871,Septicemia without mechanical ventilation with MCC,10,10,15396.72,18587.82,19956.79,20449.94,23185.92,1862.12,1.506,41280.47,17245.68,0.864
+cedar_point,CPT,29881,Knee arthroscopy with meniscectomy,7,7,3281.66,3660.44,3958.92,4227.83,4788.35,567.39,1.459,8444.85,3597.46,0.909
+cedar_point,CPT,43239,Upper GI endoscopy with biopsy,8,8,1137.19,1263.16,1414.56,1468.12,1648.84,204.96,1.45,2943.45,,
+cedar_point,CPT,45378,"Colonoscopy, diagnostic",8,8,1215.71,1333.05,1429.34,1627.94,1933.86,294.89,1.591,3195.28,1214.24,0.85
+cedar_point,CPT,47562,Laparoscopic cholecystectomy,8,8,4117.29,4313.14,4950.78,5321.79,5962.34,1008.65,1.448,10896.96,4150.95,0.838
+cedar_point,CPT,64483,"Epidural injection, lumbar, with imaging",8,8,761.65,892.21,946.24,1007.6,1148.44,115.39,1.508,1926.19,816.09,0.862
+cedar_point,CPT,66984,Cataract surgery with intraocular lens,8,8,2280.8,2433.22,2727.87,3317.85,43087.35,884.62,18.891,5883.63,2328.47,0.854
+cedar_point,CPT,70450,CT head or brain without contrast,7,7,333.21,383.59,413.74,464.98,522.58,81.39,1.568,898.56,396.05,0.957
+cedar_point,CPT,71046,"Chest X-ray, 2 views",8,8,67.19,69.83,75.92,80.9,92.95,11.06,1.383,161.05,61.71,0.813
+cedar_point,CPT,73721,MRI lower extremity joint without contrast,8,8,673.99,695.2,791.05,847.25,890.7,152.05,1.322,1659.69,627.52,0.793
+cedar_point,CPT,74177,CT abdomen and pelvis with contrast,8,8,709.24,842.92,902.13,955.73,1056.22,112.8,1.489,2003.03,739.8,0.82
+cedar_point,CPT,77067,"Screening mammography, bilateral",8,8,149.2,161.44,181.95,186.66,200.66,25.23,1.345,362.89,133.21,0.732
+cedar_point,CPT,80053,,8,8,31.58,33.59,34.5,37.23,42.25,3.64,1.338,77.1,27.8,0.806
+cedar_point,CPT,81001,"Urinalysis, automated, with microscopy",8,8,12.89,13.82,14.38,15.82,17.77,2.0,1.379,31.46,12.5,0.87
+cedar_point,CPT,85025,Complete blood count with differential,8,8,20.4,21.89,23.44,25.3,33.17,3.4,1.626,51.38,20.4,0.87
+cedar_point,CPT,99213,"Office or other outpatient visit, established patient, low complexity",8,8,94.69,102.77,114.55,135.19,1677.15,32.42,17.712,245.37,88.44,0.772
+cedar_point,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",7,7,142.29,151.24,161.68,167.31,181.14,16.07,1.273,350.13,141.06,0.872
+cedar_point,CPT,99283,"Emergency department visit, moderate severity",8,8,278.04,296.04,310.97,328.78,341.53,32.74,1.228,663.2,258.77,0.832
+cedar_point,HCPCS,E0114,"Crutches, underarm, adjustable",8,8,37.15,38.99,42.52,47.25,53.65,8.26,1.444,95.49,40.09,0.943
+cedar_point,HCPCS,G0008,Administration of influenza vaccine,8,8,21.23,24.0,27.68,30.36,35.4,6.36,1.667,59.37,26.28,0.95
+cedar_point,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",8,8,3.96,4.38,4.86,5.31,5.6,0.93,1.414,10.41,4.03,0.83
+cedar_point,HCPCS,J2250,"Injection, midazolam, 1 mg",8,8,3.19,3.67,4.04,4.38,5.01,0.72,1.571,8.73,3.25,0.803
+cedar_point,MS-DRG,291,Heart failure and shock with MCC,7,7,8331.6,9238.13,9504.99,10756.83,11706.89,1518.7,1.405,21814.8,9388.36,0.988
+cedar_point,MS-DRG,292,Heart failure and shock with CC,8,8,5803.04,6138.0,6490.49,7273.5,8550.53,1135.5,1.473,,5228.38,0.806
+cedar_point,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",8,8,3770.69,4126.86,4596.81,5093.61,5224.69,966.74,1.386,9792.55,4055.8,0.882
+cedar_point,MS-DRG,460,Spinal fusion except cervical without MCC,8,8,25997.84,26621.39,31677.06,32738.62,39898.06,6117.22,1.535,66860.55,26583.59,0.839
+cedar_point,MS-DRG,470,Major hip and knee joint replacement without MCC,8,8,16953.13,19424.56,20682.85,21249.23,22398.64,1824.67,1.321,41696.46,17414.81,0.842
+cedar_point,MS-DRG,690,Kidney and urinary tract infections without MCC,8,8,4240.9,4459.75,5128.59,5430.62,5848.08,970.87,1.379,10576.25,4209.63,0.821
+cedar_point,MS-DRG,775,Vaginal delivery without complicating diagnoses,7,7,5041.97,5372.9,5614.68,6584.95,7117.2,1212.05,1.412,12875.01,4484.4,0.799
+cedar_point,MS-DRG,788,Cesarean section without sterilization without CC or MCC,8,8,7656.2,8897.32,9205.51,10541.25,11356.21,1643.93,1.483,19887.78,7538.32,0.819
+cedar_point,MS-DRG,871,Septicemia without mechanical ventilation with MCC,8,8,11234.16,12365.45,13727.82,15115.93,16330.53,2750.47,1.454,29235.52,11758.5,0.857
+dogwood_hollow,CPT,29881,Knee arthroscopy with meniscectomy,6,6,4202.03,4408.87,4622.8,5065.57,5812.51,656.7,1.383,10016.86,3902.8,0.844
+dogwood_hollow,CPT,36415,Collection of venous blood by venipuncture,6,6,11.14,11.9,12.98,13.23,14.37,1.33,1.29,25.91,10.3,0.794
+dogwood_hollow,CPT,43239,Upper GI endoscopy with biopsy,6,6,1524.32,1691.91,1760.46,1795.73,2023.26,103.82,1.327,3482.71,1357.84,0.771
+dogwood_hollow,CPT,45378,"Colonoscopy, diagnostic",6,6,1619.66,1775.1,1854.7,2002.82,2102.93,227.73,1.298,3761.35,1528.29,0.824
+dogwood_hollow,CPT,47562,Laparoscopic cholecystectomy,6,6,5439.89,6082.61,6428.39,6845.9,7155.58,763.28,1.315,13026.41,5395.04,0.839
+dogwood_hollow,CPT,64483,"Epidural injection, lumbar, with imaging",6,6,1008.01,1065.66,1125.68,1253.1,1420.1,187.43,1.409,2389.68,988.14,0.878
+dogwood_hollow,CPT,66984,Cataract surgery with intraocular lens,6,6,2891.86,3295.86,3356.39,3592.95,3915.59,297.09,1.354,,2787.67,0.831
+dogwood_hollow,CPT,70450,,6,6,477.76,510.47,517.84,552.39,631.78,41.92,1.322,1111.64,427.66,0.826
+dogwood_hollow,CPT,71046,"Chest X-ray, 2 views",6,6,87.57,90.56,98.22,105.93,107.76,15.37,1.231,200.63,82.9,0.844
+dogwood_hollow,CPT,74177,CT abdomen and pelvis with contrast,6,6,980.56,1045.79,1129.29,1208.45,1252.71,162.65,1.278,2342.85,952.02,0.843
+dogwood_hollow,CPT,76805,"Obstetric ultrasound, complete",6,6,245.75,247.24,252.56,265.27,271.87,18.03,1.106,532.67,228.8,0.906
+dogwood_hollow,CPT,77067,"Screening mammography, bilateral",6,6,186.53,194.69,201.74,224.75,261.34,30.06,1.401,439.79,175.06,0.868
+dogwood_hollow,CPT,80053,Comprehensive metabolic panel,6,6,38.78,43.18,47.59,49.5,52.22,6.32,1.347,96.94,37.63,0.791
+dogwood_hollow,CPT,85025,Complete blood count with differential,6,6,26.28,27.74,29.92,31.99,34.09,4.25,1.297,59.53,25.43,0.85
+dogwood_hollow,CPT,97110,"Therapeutic exercise, 15 minutes",6,6,59.06,68.39,71.42,74.17,76.61,5.78,1.297,152.07,61.29,0.858
+dogwood_hollow,CPT,99213,"Office or other outpatient visit, established patient, low complexity",6,6,122.27,132.74,141.27,158.19,167.43,25.44,1.369,291.32,111.29,0.788
+dogwood_hollow,CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",6,6,187.66,193.87,201.85,220.37,235.92,26.5,1.257,439.56,166.41,0.824
+dogwood_hollow,CPT,99283,"Emergency department visit, moderate severity",6,6,332.33,343.84,368.36,393.19,7672.35,49.36,23.087,772.63,312.91,0.849
+dogwood_hollow,HCPCS,A0425,"Ground ambulance mileage, per statute mile",6,6,12.16,13.81,14.41,15.44,16.44,1.62,1.352,29.38,,
+dogwood_hollow,HCPCS,E0114,"Crutches, underarm, adjustable",5,5,47.17,49.35,49.86,57.17,63.83,7.82,1.353,113.28,43.6,0.874
+dogwood_hollow,HCPCS,G0008,Administration of influenza vaccine,6,6,31.96,33.56,36.52,38.97,43.6,5.41,1.364,73.5,31.08,0.851
+dogwood_hollow,HCPCS,J1100,"Injection, dexamethasone sodium phosphate, 1 mg",6,6,5.34,5.84,5.92,6.31,6.67,0.47,1.249,12.43,4.62,0.78
+dogwood_hollow,HCPCS,J2250,"Injection, midazolam, 1 mg",6,6,4.38,4.8,5.1,5.4,5.72,0.6,1.306,10.64,4.26,0.836
+dogwood_hollow,MS-DRG,194,Simple pneumonia and pleurisy with CC,6,6,6906.59,7559.68,7880.34,8589.07,9390.41,1029.39,1.36,16681.75,7035.24,0.893
+dogwood_hollow,MS-DRG,291,Heart failure and shock with MCC,6,6,10901.45,11559.94,12744.84,13941.02,15351.86,2381.07,1.408,25578.01,10137.97,0.795
+dogwood_hollow,MS-DRG,392,"Esophagitis, gastroenteritis and miscellaneous digestive disorders without MCC",6,6,5220.88,5339.78,5480.42,6222.15,7022.7,882.38,1.345,12304.92,4898.81,0.894
+dogwood_hollow,MS-DRG,460,Spinal fusion except cervical without MCC,6,6,36129.41,36715.8,38222.64,40292.77,44700.5,3576.97,1.237,78405.03,32538.8,0.851
+dogwood_hollow,MS-DRG,470,Major hip and knee joint replacement without MCC,5,5,20759.48,22899.51,23515.53,25854.03,27732.11,2954.52,1.336,50019.41,20334.44,0.865
+dogwood_hollow,MS-DRG,690,Kidney and urinary tract infections without MCC,6,6,5687.41,5716.62,5937.16,6749.12,7719.09,1032.5,1.357,12890.09,5098.85,0.859
+dogwood_hollow,MS-DRG,775,Vaginal delivery without complicating diagnoses,5,5,6260.9,6787.58,6800.17,8417.61,9733.6,1630.03,1.555,15681.75,5752.88,0.846
+dogwood_hollow,MS-DRG,788,Cesarean section without sterilization without CC or MCC,6,6,10898.67,11703.06,11760.46,12305.36,15087.37,602.3,1.384,24974.11,9830.48,0.836

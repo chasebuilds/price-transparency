@@ -11,8 +11,8 @@ from price_transparency.analysis import Analysis, CodeSpread
 from price_transparency.model import Flag
 from price_transparency.quality import RULES
 
-NOTE = ("Synthetic data only. Flags are for review. The layout is modeled on the CMS hospital "
-        "price transparency template; this tool does not certify CMS compliance.")
+NOTE = ("Synthetic data only. Flags are for review. Layouts follow the CMS hospital price "
+        "transparency templates V3.0.0 and V2.x; this tool does not certify CMS compliance.")
 SHOP_NOTE = ("Illustrative list of commonly shoppable codes, set in policy.toml. It is not the "
              "CMS list of 300 shoppable services.")
 CASH_NOTE = "Cash vs median: discounted cash price divided by the median negotiated dollar rate."
@@ -104,7 +104,8 @@ def to_json(an: Analysis) -> str:
         "note": NOTE,
         "shoppable_note": SHOP_NOTE,
         "hospitals": [
-            {"file": s.name, "name": s.label, "format": s.source_format, "rows_read": s.rows_read,
+            {"file": s.name, "name": s.label, "format": s.source_format, "template": s.spec,
+             "rows_read": s.rows_read,
              "rows_used": s.rows_used, "codes_priced": s.codes, "flags": s.flags,
              "errors": s.errors, "warnings": s.warnings} for s in an.summaries],
         "rules": {r: {"title": t, "severity": sv, "effect": e}
@@ -130,10 +131,10 @@ def to_json(an: Analysis) -> str:
 def to_text(an: Analysis, limit: int | None = 12) -> str:
     o = [f"price-transparency report: {an.policy.org_name or 'hospital price files'}", NOTE, ""]
     o.append("Files")
-    o.append(f"  {'File':<16}{'Format':<10}{'Rows':>7}{'Used':>7}{'Codes':>7}{'Err':>5}"
+    o.append(f"  {'File':<16}{'Format':<10}{'Spec':<6}{'Rows':>7}{'Used':>7}{'Codes':>7}{'Err':>5}"
              f"{'Warn':>6}  Name")
     for s in an.summaries:
-        o.append(f"  {s.name:<16}{s.source_format:<10}{s.rows_read:>7,}{s.rows_used:>7,}"
+        o.append(f"  {s.name:<16}{s.source_format:<10}{s.spec:<6}{s.rows_read:>7,}{s.rows_used:>7,}"
                  f"{s.codes:>7,}{s.errors:>5}{s.warnings:>6}  {s.label}")
     o += ["", "Flags by rule"]
     counts = rule_counts(an)

@@ -73,6 +73,7 @@ class Summary:
     flags: int
     errors: int
     warnings: int
+    spec: str = "v3"
 
 
 @dataclass(frozen=True)
@@ -154,7 +155,7 @@ def analyze(datasets: list[Dataset], policy: Policy | None = None) -> Analysis:
         sc = severity_counts(v.flags)
         sums.append(Summary(ds.name, ds.label, ds.source_format, len(ds.rows),
                             len(ds.rows) - len(v.excluded), len(spreads[ds.name]),
-                            len(v.flags), sc["error"], sc["warning"]))
+                            len(v.flags), sc["error"], sc["warning"], ds.spec))
     return Analysis(pol, tuple(d.name for d in datasets), {d.name: d.label for d in datasets},
                     tuple(sums), tuple(flags), spreads, compare_rows(spreads),
                     shoppable_rows(spreads, pol))

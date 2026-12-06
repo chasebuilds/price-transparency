@@ -11,6 +11,7 @@ import pytest
 from price_transparency.analysis import analyze
 from price_transparency.cli import write_outputs
 from price_transparency.demo import (
+    ATTESTER,
     CATALOG,
     FILES,
     PLAN,
@@ -68,7 +69,7 @@ def test_generate_does_not_touch_global_random():
 
 def test_file_names(files):
     assert tuple(files) == ("alder_valley.csv", "birchwood.csv", "cedar_point.json",
-                            "policy.toml") == FILES
+                            "dogwood_hollow.csv", "policy.toml") == FILES
 
 
 @pytest.mark.parametrize("name", FILES)
@@ -112,7 +113,7 @@ def test_every_rule_is_planted():
 
 
 @pytest.mark.parametrize("rule", sorted(PLAN))
-@pytest.mark.parametrize("h", [0, 1, 2])
+@pytest.mark.parametrize("h", [0, 1, 2, 3])
 def test_planted_per_file(an, rule, h):
     name = an.names[h]
     assert sum(f.rule == rule and f.file == name for f in an.flags) == PLAN[rule][h]
@@ -122,8 +123,35 @@ def test_no_unplanned_rules(an):
     assert {f.rule for f in an.flags} == set(PLANTED)
 
 
-def test_three_formats(an):
-    assert [s.source_format for s in an.summaries] == ["csv-tall", "csv-wide", "json"]
+def test_formats_and_template_versions(an):
+    assert [s.source_format for s in an.summaries] == ["csv-tall", "csv-wide", "json", "csv-tall"]
+    assert [s.spec for s in an.summaries] == ["v3", "v3", "v3", "v2"]
+
+
+def test_v3_tall_file_uses_the_cms_v3_header_names(files):
+    rows = list(csv.reader(io.StringIO(files["alder_valley.csv"])))
+    assert rows[0][:5] == ["hospital_name", "last_updated_on", "version", "location_name",
+                           "hospital_address"]
+    assert "type_2_npi" in rows[0] and "attester_name" in rows[0] and "license_number|OH" in rows[0]
+    assert rows[0][7].startswith("To the best of its knowledge and belief, this hospital")
+    assert rows[1][2] == ""  # the planted PT001: blank version
+    for col in ("median_amount", "10th_percentile", "90th_percentile", "count",
+                "drug_unit_of_measurement", "drug_type_of_measurement"):
+        assert col in rows[2]
+    assert "estimated_amount" not in rows[2] and "billing_class" not in rows[2]
+
+
+def test_v2_file_uses_the_cms_v2_header_names(files):
+    rows = list(csv.reader(io.StringIO(files["dogwood_hollow.csv"])))
+    assert rows[0][3] == "hospital_location" and rows[1][2] == "2.0.0"
+    assert rows[0][6].startswith("To the best of its knowledge and belief, the hospital")
+    assert "estimated_amount" in rows[2] and "median_amount" not in rows[2]
+    assert "type_2_npi" not in rows[0]
+
+
+def test_fictional_npis_start_with_9(files):
+    rows = list(csv.reader(io.StringIO(files["alder_valley.csv"])))
+    assert rows[1][6] == "9990000001"
 
 
 def test_tall_file_shape(files):
@@ -140,7 +168,10 @@ def test_wide_file_shape(files):
 
 def test_json_file_shape(files):
     doc = json.loads(files["cedar_point.json"])
-    assert len(doc["standard_charge_information"]) > 25 and "affirmation" in doc
+    assert len(doc["standard_charge_information"]) > 25 and doc["version"] == "3.0.0"
+    assert set(doc["attestation"]) == {"attestation", "confirm_attestation", "attester_name"}
+    assert doc["type_2_npi"] == ["9990000003", "9990000004"] and "affirmation" not in doc
+    assert any("drug_information" in i for i in doc["standard_charge_information"])
 
 
 def test_catalog_codes_are_unique_and_cover_three_types():
@@ -150,6 +181,7 @@ def test_catalog_codes_are_unique_and_cover_three_types():
 
 def test_hospital_names_say_fictional(an):
     assert all("(fictional)" in s.label for s in an.summaries)
+    assert "(fictional)" in ATTESTER
 
 
 def test_hospitals_overlap_on_codes(an):

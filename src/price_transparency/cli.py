@@ -121,8 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="price-transparency",
         description="Validate and compare hospital standard-charge files (CSV tall, CSV wide, "
-                    "JSON) modeled on the CMS template. Flags are for review; this tool does "
-                    "not certify CMS compliance.",
+                    "JSON) in the CMS template V3.0.0 or V2.x layout. Flags are for review; "
+                    "this tool does not certify CMS compliance.",
     )
     p.add_argument("--version", action="version", version=f"price-transparency {__version__}")
     sub = p.add_subparsers(dest="command", required=True)

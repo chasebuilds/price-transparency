@@ -10,6 +10,7 @@ import pytest
 
 from price_transparency import __version__
 from price_transparency.cli import build_parser, main
+from price_transparency.demo import PLANTED
 from price_transparency.quality import RULES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ def test_demo_writes_reports(demo_dir, name):
 def test_demo_message(tmp_path, capsys):
     assert main(["demo", str(tmp_path / "d")]) == 0
     out = capsys.readouterr().out
-    assert "4 input files and 7 reports" in out and "no real hospital" in out
+    assert "5 input files and 7 reports" in out and "no real hospital" in out
 
 
 def test_demo_refuses_non_empty_dir(demo_dir, capsys):
@@ -93,7 +94,7 @@ def test_report_on_a_single_file(demo_dir, capsys):
 def test_flags_text_and_rule_filter(demo_dir, capsys):
     assert main(["flags", str(demo_dir), "--rule", "pt010"]) == 0
     lines = capsys.readouterr().out.strip().splitlines()
-    assert len(lines) == 4 and all("PT010" in x for x in lines)
+    assert len(lines) == 5 and all("PT010" in x for x in lines)
 
 
 @pytest.mark.parametrize("rule", list(RULES))
@@ -105,7 +106,7 @@ def test_flags_csv_each_rule(demo_dir, capsys, rule):
 
 def test_flags_json(demo_dir, capsys):
     assert main(["flags", str(demo_dir), "--format", "json"]) == 0
-    assert len(json.loads(capsys.readouterr().out)) == 53
+    assert len(json.loads(capsys.readouterr().out)) == sum(PLANTED.values())
 
 
 def test_flags_unknown_rule_is_empty(demo_dir, capsys):
@@ -130,7 +131,7 @@ def test_policy_option(demo_dir, tmp_path, capsys):
     pol.write_text('[shoppable]\ncodes = ["CPT:99213"]\n', encoding="utf-8")
     assert main(["shoppable", str(demo_dir), "--policy", str(pol)]) == 0
     rows = list(csv.DictReader(io.StringIO(capsys.readouterr().out)))
-    assert {r["code"] for r in rows} == {"99213"} and len(rows) == 3
+    assert {r["code"] for r in rows} == {"99213"} and len(rows) == 4
 
 
 def test_stricter_outlier_policy_changes_flags(demo_dir, tmp_path, capsys):

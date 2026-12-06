@@ -123,11 +123,12 @@ def _tiles(an: Analysis) -> str:
 def _files_table(an: Analysis) -> str:
     body = "".join(
         f"<tr><td>{_e(s.name)}</td><td>{_e(s.label)}</td><td>{_e(s.source_format)}</td>"
+        f"<td>{_e(s.spec)}</td>"
         f'<td class="n">{s.rows_read:,}</td><td class="n">{s.rows_used:,}</td>'
         f'<td class="n">{s.codes:,}</td><td class="n">{s.errors}</td>'
         f'<td class="n">{s.warnings}</td></tr>' for s in an.summaries)
     return ('<div class="scroll"><table><thead><tr><th>File</th><th>Name in file</th>'
-            '<th>Format</th><th class="n">Rows</th><th class="n">Used</th>'
+            '<th>Format</th><th>Spec</th><th class="n">Rows</th><th class="n">Used</th>'
             '<th class="n">Codes</th><th class="n">Errors</th><th class="n">Warnings</th></tr>'
             f"</thead><tbody>{body}</tbody></table></div>")
 

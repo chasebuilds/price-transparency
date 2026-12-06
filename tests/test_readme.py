@@ -83,12 +83,16 @@ def test_min_max_example():
 
 
 def test_demo_totals(demo):
-    assert sum(s.rows_read for s in demo.summaries) == 1041
-    assert len(demo.flags) == 53 == sum(PLANTED.values())
-    assert sum(s.errors for s in demo.summaries) == 20
-    assert sum(s.warnings for s in demo.summaries) == 33
-    assert len(demo.compare) == 36
-    for text in ("1,041 rows", "53 flags (20\nerrors, 33 warnings)", "36 codes"):
+    assert len(demo.summaries) == 4
+    assert sum(s.rows_read for s in demo.summaries) == 1234
+    assert sum(s.codes for s in demo.summaries) == 126
+    assert len(demo.flags) == 80 == sum(PLANTED.values())
+    assert sum(s.errors for s in demo.summaries) == 23
+    assert sum(s.warnings for s in demo.summaries) == 57
+    assert len(demo.compare) == 35
+    for text in ("4 files, 1,234 rows read, 126 codes priced, 35 codes shared",
+                 "80 flags, 23 of them errors", "The four demo files hold 1,234 rows",
+                 "80 flags (23\nerrors, 57 warnings)", "35 codes are priced"):
         assert text in README, text
 
 
@@ -117,7 +121,7 @@ def test_flag_table_lists_every_rule_with_the_right_severity_and_effect(rule):
 
 
 def test_rule_range_stated():
-    assert "`PT001` to `PT015`" in README and len(RULES) == 15
+    assert "`PT001` to `PT022`" in README and len(RULES) == 22
 
 
 def test_urls_are_allowlisted():
@@ -135,7 +139,8 @@ def test_quickstart_commands_exist():
 
 
 @pytest.mark.parametrize("phrase", [
-    "synthetic data only", "modeled on", "not compliant", "does not certify cms compliance",
+    "synthetic data only", "follows the templates, not compliant",
+    "does not certify cms compliance",
     "illustrative", "not affiliated", "not medical, legal or compliance advice",
     "nothing here\n  is cms compliant".replace("\n  ", " ")])
 def test_honest_limits_content(phrase):
@@ -143,10 +148,27 @@ def test_honest_limits_content(phrase):
     assert phrase in limits
 
 
-def test_layouts_labelled_modeled_on_and_unverified():
+def test_layouts_checked_against_the_cms_repository():
     flat = " ".join(README.split())
-    assert "modeled on** the CMS Hospital Price Transparency template" in flat
-    assert "not checked against the CMS repository" in flat
+    assert ("follow the CMS Hospital Price Transparency templates V3.0.0 (the default) "
+            "and V2.x") in flat
+    assert "github.com/CMSgov/hospital-price-transparency" in flat and "checked 2026-12-05" in flat
+    assert "from memory" not in flat and "not checked against" not in flat
+
+
+def test_what_it_answers_numbers_match_the_demo(demo):
+    spread = max((s for n in demo.names for s in demo.spreads[n]), key=lambda s: s.ratio)
+    assert (spread.hospital, spread.ctype, spread.code, f"{spread.ratio:.2f}") == (
+        "dogwood_hollow", "CPT", "99283", "23.09")
+    c = next(c for c in demo.compare if (c.ctype, c.code) == ("CPT", "47562"))
+    assert (c.high, c.low, f"{c.ratio:.2f}") == ("birchwood", "cedar_point", "1.39")
+    assert (f"{c.medians['birchwood']:,.2f}", f"{c.medians['cedar_point']:,.2f}") == (
+        "6,903.75", "4,950.78")
+    s = next(s for s in demo.spreads["alder_valley"] if s.code == "80053")
+    assert f"{s.cash_vs_median:.2f}" == "0.75"
+    for text in ("CPT 99283 at Dogwood Hollow: 23.09x", "6,903.75 at Birchwood vs 4,950.78",
+                 "1.39x", "CPT 80053 is 0.75x"):
+        assert text in README, text
 
 
 def test_wording_never_claims_compliance():
@@ -191,8 +213,12 @@ def test_methodologies_listed(method):
 
 
 @pytest.mark.parametrize("field", [
-    "hospital_name", "last_updated_on", "version", "hospital_location", "hospital_address",
-    "license_number|XX", "standard_charge|gross", "standard_charge|discounted_cash", "payer_name",
+    "hospital_name", "last_updated_on", "version", "location_name", "hospital_location",
+    "hospital_address", "type_2_npi", "attester_name", "license_number|[state]",
+    "drug_unit_of_measurement", "drug_type_of_measurement", "median_amount",
+    "10th_percentile", "90th_percentile", "count", "estimated_amount",
+    "additional_generic_notes", "additional_payer_notes", "modifiers", "confirm_attestation",
+    "drug_information", "standard_charge|gross", "standard_charge|discounted_cash", "payer_name",
     "plan_name", "standard_charge|negotiated_dollar", "standard_charge|negotiated_percentage",
     "standard_charge|negotiated_algorithm", "standard_charge|methodology",
     "standard_charge|min", "standard_charge|max", "payers_information",

@@ -5,12 +5,28 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-REQUIRED_HEADER = ("hospital_name", "last_updated_on", "version", "hospital_location",
-                   "hospital_address", "license_number")
+# Header fields the CMS templates do not allow to be blank (license number may be blank, but the
+# state must be encoded in the header). The location field is `hospital_location` in V2.x and
+# `location_name` in V3.0.0; both are stored under `location_name`.
+REQUIRED_HEADER_V3 = ("hospital_name", "last_updated_on", "version", "location_name",
+                      "hospital_address", "type_2_npi")
+REQUIRED_HEADER_V2 = ("hospital_name", "last_updated_on", "version", "location_name",
+                      "hospital_address")
+REQUIRED_HEADER = REQUIRED_HEADER_V3
+HEADER_LABELS_V2 = {"location_name": "hospital_location"}
 
-CODE_TYPES = frozenset({
+STATES = frozenset((
+    "AL AK AS AZ AR CA CO CT DE DC FM FL GA GU HI ID IL IN IA KS KY LA ME MH MD MA MI MN MS MO "
+    "MT NE NV NH NJ NM NY NC ND MP OH OK OR PW PA PR RI SC SD TN TX UT VT VI VA WA WV WI WY"
+).split())
+
+CODE_TYPES_V2 = frozenset({
     "CPT", "HCPCS", "ICD", "DRG", "MS-DRG", "R-DRG", "S-DRG", "APS-DRG", "AP-DRG", "APR-DRG",
     "TRIS-DRG", "APC", "NDC", "HIPPS", "LOCAL", "EAPG", "CDT", "RC", "CDM"})
+CODE_TYPES = CODE_TYPES_V2 | {"CMG", "MS-LTC-DRG"}  # V3.0.0 added CMG and MS-LTC-DRG
+
+DRUG_TYPES = frozenset({"GR", "ME", "ML", "UN", "F2", "GM", "EA"})
+COUNT_PATTERN = re.compile(r"0|1 through 10|1[1-9]|[2-9]\d+|[1-9]\d{2,}")
 
 CODE_FORMATS = {
     "CPT": re.compile(r"\d{4}[\dFTU]"),
@@ -22,7 +38,6 @@ PERCENT_METHOD = "percent of total billed charges"
 DOLLAR_METHODS = frozenset({"case rate", "fee schedule", "per diem"})
 METHODOLOGIES = DOLLAR_METHODS | {PERCENT_METHOD, "other"}
 
-BILLING_CLASSES = ("facility", "professional", "both")
 SETTINGS = ("inpatient", "outpatient", "both")
 
 DEFAULT_SHOPPABLE: tuple[tuple[str, str], ...] = tuple(
@@ -45,7 +60,7 @@ class Row:
     where: str
     description: str = ""
     codes: tuple[tuple[str, str], ...] = ()  # (code, type)
-    billing_class: str = ""
+    billing_class: str = ""  # optional CSV column in V3.0.0; not in the JSON schemas
     setting: str = ""
     modifiers: str = ""
     gross: float | None = None
@@ -58,6 +73,14 @@ class Row:
     pct: float | None = None
     algo: str = ""
     methodology: str = ""
+    drug_unit: float | None = None
+    drug_type: str = ""
+    median: float | None = None  # V3.0.0 median allowed amount
+    p10: float | None = None  # V3.0.0 10th percentile allowed amount
+    p90: float | None = None  # V3.0.0 90th percentile allowed amount
+    count: str = ""  # V3.0.0 count of allowed amounts, kept as text ("0", "1 through 10", "25")
+    estimated: float | None = None  # V2.x estimated_amount
+    notes: str = ""  # additional payer-specific and generic notes
     bad: tuple[str, ...] = ()  # price fields whose text was not a number
     sig: tuple = field(default=(), compare=False)
 
@@ -86,6 +109,7 @@ class Dataset:
     header: dict[str, str]
     rows: tuple[Row, ...]
     bad_columns: tuple[str, ...] = ()
+    spec: str = "v3"  # "v3" for template V3.0.0, "v2" for V2.x
 
     @property
     def label(self) -> str:
