@@ -93,3 +93,14 @@ def test_html_with_no_priced_codes():
     b.add(codes=())
     out = to_html(analyze([b.dataset()]))
     assert "<svg" not in out and "PT004-001" in out
+
+
+def test_accessibility_basics(html):
+    assert len(re.findall(r"<th[ >]", html)) == html.count('<th scope="col"')
+    assert 'role="img"' in html and 'aria-label="Widest max over min' in html
+    assert '<div class="scroll"><svg class="chart"' in html
+    assert 'aria-pressed="true">all</button>' in html and 'aria-pressed="false"' in html
+
+
+def test_setting_column_in_spread_compare_and_shoppable(html):
+    assert html.count('<th scope="col">Setting</th>') == 3

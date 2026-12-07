@@ -34,7 +34,8 @@ def _csv(rows: list[list[object]], header: list[str]) -> str:
     return buf.getvalue()
 
 
-SPREAD_HEADER = ["hospital", "code_type", "code", "description", "rates", "payer_plans", "min",
+SPREAD_HEADER = ["hospital", "code_type", "code", "setting", "modifiers", "billing_class",
+                 "description", "rates", "payer_plans", "min",
                  "q1", "median", "q3", "max", "iqr", "max_over_min", "gross", "discounted_cash",
                  "cash_vs_median"]
 
@@ -44,7 +45,8 @@ def _r(x: float | None, nd: int = 2) -> object:
 
 
 def spread_row(s: CodeSpread) -> list[object]:
-    return [s.hospital, s.ctype, s.code, s.description, s.n, s.payers, _r(s.minimum),
+    return [s.hospital, s.ctype, s.code, s.setting, s.modifiers, s.billing_class,
+            s.description, s.n, s.payers, _r(s.minimum),
             _r(s.q1), _r(s.median), _r(s.q3), _r(s.maximum), _r(s.iqr), _r(s.ratio, 3),
             _r(s.gross), _r(s.cash), _r(s.cash_vs_median, 3)]
 
@@ -58,9 +60,11 @@ def compare_csv(an: Analysis) -> str:
     for c in an.compare:
         for n in an.names:
             if n in c.medians:
-                rows.append([c.ctype, c.code, c.description, n, _r(c.medians[n]), _r(c.cash[n]),
+                rows.append([c.ctype, c.code, c.setting, c.modifiers, c.billing_class,
+                             c.description, n, _r(c.medians[n]), _r(c.cash[n]),
                              round(c.ratio, 3), c.low, c.high])
-    return _csv(rows, ["code_type", "code", "description", "hospital", "median_negotiated",
+    return _csv(rows, ["code_type", "code", "setting", "modifiers", "billing_class",
+                       "description", "hospital", "median_negotiated",
                        "discounted_cash", "high_over_low", "lowest_hospital",
                        "highest_hospital"])
 
@@ -70,11 +74,13 @@ def shoppable_csv(an: Analysis) -> str:
     for s in an.shoppable:
         for n in an.names:
             sp = s.spreads.get(n)
-            rows.append([s.ctype, s.code, s.description, n, "yes" if sp else "no",
+            rows.append([s.ctype, s.code, s.setting, s.modifiers, s.billing_class,
+                         s.description, n, "yes" if sp else "no",
                          sp.n if sp else "", _r(sp.minimum) if sp else "",
                          _r(sp.median) if sp else "", _r(sp.maximum) if sp else "",
                          _r(sp.cash) if sp else ""])
-    return _csv(rows, ["code_type", "code", "description", "hospital", "found", "rates", "min",
+    return _csv(rows, ["code_type", "code", "setting", "modifiers", "billing_class",
+                       "description", "hospital", "found", "rates", "min",
                        "median", "max", "discounted_cash"])
 
 
@@ -114,12 +120,16 @@ def to_json(an: Analysis) -> str:
         "flags": [flag_dict(f) for f in an.flags],
         "spread": [dict(zip(SPREAD_HEADER, spread_row(s), strict=True))
                    for n in an.names for s in an.spreads[n]],
-        "compare": [{"code_type": c.ctype, "code": c.code, "description": c.description,
+        "compare": [{"code_type": c.ctype, "code": c.code, "setting": c.setting,
+                     "modifiers": c.modifiers, "billing_class": c.billing_class,
+                     "description": c.description,
                      "median_negotiated": {k: _r(v) for k, v in c.medians.items()},
                      "discounted_cash": {k: _r(v) for k, v in c.cash.items()},
                      "lowest_hospital": c.low, "highest_hospital": c.high,
                      "high_over_low": round(c.ratio, 3)} for c in an.compare],
-        "shoppable": [{"code_type": s.ctype, "code": s.code, "description": s.description,
+        "shoppable": [{"code_type": s.ctype, "code": s.code, "setting": s.setting,
+                       "modifiers": s.modifiers, "billing_class": s.billing_class,
+                       "description": s.description,
                        "hospitals": {n: (None if sp is None else {
                            "rates": sp.n, "min": _r(sp.minimum), "median": _r(sp.median),
                            "max": _r(sp.maximum), "discounted_cash": _r(sp.cash)})
@@ -141,24 +151,26 @@ def to_text(an: Analysis, limit: int | None = 12) -> str:
     for r, (title, sev, _eff) in RULES.items():
         o.append(f"  {r}  {counts[r]:>4}  {sev:<7}  {title}")
     o += ["", "Widest price spread within a code (max / min of negotiated dollar rates)"]
-    o.append(f"  {'File':<16}{'Code':<14}{'Rates':>6}{'Min':>11}{'Median':>11}{'Max':>11}"
-             f"{'Ratio':>8}{'Cash/med':>10}")
+    o.append(f"  {'File':<16}{'Code':<14}{'Setting':<12}{'Rates':>6}{'Min':>11}{'Median':>11}"
+             f"{'Max':>11}{'Ratio':>8}{'Cash/med':>10}")
     allsp = sorted((s for n in an.names for s in an.spreads[n]), key=lambda s: -s.ratio)
     for s in allsp[:limit or None]:
-        o.append(f"  {s.hospital:<16}{s.ctype + ' ' + s.code:<14}{s.n:>6}{money(s.minimum):>11}"
-                 f"{money(s.median):>11}{money(s.maximum):>11}{ratio(s.ratio):>8}"
+        o.append(f"  {s.hospital:<16}{s.ctype + ' ' + s.code:<14}{s.variant:<12}{s.n:>6}"
+                 f"{money(s.minimum):>11}{money(s.median):>11}{money(s.maximum):>11}{ratio(s.ratio):>8}"
                  f"{ratio(s.cash_vs_median):>10}")
     o.append(f"  {CASH_NOTE}")
     if len(an.names) > 1:
         o += ["", f"Hospital comparison on shared codes ({len(an.compare)} codes, widest first)"]
-        o.append(f"  {'Code':<14}{'Low':<16}{'High':<16}{'High/low':>9}")
+        o.append(f"  {'Code':<14}{'Setting':<12}{'Low':<16}{'High':<16}{'High/low':>9}")
         for c in an.compare[:limit or None]:
-            o.append(f"  {c.ctype + ' ' + c.code:<14}{c.low:<16}{c.high:<16}{ratio(c.ratio):>9}")
+            o.append(f"  {c.ctype + ' ' + c.code:<14}{c.variant:<12}{c.low:<16}{c.high:<16}"
+                     f"{ratio(c.ratio):>9}")
     o += ["", "Shoppable services (illustrative)", f"  {SHOP_NOTE}"]
-    o.append("  " + f"{'Code':<14}" + "".join(f"{n:>16}" for n in an.names))
+    o.append("  " + f"{'Code':<14}{'Setting':<12}" + "".join(f"{n:>16}" for n in an.names))
     for s in an.shoppable:
         cells = "".join(f"{money(sp.median if sp else None):>16}" for sp in s.spreads.values())
-        o.append("  " + f"{s.ctype + ' ' + s.code:<14}" + cells)
+        v = s.variant if s.description else "-"
+        o.append("  " + f"{s.ctype + ' ' + s.code:<14}{v:<12}" + cells)
     o.append("  (median negotiated dollar rate; - means the code was not found)")
     shown = an.flags[:limit] if limit else an.flags
     o += ["", f"Flags ({len(an.flags)}; showing {len(shown)})"]

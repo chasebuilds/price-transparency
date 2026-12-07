@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from collections import Counter
 from html import escape
 
 from price_transparency import __version__
@@ -57,6 +59,7 @@ margin-bottom:18px;backdrop-filter:blur(18px) saturate(140%);
 .tile .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
 .tile.hi .v{color:var(--accent)}
 .scroll{overflow-x:auto}
+.chart{display:block;min-width:520px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--track);vertical-align:top}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -88,7 +91,8 @@ if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t
 var tabs=['overview','spread','compare','shoppable','flags'];
 function show(id){if(tabs.indexOf(id)<0)id='overview';
 tabs.forEach(function(x){var s=document.getElementById(x);if(s)s.hidden=(x!==id);
-var a=document.querySelector('nav a[href="#'+x+'"]');if(a)a.classList.toggle('on',x===id);});}
+var a=document.querySelector('nav a[href="#'+x+'"]');if(a){a.classList.toggle('on',x===id);
+if(x===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}});}
 window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
 show(location.hash.slice(1));window.scrollTo(0,0);
 document.getElementById('theme').addEventListener('click',function(){
@@ -97,7 +101,8 @@ var dark=d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 r.setAttribute('data-theme',dark?'light':'dark');});
 function wire(box,table,attr){document.querySelectorAll(box+' button').forEach(function(b){
 b.addEventListener('click',function(){var r=b.getAttribute('data-k');
-document.querySelectorAll(box+' button').forEach(function(x){x.classList.toggle('on',x===b);});
+document.querySelectorAll(box+' button').forEach(function(x){x.classList.toggle('on',x===b);
+x.setAttribute('aria-pressed',x===b?'true':'false');});
 document.querySelectorAll(table+' tbody tr').forEach(function(tr){
 tr.hidden=!(r==='all'||tr.getAttribute(attr)===r);});});});}
 wire('#hfilter','#stable','data-h');wire('#rfilter','#flagtable','data-rule');
@@ -150,32 +155,37 @@ def _chart(an: Analysis) -> str:
         return ""
     width, h, left = 640, 22 * len(items) + 30, 170
     top = max(s.ratio for s in items)
+    labels = Counter((s.hospital, s.ctype, s.code) for s in items)
     rows = []
     for i, s in enumerate(items):
         y = 12 + i * 22
         w = (width - left - 60) * (s.ratio - 1) / (top - 1) if top > 1 else 0
         rows.append(
-            f'<text x="0" y="{y + 12}">{_e(s.hospital)} {_e(s.ctype)} {_e(s.code)}</text>'
+            f'<text x="0" y="{y + 12}">{_e(s.hospital)} {_e(s.ctype)} {_e(s.code)}'
+            + (f' ({_e(s.variant)})' if labels[(s.hospital, s.ctype, s.code)] > 1 else '')
+            + '</text>'
             f'<rect x="{left}" y="{y}" width="{max(w, 1):.1f}" height="14" rx="4" '
             f'fill="var(--accent)"/><text class="muted" x="{left + w + 6:.1f}" y="{y + 12}">'
             f"{s.ratio:.2f}x</text>")
-    return (f'<svg viewBox="0 0 {width} {h}" width="100%" role="img" '
-            f'aria-label="Widest max over min price ratio by code">{"".join(rows)}</svg>')
+    return (f'<div class="scroll"><svg class="chart" viewBox="0 0 {width} {h}" width="100%" '
+            'role="img" aria-label="Widest max over min price ratio by code">'
+            f'{"".join(rows)}</svg></div>')
 
 
 def _spread_table(an: Analysis) -> str:
     rows = "".join(
         f'<tr data-h="{_e(s.hospital)}"><td>{_e(s.hospital)}</td>'
-        f'<td class="id">{_e(s.ctype)} {_e(s.code)}</td><td>{_e(s.description)}</td>'
-        f'<td class="n">{s.n}</td><td class="n">{money(s.minimum)}</td>'
+        f'<td class="id">{_e(s.ctype)} {_e(s.code)}</td><td>{_e(s.variant)}</td>'
+        f'<td>{_e(s.description)}</td><td class="n">{s.n}</td><td class="n">{money(s.minimum)}</td>'
         f'<td class="n">{money(s.median)}</td><td class="n">{money(s.maximum)}</td>'
         f'<td class="n">{money(s.iqr)}</td><td class="n">{ratio(s.ratio)}</td>'
         f'<td class="n">{money(s.cash)}</td><td class="n">{ratio(s.cash_vs_median)}</td></tr>'
         for n in an.names for s in an.spreads[n])
-    btns = '<button class="on" data-k="all">all</button>' + "".join(
-        f'<button data-k="{_e(n)}">{_e(n)}</button>' for n in an.names)
+    btns = '<button class="on" data-k="all" aria-pressed="true">all</button>' + "".join(
+        f'<button aria-pressed="false" data-k="{_e(n)}">{_e(n)}</button>' for n in an.names)
     return (f'<div class="filters" id="hfilter">{btns}</div><div class="scroll">'
-            '<table id="stable"><thead><tr><th>File</th><th>Code</th><th>Description</th>'
+            '<table id="stable"><thead><tr><th>File</th><th>Code</th><th>Setting</th>'
+            '<th>Description</th>'
             '<th class="n">Rates</th><th class="n">Min</th><th class="n">Median</th>'
             '<th class="n">Max</th><th class="n">IQR</th><th class="n">Max/min</th>'
             '<th class="n">Cash</th><th class="n">Cash/med</th></tr></thead>'
@@ -187,23 +197,27 @@ def _compare_table(an: Analysis) -> str:
         return '<p class="note">Needs at least two files.</p>'
     head = "".join(f'<th class="n">{_e(n)}</th>' for n in an.names)
     rows = "".join(
-        f'<tr><td class="id">{_e(c.ctype)} {_e(c.code)}</td><td>{_e(c.description)}</td>'
+        f'<tr><td class="id">{_e(c.ctype)} {_e(c.code)}</td><td>{_e(c.variant)}</td>'
+        f'<td>{_e(c.description)}</td>'
         + "".join(f'<td class="n">{money(c.medians.get(n))}</td>' for n in an.names)
         + f'<td>{_e(c.low)}</td><td>{_e(c.high)}</td><td class="n">{ratio(c.ratio)}</td></tr>'
         for c in an.compare)
-    return ('<div class="scroll"><table><thead><tr><th>Code</th><th>Description</th>'
-            f'{head}<th>Lowest</th><th>Highest</th><th class="n">High/low</th></tr></thead>'
+    return ('<div class="scroll"><table><thead><tr><th>Code</th><th>Setting</th>'
+            f'<th>Description</th>{head}<th>Lowest</th><th>Highest</th>'
+            '<th class="n">High/low</th></tr></thead>'
             f"<tbody>{rows}</tbody></table></div>")
 
 
 def _shoppable_table(an: Analysis) -> str:
     head = "".join(f'<th class="n">{_e(n)}</th>' for n in an.names)
     rows = "".join(
-        f'<tr><td class="id">{_e(s.ctype)} {_e(s.code)}</td><td>{_e(s.description or "-")}</td>'
+        f'<tr><td class="id">{_e(s.ctype)} {_e(s.code)}</td>'
+        f'<td>{_e(s.variant if s.description else "-")}</td>'
+        f'<td>{_e(s.description or "-")}</td>'
         + "".join(f'<td class="n">{money(sp.median if sp else None)}</td>'
                   for sp in s.spreads.values()) + "</tr>" for s in an.shoppable)
-    return ('<div class="scroll"><table><thead><tr><th>Code</th><th>Description</th>'
-            f"{head}</tr></thead><tbody>{rows}</tbody></table></div>")
+    return ('<div class="scroll"><table><thead><tr><th>Code</th><th>Setting</th>'
+            f"<th>Description</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>")
 
 
 def _flag_table(an: Analysis) -> str:
@@ -211,8 +225,8 @@ def _flag_table(an: Analysis) -> str:
         f'<tr data-rule="{f.rule}"><td class="id mono">{_e(f.id)}</td><td>{_e(f.file)}</td>'
         f'<td><span class="sev {f.severity}">{f.severity}</span></td><td>{_e(f.where)}</td>'
         f'<td class="detail">{_e(f.message)}</td></tr>' for f in an.flags)
-    btns = '<button class="on" data-k="all">all</button>' + "".join(
-        f'<button data-k="{r}">{r}</button>' for r in RULES)
+    btns = '<button class="on" data-k="all" aria-pressed="true">all</button>' + "".join(
+        f'<button aria-pressed="false" data-k="{r}">{r}</button>' for r in RULES)
     return (f'<div class="filters" id="rfilter">{btns}</div><div class="scroll">'
             '<table id="flagtable"><thead><tr><th>Flag</th><th>File</th><th>Severity</th>'
             f"<th>Where</th><th>Message</th></tr></thead><tbody>{rows}</tbody></table></div>")
@@ -223,7 +237,8 @@ def to_html(an: Analysis) -> str:
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in (
         ("overview", "Overview"), ("spread", "Spread"), ("compare", "Compare"),
         ("shoppable", "Shoppable"), ("flags", "Flags")))
-    return f"""<!doctype html>
+    # every table has one header row; data text is escaped, so "<th" only appears in markup
+    return re.sub(r"<th(?=[ >])", '<th scope="col"', f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -258,4 +273,4 @@ This tool does not certify compliance.</footer>
 <script>{JS}</script>
 </body>
 </html>
-"""
+""")

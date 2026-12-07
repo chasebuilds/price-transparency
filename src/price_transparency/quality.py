@@ -254,10 +254,10 @@ def validate(ds: Dataset, policy: Policy | None = None) -> Validation:
                                 if not got)
             add("PT022", r0.where, f"payer dollar rates are given but the {gone} is missing")
 
-    pools: dict[tuple[str, str], list[int]] = defaultdict(list)
+    pools: dict[tuple, list[int]] = defaultdict(list)
     for i, r in enumerate(rows):
-        if i not in excluded and r.dollar is not None and r.dollar > 0 and r.primary:
-            pools[r.primary].append(i)
+        if i not in excluded and r.dollar is not None and r.dollar > 0 and r.price_key:
+            pools[r.price_key].append(i)
     out_idx: list[tuple[int, float, float]] = []
     for idx in pools.values():
         if len(idx) < pol.outlier_min_n:

@@ -33,59 +33,59 @@ Flags by rule
   PT022     3  warning  Minimum or maximum missing although dollar rates are given
 
 Widest price spread within a code (max / min of negotiated dollar rates)
-  File            Code           Rates        Min     Median        Max   Ratio  Cash/med
-  dogwood_hollow  CPT 99283          6     332.33     368.36   7,672.35  23.09x     0.85x
-  alder_valley    CPT 81001         12      13.31      18.94     258.00  19.38x     0.80x
-  alder_valley    MS-DRG 470        12  20,001.06  24,122.05 387,669.15  19.38x     0.84x
-  cedar_point     CPT 66984          8   2,280.80   2,727.87  43,087.35  18.89x     0.85x
-  cedar_point     CPT 99213          8      94.69     114.55   1,677.15  17.71x     0.77x
-  birchwood       CPT 64483         10   1,020.95   1,445.85  17,357.70  17.00x     0.75x
-  birchwood       CPT 85025         10      28.19      34.49     450.45  15.98x     0.77x
-  alder_valley    MS-DRG 292        12   5,772.75   8,304.65   9,912.07   1.72x     0.81x
-  alder_valley    CPT 99283         12     278.42     364.52     469.54   1.69x         -
-  birchwood       HCPCS G0008       10      30.80      39.00      51.92   1.69x     0.77x
-  alder_valley    CPT 77067         11     159.36     219.87     268.29   1.68x     0.75x
-  cedar_point     HCPCS G0008        8      21.23      27.68      35.40   1.67x     0.95x
+  File            Code          Setting      Rates        Min     Median        Max   Ratio  Cash/med
+  dogwood_hollow  CPT 99283     outpatient       6     332.33     368.36   7,672.35  23.09x     0.85x
+  alder_valley    CPT 81001     outpatient      12      13.31      18.94     258.00  19.38x     0.80x
+  alder_valley    MS-DRG 470    inpatient       12  20,001.06  24,122.05 387,669.15  19.38x     0.84x
+  cedar_point     CPT 66984     outpatient       8   2,280.80   2,727.87  43,087.35  18.89x     0.85x
+  cedar_point     CPT 99213     outpatient       8      94.69     114.55   1,677.15  17.71x     0.77x
+  birchwood       CPT 64483     outpatient      10   1,020.95   1,445.85  17,357.70  17.00x     0.75x
+  birchwood       CPT 85025     outpatient      10      28.19      34.49     450.45  15.98x     0.77x
+  alder_valley    MS-DRG 292    inpatient       12   5,772.75   8,304.65   9,912.07   1.72x     0.81x
+  alder_valley    CPT 99283     outpatient      12     278.42     364.52     469.54   1.69x         -
+  birchwood       HCPCS G0008   outpatient      10      30.80      39.00      51.92   1.69x     0.77x
+  alder_valley    CPT 77067     outpatient      11     159.36     219.87     268.29   1.68x     0.75x
+  cedar_point     HCPCS G0008   outpatient       8      21.23      27.68      35.40   1.67x     0.95x
   Cash vs median: discounted cash price divided by the median negotiated dollar rate.
 
 Hospital comparison on shared codes (35 codes, widest first)
-  Code          Low             High             High/low
-  HCPCS E0114   cedar_point     birchwood           1.54x
-  CPT 64483     cedar_point     birchwood           1.53x
-  MS-DRG 775    cedar_point     birchwood           1.52x
-  CPT 80053     cedar_point     birchwood           1.52x
-  CPT 81001     cedar_point     birchwood           1.51x
-  CPT 45378     cedar_point     birchwood           1.50x
-  MS-DRG 291    cedar_point     birchwood           1.49x
-  CPT 85025     cedar_point     birchwood           1.47x
-  CPT 73721     cedar_point     birchwood           1.46x
-  MS-DRG 871    cedar_point     birchwood           1.45x
-  CPT 66984     cedar_point     birchwood           1.45x
-  CPT 99213     cedar_point     birchwood           1.42x
+  Code          Setting     Low             High             High/low
+  HCPCS E0114   outpatient  cedar_point     birchwood           1.54x
+  CPT 64483     outpatient  cedar_point     birchwood           1.53x
+  MS-DRG 775    inpatient   cedar_point     birchwood           1.52x
+  CPT 80053     outpatient  cedar_point     birchwood           1.52x
+  CPT 81001     outpatient  cedar_point     birchwood           1.51x
+  CPT 45378     outpatient  cedar_point     birchwood           1.50x
+  MS-DRG 291    inpatient   cedar_point     birchwood           1.49x
+  CPT 85025     outpatient  cedar_point     birchwood           1.47x
+  CPT 73721     outpatient  cedar_point     birchwood           1.46x
+  MS-DRG 871    inpatient   cedar_point     birchwood           1.45x
+  CPT 66984     outpatient  cedar_point     birchwood           1.45x
+  CPT 99213     outpatient  cedar_point     birchwood           1.42x
 
 Shoppable services (illustrative)
   Illustrative list of commonly shoppable codes, set in policy.toml. It is not the CMS list of 300 shoppable services.
-  Code              alder_valley       birchwood     cedar_point  dogwood_hollow
-  CPT 99213               140.49          162.71          114.55          141.27
-  CPT 99214               211.69          220.14          161.68          201.85
-  CPT 99283               364.52          432.03          310.97          368.36
-  CPT 70450                    -               -          413.74          517.84
-  CPT 71046                88.02          106.25           75.92           98.22
-  CPT 73721               953.93        1,157.87          791.05               -
-  CPT 74177             1,040.78        1,270.24          902.13        1,129.29
-  CPT 76805               268.66          282.21               -          252.56
-  CPT 77067               219.87          240.26          181.95          201.74
-  CPT 80053                44.59           52.28           34.50           47.59
-  CPT 85025                28.90           34.49           23.44           29.92
-  CPT 93000                    -           83.50               -               -
-  CPT 45378             1,840.03        2,143.53        1,429.34        1,854.70
-  CPT 29881             4,553.19               -        3,958.92        4,622.80
-  CPT 47562             6,331.20        6,903.75        4,950.78        6,428.39
-  CPT 66984             3,201.18        3,950.41        2,727.87        3,356.39
-  CPT 27447                    -               -               -               -
-  MS-DRG 470           24,122.05               -       20,682.85       23,515.53
-  MS-DRG 775            7,240.41        8,559.57        5,614.68        6,800.17
-  MS-DRG 788           11,305.03               -        9,205.51       11,760.46
+  Code          Setting         alder_valley       birchwood     cedar_point  dogwood_hollow
+  CPT 99213     outpatient            140.49          162.71          114.55          141.27
+  CPT 99214     outpatient            211.69          220.14          161.68          201.85
+  CPT 99283     outpatient            364.52          432.03          310.97          368.36
+  CPT 70450     outpatient                 -               -          413.74          517.84
+  CPT 71046     outpatient             88.02          106.25           75.92           98.22
+  CPT 73721     outpatient            953.93        1,157.87          791.05               -
+  CPT 74177     outpatient          1,040.78        1,270.24          902.13        1,129.29
+  CPT 76805     outpatient            268.66          282.21               -          252.56
+  CPT 77067     outpatient            219.87          240.26          181.95          201.74
+  CPT 80053     outpatient             44.59           52.28           34.50           47.59
+  CPT 85025     outpatient             28.90           34.49           23.44           29.92
+  CPT 93000     outpatient                 -           83.50               -               -
+  CPT 45378     outpatient          1,840.03        2,143.53        1,429.34        1,854.70
+  CPT 29881     outpatient          4,553.19               -        3,958.92        4,622.80
+  CPT 47562     outpatient          6,331.20        6,903.75        4,950.78        6,428.39
+  CPT 66984     outpatient          3,201.18        3,950.41        2,727.87        3,356.39
+  CPT 27447     -                          -               -               -               -
+  MS-DRG 470    inpatient          24,122.05               -       20,682.85       23,515.53
+  MS-DRG 775    inpatient           7,240.41        8,559.57        5,614.68        6,800.17
+  MS-DRG 788    inpatient          11,305.03               -        9,205.51       11,760.46
   (median negotiated dollar rate; - means the code was not found)
 
 Flags (80; showing 12)

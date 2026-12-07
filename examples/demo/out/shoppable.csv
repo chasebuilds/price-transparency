@@ -1,81 +1,81 @@
-code_type,code,description,hospital,found,rates,min,median,max,discounted_cash
-CPT,99213,"Office or other outpatient visit, established patient, low complexity",alder_valley,yes,11,116.37,140.49,171.61,110.81
-CPT,99213,"Office or other outpatient visit, established patient, low complexity",birchwood,yes,10,135.53,162.71,199.05,134.97
-CPT,99213,"Office or other outpatient visit, established patient, low complexity",cedar_point,yes,8,94.69,114.55,1677.15,88.44
-CPT,99213,"Office or other outpatient visit, established patient, low complexity",dogwood_hollow,yes,6,122.27,141.27,167.43,111.29
-CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",alder_valley,yes,12,156.34,211.69,259.96,170.52
-CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",birchwood,yes,10,185.78,220.14,277.88,193.53
-CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",cedar_point,yes,7,142.29,161.68,181.14,141.06
-CPT,99214,"Office or other outpatient visit, established patient, moderate complexity",dogwood_hollow,yes,6,187.66,201.85,235.92,166.41
-CPT,99283,"Emergency department visit, moderate severity",alder_valley,yes,12,278.42,364.52,469.54,
-CPT,99283,"Emergency department visit, moderate severity",birchwood,yes,10,369.6,432.03,573.51,357.23
-CPT,99283,"Emergency department visit, moderate severity",cedar_point,yes,8,278.04,310.97,341.53,258.77
-CPT,99283,"Emergency department visit, moderate severity",dogwood_hollow,yes,6,332.33,368.36,7672.35,312.91
-CPT,70450,CT head or brain without contrast,alder_valley,no,,,,,
-CPT,70450,CT head or brain without contrast,birchwood,no,,,,,
-CPT,70450,CT head or brain without contrast,cedar_point,yes,7,333.21,413.74,522.58,396.05
-CPT,70450,CT head or brain without contrast,dogwood_hollow,yes,6,477.76,517.84,631.78,427.66
-CPT,71046,"Chest X-ray, 2 views",alder_valley,yes,12,74.1,88.02,109.56,76.25
-CPT,71046,"Chest X-ray, 2 views",birchwood,yes,9,86.92,106.25,129.44,91.6
-CPT,71046,"Chest X-ray, 2 views",cedar_point,yes,8,67.19,75.92,92.95,61.71
-CPT,71046,"Chest X-ray, 2 views",dogwood_hollow,yes,6,87.57,98.22,107.76,82.9
-CPT,73721,MRI lower extremity joint without contrast,alder_valley,yes,12,778.55,953.93,1255.45,757.5
-CPT,73721,MRI lower extremity joint without contrast,birchwood,yes,10,947.57,1157.87,1389.16,898.71
-CPT,73721,MRI lower extremity joint without contrast,cedar_point,yes,8,673.99,791.05,890.7,627.52
-CPT,73721,MRI lower extremity joint without contrast,dogwood_hollow,no,,,,,
-CPT,74177,CT abdomen and pelvis with contrast,alder_valley,yes,11,803.64,1040.78,1327.99,852.46
-CPT,74177,CT abdomen and pelvis with contrast,birchwood,yes,10,1069.62,1270.24,1455.39,1041.44
-CPT,74177,CT abdomen and pelvis with contrast,cedar_point,yes,8,709.24,902.13,1056.22,739.8
-CPT,74177,CT abdomen and pelvis with contrast,dogwood_hollow,yes,6,980.56,1129.29,1252.71,952.02
-CPT,76805,"Obstetric ultrasound, complete",alder_valley,yes,12,220.02,268.66,328.09,196.75
-CPT,76805,"Obstetric ultrasound, complete",birchwood,yes,10,236.84,282.21,363.89,240.76
-CPT,76805,"Obstetric ultrasound, complete",cedar_point,no,,,,,
-CPT,76805,"Obstetric ultrasound, complete",dogwood_hollow,yes,6,245.75,252.56,271.87,228.8
-CPT,77067,"Screening mammography, bilateral",alder_valley,yes,11,159.36,219.87,268.29,164.8
-CPT,77067,"Screening mammography, bilateral",birchwood,yes,10,202.33,240.26,308.99,195.13
-CPT,77067,"Screening mammography, bilateral",cedar_point,yes,8,149.2,181.95,200.66,133.21
-CPT,77067,"Screening mammography, bilateral",dogwood_hollow,yes,6,186.53,201.74,261.34,175.06
-CPT,80053,Comprehensive metabolic panel,alder_valley,yes,12,34.57,44.59,49.23,33.25
-CPT,80053,Comprehensive metabolic panel,birchwood,yes,10,41.64,52.28,60.56,46.78
-CPT,80053,Comprehensive metabolic panel,cedar_point,yes,8,31.58,34.5,42.25,27.8
-CPT,80053,Comprehensive metabolic panel,dogwood_hollow,yes,6,38.78,47.59,52.22,37.63
-CPT,85025,Complete blood count with differential,alder_valley,yes,12,23.89,28.9,36.91,23.86
-CPT,85025,Complete blood count with differential,birchwood,yes,10,28.19,34.49,450.45,26.62
-CPT,85025,Complete blood count with differential,cedar_point,yes,8,20.4,23.44,33.17,20.4
-CPT,85025,Complete blood count with differential,dogwood_hollow,yes,6,26.28,29.92,34.09,25.43
-CPT,93000,"Electrocardiogram, routine, with interpretation",alder_valley,no,,,,,
-CPT,93000,"Electrocardiogram, routine, with interpretation",birchwood,yes,10,68.06,83.5,105.55,76.41
-CPT,93000,"Electrocardiogram, routine, with interpretation",cedar_point,no,,,,,
-CPT,93000,"Electrocardiogram, routine, with interpretation",dogwood_hollow,no,,,,,
-CPT,45378,"Colonoscopy, diagnostic",alder_valley,yes,12,1415.33,1840.03,2283.86,1350.55
-CPT,45378,"Colonoscopy, diagnostic",birchwood,yes,10,1727.33,2143.53,2558.24,1632.7
-CPT,45378,"Colonoscopy, diagnostic",cedar_point,yes,8,1215.71,1429.34,1933.86,1214.24
-CPT,45378,"Colonoscopy, diagnostic",dogwood_hollow,yes,6,1619.66,1854.7,2102.93,1528.29
-CPT,29881,Knee arthroscopy with meniscectomy,alder_valley,yes,12,3694.04,4553.19,5852.16,3779.46
-CPT,29881,Knee arthroscopy with meniscectomy,birchwood,no,,,,,
-CPT,29881,Knee arthroscopy with meniscectomy,cedar_point,yes,7,3281.66,3958.92,4788.35,3597.46
-CPT,29881,Knee arthroscopy with meniscectomy,dogwood_hollow,yes,6,4202.03,4622.8,5812.51,3902.8
-CPT,47562,Laparoscopic cholecystectomy,alder_valley,yes,12,4895.16,6331.2,7159.17,4819.0
-CPT,47562,Laparoscopic cholecystectomy,birchwood,yes,10,5723.39,6903.75,8826.95,
-CPT,47562,Laparoscopic cholecystectomy,cedar_point,yes,8,4117.29,4950.78,5962.34,4150.95
-CPT,47562,Laparoscopic cholecystectomy,dogwood_hollow,yes,6,5439.89,6428.39,7155.58,5395.04
-CPT,66984,Cataract surgery with intraocular lens,alder_valley,yes,12,2595.8,3201.18,3756.8,2519.48
-CPT,66984,Cataract surgery with intraocular lens,birchwood,yes,10,3222.88,3950.41,4796.66,3046.9
-CPT,66984,Cataract surgery with intraocular lens,cedar_point,yes,8,2280.8,2727.87,43087.35,2328.47
-CPT,66984,Cataract surgery with intraocular lens,dogwood_hollow,yes,6,2891.86,3356.39,3915.59,2787.67
-CPT,27447,,alder_valley,no,,,,,
-CPT,27447,,birchwood,no,,,,,
-CPT,27447,,cedar_point,no,,,,,
-CPT,27447,,dogwood_hollow,no,,,,,
-MS-DRG,470,Major hip and knee joint replacement without MCC,alder_valley,yes,12,20001.06,24122.05,387669.15,20308.96
-MS-DRG,470,Major hip and knee joint replacement without MCC,birchwood,no,,,,,
-MS-DRG,470,Major hip and knee joint replacement without MCC,cedar_point,yes,8,16953.13,20682.85,22398.64,17414.81
-MS-DRG,470,Major hip and knee joint replacement without MCC,dogwood_hollow,yes,5,20759.48,23515.53,27732.11,20334.44
-MS-DRG,775,Vaginal delivery without complicating diagnoses,alder_valley,yes,12,5952.2,7240.41,9090.17,5623.69
-MS-DRG,775,Vaginal delivery without complicating diagnoses,birchwood,yes,10,7094.41,8559.57,10261.41,6866.83
-MS-DRG,775,Vaginal delivery without complicating diagnoses,cedar_point,yes,7,5041.97,5614.68,7117.2,4484.4
-MS-DRG,775,Vaginal delivery without complicating diagnoses,dogwood_hollow,yes,5,6260.9,6800.17,9733.6,5752.88
-MS-DRG,788,Cesarean section without sterilization without CC or MCC,alder_valley,yes,12,8900.41,11305.03,14524.14,9380.43
-MS-DRG,788,Cesarean section without sterilization without CC or MCC,birchwood,no,,,,,
-MS-DRG,788,Cesarean section without sterilization without CC or MCC,cedar_point,yes,8,7656.2,9205.51,11356.21,7538.32
-MS-DRG,788,Cesarean section without sterilization without CC or MCC,dogwood_hollow,yes,6,10898.67,11760.46,15087.37,9830.48
+code_type,code,setting,modifiers,billing_class,description,hospital,found,rates,min,median,max,discounted_cash
+CPT,99213,outpatient,,,"Office or other outpatient visit, established patient, low complexity",alder_valley,yes,11,116.37,140.49,171.61,110.81
+CPT,99213,outpatient,,,"Office or other outpatient visit, established patient, low complexity",birchwood,yes,10,135.53,162.71,199.05,134.97
+CPT,99213,outpatient,,,"Office or other outpatient visit, established patient, low complexity",cedar_point,yes,8,94.69,114.55,1677.15,88.44
+CPT,99213,outpatient,,,"Office or other outpatient visit, established patient, low complexity",dogwood_hollow,yes,6,122.27,141.27,167.43,111.29
+CPT,99214,outpatient,,,"Office or other outpatient visit, established patient, moderate complexity",alder_valley,yes,12,156.34,211.69,259.96,170.52
+CPT,99214,outpatient,,,"Office or other outpatient visit, established patient, moderate complexity",birchwood,yes,10,185.78,220.14,277.88,193.53
+CPT,99214,outpatient,,,"Office or other outpatient visit, established patient, moderate complexity",cedar_point,yes,7,142.29,161.68,181.14,141.06
+CPT,99214,outpatient,,,"Office or other outpatient visit, established patient, moderate complexity",dogwood_hollow,yes,6,187.66,201.85,235.92,166.41
+CPT,99283,outpatient,,,"Emergency department visit, moderate severity",alder_valley,yes,12,278.42,364.52,469.54,
+CPT,99283,outpatient,,,"Emergency department visit, moderate severity",birchwood,yes,10,369.6,432.03,573.51,357.23
+CPT,99283,outpatient,,,"Emergency department visit, moderate severity",cedar_point,yes,8,278.04,310.97,341.53,258.77
+CPT,99283,outpatient,,,"Emergency department visit, moderate severity",dogwood_hollow,yes,6,332.33,368.36,7672.35,312.91
+CPT,70450,outpatient,,,CT head or brain without contrast,alder_valley,no,,,,,
+CPT,70450,outpatient,,,CT head or brain without contrast,birchwood,no,,,,,
+CPT,70450,outpatient,,,CT head or brain without contrast,cedar_point,yes,7,333.21,413.74,522.58,396.05
+CPT,70450,outpatient,,,CT head or brain without contrast,dogwood_hollow,yes,6,477.76,517.84,631.78,427.66
+CPT,71046,outpatient,,,"Chest X-ray, 2 views",alder_valley,yes,12,74.1,88.02,109.56,76.25
+CPT,71046,outpatient,,,"Chest X-ray, 2 views",birchwood,yes,9,86.92,106.25,129.44,91.6
+CPT,71046,outpatient,,,"Chest X-ray, 2 views",cedar_point,yes,8,67.19,75.92,92.95,61.71
+CPT,71046,outpatient,,,"Chest X-ray, 2 views",dogwood_hollow,yes,6,87.57,98.22,107.76,82.9
+CPT,73721,outpatient,,,MRI lower extremity joint without contrast,alder_valley,yes,12,778.55,953.93,1255.45,757.5
+CPT,73721,outpatient,,,MRI lower extremity joint without contrast,birchwood,yes,10,947.57,1157.87,1389.16,898.71
+CPT,73721,outpatient,,,MRI lower extremity joint without contrast,cedar_point,yes,8,673.99,791.05,890.7,627.52
+CPT,73721,outpatient,,,MRI lower extremity joint without contrast,dogwood_hollow,no,,,,,
+CPT,74177,outpatient,,,CT abdomen and pelvis with contrast,alder_valley,yes,11,803.64,1040.78,1327.99,852.46
+CPT,74177,outpatient,,,CT abdomen and pelvis with contrast,birchwood,yes,10,1069.62,1270.24,1455.39,1041.44
+CPT,74177,outpatient,,,CT abdomen and pelvis with contrast,cedar_point,yes,8,709.24,902.13,1056.22,739.8
+CPT,74177,outpatient,,,CT abdomen and pelvis with contrast,dogwood_hollow,yes,6,980.56,1129.29,1252.71,952.02
+CPT,76805,outpatient,,,"Obstetric ultrasound, complete",alder_valley,yes,12,220.02,268.66,328.09,196.75
+CPT,76805,outpatient,,,"Obstetric ultrasound, complete",birchwood,yes,10,236.84,282.21,363.89,240.76
+CPT,76805,outpatient,,,"Obstetric ultrasound, complete",cedar_point,no,,,,,
+CPT,76805,outpatient,,,"Obstetric ultrasound, complete",dogwood_hollow,yes,6,245.75,252.56,271.87,228.8
+CPT,77067,outpatient,,,"Screening mammography, bilateral",alder_valley,yes,11,159.36,219.87,268.29,164.8
+CPT,77067,outpatient,,,"Screening mammography, bilateral",birchwood,yes,10,202.33,240.26,308.99,195.13
+CPT,77067,outpatient,,,"Screening mammography, bilateral",cedar_point,yes,8,149.2,181.95,200.66,133.21
+CPT,77067,outpatient,,,"Screening mammography, bilateral",dogwood_hollow,yes,6,186.53,201.74,261.34,175.06
+CPT,80053,outpatient,,,Comprehensive metabolic panel,alder_valley,yes,12,34.57,44.59,49.23,33.25
+CPT,80053,outpatient,,,Comprehensive metabolic panel,birchwood,yes,10,41.64,52.28,60.56,46.78
+CPT,80053,outpatient,,,Comprehensive metabolic panel,cedar_point,yes,8,31.58,34.5,42.25,27.8
+CPT,80053,outpatient,,,Comprehensive metabolic panel,dogwood_hollow,yes,6,38.78,47.59,52.22,37.63
+CPT,85025,outpatient,,,Complete blood count with differential,alder_valley,yes,12,23.89,28.9,36.91,23.86
+CPT,85025,outpatient,,,Complete blood count with differential,birchwood,yes,10,28.19,34.49,450.45,26.62
+CPT,85025,outpatient,,,Complete blood count with differential,cedar_point,yes,8,20.4,23.44,33.17,20.4
+CPT,85025,outpatient,,,Complete blood count with differential,dogwood_hollow,yes,6,26.28,29.92,34.09,25.43
+CPT,93000,outpatient,,,"Electrocardiogram, routine, with interpretation",alder_valley,no,,,,,
+CPT,93000,outpatient,,,"Electrocardiogram, routine, with interpretation",birchwood,yes,10,68.06,83.5,105.55,76.41
+CPT,93000,outpatient,,,"Electrocardiogram, routine, with interpretation",cedar_point,no,,,,,
+CPT,93000,outpatient,,,"Electrocardiogram, routine, with interpretation",dogwood_hollow,no,,,,,
+CPT,45378,outpatient,,,"Colonoscopy, diagnostic",alder_valley,yes,12,1415.33,1840.03,2283.86,1350.55
+CPT,45378,outpatient,,,"Colonoscopy, diagnostic",birchwood,yes,10,1727.33,2143.53,2558.24,1632.7
+CPT,45378,outpatient,,,"Colonoscopy, diagnostic",cedar_point,yes,8,1215.71,1429.34,1933.86,1214.24
+CPT,45378,outpatient,,,"Colonoscopy, diagnostic",dogwood_hollow,yes,6,1619.66,1854.7,2102.93,1528.29
+CPT,29881,outpatient,,,Knee arthroscopy with meniscectomy,alder_valley,yes,12,3694.04,4553.19,5852.16,3779.46
+CPT,29881,outpatient,,,Knee arthroscopy with meniscectomy,birchwood,no,,,,,
+CPT,29881,outpatient,,,Knee arthroscopy with meniscectomy,cedar_point,yes,7,3281.66,3958.92,4788.35,3597.46
+CPT,29881,outpatient,,,Knee arthroscopy with meniscectomy,dogwood_hollow,yes,6,4202.03,4622.8,5812.51,3902.8
+CPT,47562,outpatient,,,Laparoscopic cholecystectomy,alder_valley,yes,12,4895.16,6331.2,7159.17,4819.0
+CPT,47562,outpatient,,,Laparoscopic cholecystectomy,birchwood,yes,10,5723.39,6903.75,8826.95,
+CPT,47562,outpatient,,,Laparoscopic cholecystectomy,cedar_point,yes,8,4117.29,4950.78,5962.34,4150.95
+CPT,47562,outpatient,,,Laparoscopic cholecystectomy,dogwood_hollow,yes,6,5439.89,6428.39,7155.58,5395.04
+CPT,66984,outpatient,,,Cataract surgery with intraocular lens,alder_valley,yes,12,2595.8,3201.18,3756.8,2519.48
+CPT,66984,outpatient,,,Cataract surgery with intraocular lens,birchwood,yes,10,3222.88,3950.41,4796.66,3046.9
+CPT,66984,outpatient,,,Cataract surgery with intraocular lens,cedar_point,yes,8,2280.8,2727.87,43087.35,2328.47
+CPT,66984,outpatient,,,Cataract surgery with intraocular lens,dogwood_hollow,yes,6,2891.86,3356.39,3915.59,2787.67
+CPT,27447,,,,,alder_valley,no,,,,,
+CPT,27447,,,,,birchwood,no,,,,,
+CPT,27447,,,,,cedar_point,no,,,,,
+CPT,27447,,,,,dogwood_hollow,no,,,,,
+MS-DRG,470,inpatient,,,Major hip and knee joint replacement without MCC,alder_valley,yes,12,20001.06,24122.05,387669.15,20308.96
+MS-DRG,470,inpatient,,,Major hip and knee joint replacement without MCC,birchwood,no,,,,,
+MS-DRG,470,inpatient,,,Major hip and knee joint replacement without MCC,cedar_point,yes,8,16953.13,20682.85,22398.64,17414.81
+MS-DRG,470,inpatient,,,Major hip and knee joint replacement without MCC,dogwood_hollow,yes,5,20759.48,23515.53,27732.11,20334.44
+MS-DRG,775,inpatient,,,Vaginal delivery without complicating diagnoses,alder_valley,yes,12,5952.2,7240.41,9090.17,5623.69
+MS-DRG,775,inpatient,,,Vaginal delivery without complicating diagnoses,birchwood,yes,10,7094.41,8559.57,10261.41,6866.83
+MS-DRG,775,inpatient,,,Vaginal delivery without complicating diagnoses,cedar_point,yes,7,5041.97,5614.68,7117.2,4484.4
+MS-DRG,775,inpatient,,,Vaginal delivery without complicating diagnoses,dogwood_hollow,yes,5,6260.9,6800.17,9733.6,5752.88
+MS-DRG,788,inpatient,,,Cesarean section without sterilization without CC or MCC,alder_valley,yes,12,8900.41,11305.03,14524.14,9380.43
+MS-DRG,788,inpatient,,,Cesarean section without sterilization without CC or MCC,birchwood,no,,,,,
+MS-DRG,788,inpatient,,,Cesarean section without sterilization without CC or MCC,cedar_point,yes,8,7656.2,9205.51,11356.21,7538.32
+MS-DRG,788,inpatient,,,Cesarean section without sterilization without CC or MCC,dogwood_hollow,yes,6,10898.67,11760.46,15087.37,9830.48

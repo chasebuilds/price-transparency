@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 
-from price_transparency.model import Dataset, Flag, Policy
+from price_transparency.model import Dataset, Flag, Policy, variant_text
 from price_transparency.quality import Validation, severity_counts, validate
 from price_transparency.stats import median, percentile
 
@@ -25,6 +25,17 @@ class CodeSpread:
     maximum: float
     gross: float | None
     cash: float | None
+    setting: str = ""
+    modifiers: str = ""
+    billing_class: str = ""
+
+    @property
+    def key(self) -> tuple[str, str, str, str, str]:
+        return (self.ctype, self.code, self.setting, self.modifiers, self.billing_class)
+
+    @property
+    def variant(self) -> str:
+        return variant_text(self.setting, self.modifiers, self.billing_class)
 
     @property
     def iqr(self) -> float:
@@ -48,6 +59,13 @@ class CompareRow:
     cash: dict[str, float | None]
     low: str
     high: str
+    setting: str = ""
+    modifiers: str = ""
+    billing_class: str = ""
+
+    @property
+    def variant(self) -> str:
+        return variant_text(self.setting, self.modifiers, self.billing_class)
 
     @property
     def ratio(self) -> float:
@@ -60,6 +78,13 @@ class ShoppableRow:
     code: str
     description: str
     spreads: dict[str, CodeSpread | None]
+    setting: str = ""
+    modifiers: str = ""
+    billing_class: str = ""
+
+    @property
+    def variant(self) -> str:
+        return variant_text(self.setting, self.modifiers, self.billing_class)
 
 
 @dataclass(frozen=True)
@@ -89,57 +114,64 @@ class Analysis:
 
 
 def spreads_for(ds: Dataset, v: Validation) -> tuple[CodeSpread, ...]:
-    rates: dict[tuple[str, str], list[int]] = defaultdict(list)
+    """Spread of negotiated dollar rates per price key (code, setting, modifiers, class)."""
+    rates: dict[tuple, list[int]] = defaultdict(list)
+    gross: dict[tuple, dict[tuple, float]] = defaultdict(dict)
+    cash: dict[tuple, dict[tuple, float]] = defaultdict(dict)
     for i, r in enumerate(ds.rows):
-        if i not in v.excluded and r.primary and r.dollar is not None and r.dollar > 0:
-            rates[r.primary].append(i)
+        if i in v.excluded or not (k := r.price_key):
+            continue
+        if r.dollar is not None and r.dollar > 0:
+            rates[k].append(i)
+        if r.gross is not None and r.gross > 0:
+            gross[k].setdefault(r.group_key, r.gross)
+        if r.cash is not None and r.cash > 0:
+            cash[k].setdefault(r.group_key, r.cash)
     out = []
-    for (ctype, code), idx in sorted(rates.items()):
+    for k, idx in sorted(rates.items()):
         vals = [ds.rows[i].dollar or 0.0 for i in idx]
-        gross: dict[tuple, float] = {}
-        cash: dict[tuple, float] = {}
-        for i in (j for j, r in enumerate(ds.rows) if r.primary == (ctype, code)
-                  and j not in v.excluded):
-            r = ds.rows[i]
-            if r.gross is not None and r.gross > 0:
-                gross.setdefault(r.group_key, r.gross)
-            if r.cash is not None and r.cash > 0:
-                cash.setdefault(r.group_key, r.cash)
+        ctype, code, setting, mods, bclass = k
         out.append(CodeSpread(
             hospital=ds.name, ctype=ctype, code=code, description=ds.rows[idx[0]].description,
             n=len(vals), payers=len({(ds.rows[i].payer, ds.rows[i].plan) for i in idx}),
             minimum=min(vals), q1=percentile(vals, 25) or 0.0, median=median(vals) or 0.0,
             q3=percentile(vals, 75) or 0.0, maximum=max(vals),
-            gross=median(list(gross.values())), cash=median(list(cash.values()))))
+            gross=median(list(gross[k].values())), cash=median(list(cash[k].values())),
+            setting=setting, modifiers=mods, billing_class=bclass))
     return tuple(out)
 
 
 def compare_rows(spreads: dict[str, tuple[CodeSpread, ...]]) -> tuple[CompareRow, ...]:
-    by_code: dict[tuple[str, str], dict[str, CodeSpread]] = defaultdict(dict)
+    """Hospitals that price the same key (code, setting, modifiers and billing class)."""
+    by_key: dict[tuple, dict[str, CodeSpread]] = defaultdict(dict)
     for name, items in spreads.items():
         for s in items:
-            by_code[(s.ctype, s.code)][name] = s
+            by_key[s.key][name] = s
     out = []
-    for (ctype, code), per in sorted(by_code.items()):
+    for key, per in sorted(by_key.items()):
         if len(per) < 2:
             continue
         med = {n: s.median for n, s in per.items()}
         low = min(med, key=lambda n: (med[n], n))
         high = max(med, key=lambda n: (med[n], n))
-        desc = next(s.description for s in per.values() if s.description)
-        out.append(CompareRow(ctype, code, desc, med, {n: s.cash for n, s in per.items()},
-                              low, high))
-    return tuple(sorted(out, key=lambda c: (-c.ratio, c.ctype, c.code)))
+        desc = next((s.description for s in per.values() if s.description), "")
+        out.append(CompareRow(key[0], key[1], desc, med, {n: s.cash for n, s in per.items()},
+                              low, high, *key[2:]))
+    return tuple(sorted(out, key=lambda c: (-c.ratio, c.ctype, c.code, c.setting, c.modifiers,
+                                            c.billing_class)))
 
 
 def shoppable_rows(spreads: dict[str, tuple[CodeSpread, ...]],
                    policy: Policy) -> tuple[ShoppableRow, ...]:
-    index = {n: {(s.ctype, s.code): s for s in items} for n, items in spreads.items()}
+    """One row per policy code and price key found in any file (one empty row if none)."""
+    index = {n: {s.key: s for s in items} for n, items in spreads.items()}
     out = []
     for ctype, code in policy.shoppable:
-        per = {n: idx.get((ctype, code)) for n, idx in index.items()}
-        desc = next((s.description for s in per.values() if s and s.description), "")
-        out.append(ShoppableRow(ctype, code, desc, per))
+        keys = sorted({k for idx in index.values() for k in idx if k[:2] == (ctype, code)})
+        for key in keys or [(ctype, code, "", "", "")]:
+            per = {n: idx.get(key) for n, idx in index.items()}
+            desc = next((s.description for s in per.values() if s and s.description), "")
+            out.append(ShoppableRow(ctype, code, desc, per, *key[2:]))
     return tuple(out)
 
 

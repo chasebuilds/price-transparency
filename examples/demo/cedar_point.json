@@ -39,37 +39,37 @@
      "maximum": 1677.15,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 124.18
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1677.15
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 132.44
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 143.44
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 103.29
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 101.2,
@@ -81,13 +81,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 104.92
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 94.69
@@ -113,37 +113,37 @@
      "maximum": 181.14,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 164.1
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 170.52
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": -204.44
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 181.14
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 161.68
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 142.29,
@@ -155,13 +155,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 155.29
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 147.19
@@ -187,38 +187,38 @@
      "maximum": 341.53,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 341.53
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 328.24
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 330.39
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "percent of total billed charges",
        "standard_charge_dollar": 321.2,
        "standard_charge_percentage": 0.55
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 300.73
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 296.39,
@@ -230,13 +230,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 294.98
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 278.04
@@ -262,7 +262,7 @@
      "maximum": 522.58,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 432.23
@@ -272,25 +272,25 @@
        "standard_charge_dollar": 406.56
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 522.58
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 497.73
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 380.94
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 413.74,
@@ -302,13 +302,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 386.23
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 333.21
@@ -334,37 +334,37 @@
      "maximum": 92.95,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 80.3
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 74.79
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 92.95
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 82.69
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 77.05
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 68.71,
@@ -376,13 +376,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 70.21
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 67.19
@@ -408,37 +408,37 @@
      "maximum": 890.7,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 890.7
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 833.24
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 889.27
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 807.34
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 774.75
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 697.58,
@@ -450,13 +450,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 673.99
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 688.04
@@ -482,37 +482,37 @@
      "maximum": 1056.22,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 938.85
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1006.35
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1056.22
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 909.0
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 814.16
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 852.51,
@@ -524,13 +524,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 895.26
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 709.24
@@ -556,37 +556,37 @@
      "maximum": 200.66,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 183.39
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 191.93
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 200.66
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 184.91
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 180.51
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 163.13,
@@ -598,13 +598,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 156.36
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 149.2
@@ -630,37 +630,37 @@
      "maximum": 42.25,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 36.53
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 34.52
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 39.35
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 42.25
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 34.17
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 31.58,
@@ -672,13 +672,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 34.48
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 31.85
@@ -704,37 +704,37 @@
      "maximum": 33.17,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 24.62
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 23.62
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 33.17
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 27.33
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 23.25
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 22.04,
@@ -746,13 +746,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 20.4
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 21.46
@@ -773,37 +773,37 @@
      "maximum": 76.27,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 66.55
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 60.43
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 76.27
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 70.32
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 55.65
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 59.32,
@@ -815,13 +815,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 57.89
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 48.45
@@ -847,37 +847,37 @@
      "maximum": 1933.86,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1694.67
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1350.79
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1933.86
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1605.7
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1500.52
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 1279.83,
@@ -889,13 +889,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1358.16
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1215.71
@@ -920,37 +920,37 @@
      "maximum": 1648.84,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1648.84
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1408.72
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1479.03
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1464.48
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1420.4
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 1244.83,
@@ -962,13 +962,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1269.27
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1137.19
@@ -998,31 +998,31 @@
        "standard_charge_dollar": 3937.38
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3958.92
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4788.35
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4352.94
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4102.72
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 3281.66,
@@ -1034,13 +1034,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3951.58
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3369.3
@@ -1066,37 +1066,37 @@
      "maximum": 5962.34,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5209.21
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5448.73
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5962.34
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5279.48
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4692.35
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 4175.92,
@@ -1108,13 +1108,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4117.29
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4358.88
@@ -1140,37 +1140,37 @@
      "maximum": 43087.35,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 43087.35
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 2390.09
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3404.99
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3288.8
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 2838.03
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 2617.71,
@@ -1182,13 +1182,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 2447.6
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 2280.8
@@ -1214,43 +1214,43 @@
      "maximum": 1148.44,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1003.86
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 982.06
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1148.44
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 1018.83
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 877.59
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 877.59
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 910.42,
@@ -1262,13 +1262,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 897.08
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 761.65
@@ -1294,37 +1294,37 @@
      "maximum": 11.84,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 10.57
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 9.73
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 11.84
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 10.35
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 9.86
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 8.54,
@@ -1336,13 +1336,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 8.55
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 8.41
@@ -1368,37 +1368,37 @@
      "maximum": 17.77,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 17.29
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 13.14
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 17.77
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 15.33
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 14.05
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 14.22,
@@ -1410,13 +1410,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 14.53
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 12.89
@@ -1446,37 +1446,37 @@
      "maximum": 5.6,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5.44
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5.06
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5.6
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5.27
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4.65
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 4.45,
@@ -1488,13 +1488,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4.19
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3.96
@@ -1528,37 +1528,37 @@
      "maximum": 5.01,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4.25
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3.84
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 5.01
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4.36
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 4.45
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 3.72,
@@ -1570,13 +1570,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3.51
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 3.19
@@ -1605,37 +1605,37 @@
      "maximum": 35.4,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 29.99
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 27.55
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 35.4
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 31.48
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 27.8
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 24.03,
@@ -1647,13 +1647,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 23.91
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "standard_charge_dollar": 21.23
       }
@@ -1678,37 +1678,37 @@
      "maximum": 53.65,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 42.64
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 45.26
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 53.21
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 53.65
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 42.39
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 39.31,
@@ -1720,13 +1720,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 37.15
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "fee schedule",
        "standard_charge_dollar": 38.04
@@ -1752,37 +1752,37 @@
      "maximum": 22398.64,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 20834.19
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 20077.2
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 22236.11
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 22398.64
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 20531.51
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 17466.64,
@@ -1794,13 +1794,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 20920.27
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 16953.13
@@ -1825,37 +1825,37 @@
      "maximum": 39898.06,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 33612.44
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 32447.34
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 39898.06
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 32093.2
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 31260.91
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 26707.69,
@@ -1867,13 +1867,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 25997.84
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 26362.51
@@ -1899,37 +1899,37 @@
      "maximum": 11706.89,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": "N/A"
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 9504.99
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 11597.43
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 11706.89
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 9916.24
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 8989.49,
@@ -1941,13 +1941,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 9486.77
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 8331.6
@@ -1972,37 +1972,37 @@
      "maximum": 8550.53,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 7847.52
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 6721.95
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 8550.53
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 7082.16
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 6259.02
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 5803.04,
@@ -2014,13 +2014,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 6232.95
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 5853.15
@@ -2046,37 +2046,37 @@
      "maximum": 16330.53,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 14951.03
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "percent of total billed charges",
        "standard_charge_dollar": 13885.23
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 16330.53
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 15610.62
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 13570.41
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 11596.06,
@@ -2088,13 +2088,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 12621.92
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 11234.16
@@ -2120,37 +2120,37 @@
      "maximum": 7117.2,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 6613.91
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 0.0
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 7117.2
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 6555.99
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5597.74
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 5614.68,
@@ -2162,13 +2162,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5148.07
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 5041.97
@@ -2194,37 +2194,37 @@
      "maximum": 11356.21,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 10451.65
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 9439.87
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 10810.05
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 11356.21
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 8879.97
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 8971.14,
@@ -2236,13 +2236,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 8903.1
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 7656.2
@@ -2268,37 +2268,37 @@
      "maximum": 5848.08,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5435.87
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 5080.25
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5848.08
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 5428.87
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5176.92
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 4286.82,
@@ -2310,13 +2310,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 4517.39
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 4240.9
@@ -2342,37 +2342,37 @@
      "maximum": 5224.69,
      "payers_information": [
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5224.69
       },
       {
-       "payer_name": "Northwind Health Plans",
+       "payer_name": "Larkspan Health Plan (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 4526.97
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 5092.12
       },
       {
-       "payer_name": "Summit Mutual",
+       "payer_name": "Quillmere Mutual (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 5098.07
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 4666.64
       },
       {
-       "payer_name": "Harborlight Insurance",
+       "payer_name": "Brindlewick Assurance (fictional)",
        "plan_name": "HMO",
        "methodology": "other",
        "standard_charge_dollar": 4086.73,
@@ -2384,13 +2384,13 @@
        "additional_payer_notes": "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "PPO",
        "methodology": "case rate",
        "standard_charge_dollar": 4140.24
       },
       {
-       "payer_name": "Prairie Health Alliance",
+       "payer_name": "Tessaloom Health (fictional)",
        "plan_name": "HMO",
        "methodology": "case rate",
        "standard_charge_dollar": 3770.69

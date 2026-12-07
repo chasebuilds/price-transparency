@@ -101,6 +101,29 @@ class Row:
         code, ctype = self.codes[0]
         return ctype.strip().upper(), code.strip().upper()
 
+    @property
+    def price_key(self) -> tuple[str, str, str, str, str] | None:
+        """(TYPE, code, setting, modifiers, billing class): rates are only compared within one key.
+
+        Inpatient and outpatient rates, or a modifier such as 26 (professional component), price
+        a different service under the same code, so pooling them would mix unlike prices.
+        """
+        if not self.primary:
+            return None
+        mods = "|".join(sorted({m.upper() for m in re.split(r"[|,;\s]+", self.modifiers) if m}))
+        return (*self.primary, " ".join(self.setting.lower().split()), mods,
+                " ".join(self.billing_class.lower().split()))
+
+
+def variant_text(setting: str, modifiers: str, billing_class: str) -> str:
+    """Readable setting / modifier / billing class qualifier for a price key."""
+    parts = [setting or "setting blank"]
+    if modifiers:
+        parts.append("modifiers " + modifiers.replace("|", ", "))
+    if billing_class:
+        parts.append(billing_class)
+    return ", ".join(parts)
+
 
 @dataclass(frozen=True)
 class Dataset:

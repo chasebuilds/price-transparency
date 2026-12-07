@@ -163,7 +163,8 @@ def test_tall_file_shape(files):
 def test_wide_file_shape(files):
     rows = list(csv.reader(io.StringIO(files["birchwood.csv"])))
     assert "payer_name" not in rows[2]
-    assert any(c.startswith("standard_charge|Northwind Health Plans|PPO|") for c in rows[2])
+    head = "standard_charge|Larkspan Health Plan (fictional)|PPO|"
+    assert any(c.startswith(head) for c in rows[2])
 
 
 def test_json_file_shape(files):

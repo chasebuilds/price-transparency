@@ -16,8 +16,8 @@ alder_valley,PT011-001,PT011,error,line 106,negotiated dollar amount is zero or 
 alder_valley,PT011-002,PT011,error,line 423,negotiated dollar amount is zero or negative
 alder_valley,PT012-001,PT012,error,line 312,same content as line 311
 alder_valley,PT012-002,PT012,error,line 341,same content as line 340
-alder_valley,PT013-001,PT013,warning,line 244,Northwind Health Plans / PPO rate 258.00 vs code median 18.94 (robust z +14.3 on log price)
-alder_valley,PT013-002,PT013,warning,line 317,"Northwind Health Plans / PPO rate 387,669.15 vs code median 24,122.05 (robust z +18.7 on log price)"
+alder_valley,PT013-001,PT013,warning,line 244,Larkspan Health Plan (fictional) / PPO rate 258.00 vs code median 18.94 (robust z +14.3 on log price)
+alder_valley,PT013-002,PT013,warning,line 317,"Larkspan Health Plan (fictional) / PPO rate 387,669.15 vs code median 24,122.05 (robust z +18.7 on log price)"
 alder_valley,PT015-001,PT015,warning,line 283,price text is not a number in: dollar
 alder_valley,PT016-001,PT016,warning,line 268,drug type of measurement is missing
 alder_valley,PT017-001,PT017,warning,line 126,"a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
@@ -34,10 +34,10 @@ birchwood,PT009-002,PT009,warning,line 36,methodology is a percentage but no per
 birchwood,PT010-001,PT010,warning,line 9,"minimum 534.81 differs from the lowest payer rate 1,069.62"
 birchwood,PT011-001,PT011,error,line 22,negotiated dollar amount is zero or negative
 birchwood,PT012-001,PT012,error,line 26,same content as line 25
-birchwood,PT013-001,PT013,warning,line 13,Prairie Health Alliance / PPO rate 450.45 vs code median 34.49 (robust z +17.3 on log price)
-birchwood,PT013-002,PT013,warning,line 19,"Prairie Health Alliance / PPO rate 17,357.70 vs code median 1,445.85 (robust z +13.9 on log price)"
-birchwood,PT014-001,PT014,warning,header,"column 'standard_charge|Summit Mutual|negotiated_dollar' does not parse to payer, plan and field"
-birchwood,PT014-002,PT014,warning,header,"column 'standard_charge|Evergreen Care|PPO|negotiated_rate' does not parse to payer, plan and field"
+birchwood,PT013-001,PT013,warning,line 13,Tessaloom Health (fictional) / PPO rate 450.45 vs code median 34.49 (robust z +17.3 on log price)
+birchwood,PT013-002,PT013,warning,line 19,"Tessaloom Health (fictional) / PPO rate 17,357.70 vs code median 1,445.85 (robust z +13.9 on log price)"
+birchwood,PT014-001,PT014,warning,header,"column 'standard_charge|Quillmere Mutual (fictional)|negotiated_dollar' does not parse to payer, plan and field"
+birchwood,PT014-002,PT014,warning,header,"column 'standard_charge|Ovenbirch Care (fictional)|PPO|negotiated_rate' does not parse to payer, plan and field"
 birchwood,PT015-001,PT015,warning,line 7,price text is not a number in: dollar
 birchwood,PT017-001,PT017,warning,line 34,"a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
 birchwood,PT018-001,PT018,warning,line 18,"10th percentile 3,969.79, median 3,308.16 and 90th percentile 2,811.94 are not in order"
@@ -58,8 +58,8 @@ cedar_point,PT010-001,PT010,warning,item 19 charge 1 payer 1,minimum 6.45 differ
 cedar_point,PT011-001,PT011,error,item 2 charge 1 payer 3,negotiated dollar amount is zero or negative
 cedar_point,PT011-002,PT011,error,item 29 charge 1 payer 2,negotiated dollar amount is zero or negative
 cedar_point,PT012-001,PT012,error,item 17 charge 1 payer 6,same content as item 17 charge 1 payer 5
-cedar_point,PT013-001,PT013,warning,item 1 charge 1 payer 2,"Northwind Health Plans / HMO rate 1,677.15 vs code median 114.55 (robust z +13.5 on log price)"
-cedar_point,PT013-002,PT013,warning,item 16 charge 1 payer 1,"Northwind Health Plans / PPO rate 43,087.35 vs code median 2,727.87 (robust z +12.0 on log price)"
+cedar_point,PT013-001,PT013,warning,item 1 charge 1 payer 2,"Larkspan Health Plan (fictional) / HMO rate 1,677.15 vs code median 114.55 (robust z +13.5 on log price)"
+cedar_point,PT013-002,PT013,warning,item 16 charge 1 payer 1,"Larkspan Health Plan (fictional) / PPO rate 43,087.35 vs code median 2,727.87 (robust z +12.0 on log price)"
 cedar_point,PT015-001,PT015,warning,item 26 charge 1 payer 1,price text is not a number in: dollar
 cedar_point,PT016-001,PT016,warning,item 21 charge 1 payer 1,drug type of measurement is missing
 cedar_point,PT017-001,PT017,warning,item 3 charge 1 payer 4,"a percentage or algorithm rate has no count of allowed amounts; median_amount, 10th_percentile, 90th_percentile missing"
@@ -73,7 +73,7 @@ dogwood_hollow,PT009-001,PT009,warning,line 94,a rate is given with no methodolo
 dogwood_hollow,PT010-001,PT010,warning,line 70,"minimum 762.16 differs from the lowest payer rate 1,524.32"
 dogwood_hollow,PT011-001,PT011,error,line 144,negotiated dollar amount is zero or negative
 dogwood_hollow,PT012-001,PT012,error,line 152,same content as line 151
-dogwood_hollow,PT013-001,PT013,warning,line 18,"Summit Mutual / PPO rate 7,672.35 vs code median 368.36 (robust z +20.5 on log price)"
+dogwood_hollow,PT013-001,PT013,warning,line 18,"Quillmere Mutual (fictional) / PPO rate 7,672.35 vs code median 368.36 (robust z +20.5 on log price)"
 dogwood_hollow,PT015-001,PT015,warning,line 167,price text is not a number in: dollar
 dogwood_hollow,PT016-001,PT016,warning,line 118,drug type of measurement is missing
 dogwood_hollow,PT017-001,PT017,warning,line 139,a percentage or algorithm rate has no estimated_amount

@@ -75,11 +75,12 @@ CATALOG: tuple[tuple[str, str, str, float, str, str], ...] = (
 )
 
 PAYERS: tuple[tuple[str, float], ...] = (
-    ("Northwind Health Plans", 1.00), ("Summit Mutual", 1.12), ("Harborlight Insurance", 0.92),
-    ("Prairie Health Alliance", 0.85), ("Evergreen Care", 1.20), ("Keystone Union", 1.00))
+    ("Larkspan Health Plan (fictional)", 1.00), ("Quillmere Mutual (fictional)", 1.12),
+    ("Brindlewick Assurance (fictional)", 0.92), ("Tessaloom Health (fictional)", 0.85),
+    ("Ovenbirch Care (fictional)", 1.20), ("Marrowgate Union (fictional)", 1.00))
 PLANS: tuple[tuple[str, float], ...] = (("PPO", 1.0), ("HMO", 0.93))
-PERCENT_PAYER = "Keystone Union"
-OTHER_PAYER_PLAN = ("Harborlight Insurance", "HMO")
+PERCENT_PAYER = "Marrowgate Union (fictional)"
+OTHER_PAYER_PLAN = ("Brindlewick Assurance (fictional)", "HMO")
 OTHER_ALGO = "Contract formula: 118 percent of the fictional reference fee schedule"
 OTHER_NOTE = "Rate is 118 percent of a fictional reference fee schedule; see the algorithm column."
 
@@ -131,8 +132,8 @@ codes = [
 
 FILES = ("alder_valley.csv", "birchwood.csv", "cedar_point.json", "dogwood_hollow.csv",
          "policy.toml")
-WIDE_BAD = ("standard_charge|Summit Mutual|negotiated_dollar",
-            "standard_charge|Evergreen Care|PPO|negotiated_rate")
+WIDE_BAD = ("standard_charge|Quillmere Mutual (fictional)|negotiated_dollar",
+            "standard_charge|Ovenbirch Care (fictional)|PPO|negotiated_rate")
 
 ATTEST_V3 = (
     "To the best of its knowledge and belief, this hospital has included all applicable "

@@ -152,3 +152,41 @@ def test_labels_use_header_name():
     a = Builder("a")
     a.add()
     assert analyze([a.dataset()]).labels == {"a": "Test Hospital"}
+
+
+def test_settings_and_modifiers_are_not_pooled():
+    b = Builder()
+    b.many([100, 110], cash=90.0)
+    b.many([5000, 5500], setting="inpatient", cash=4000.0)
+    b.many([40, 44], modifiers="26", cash=30.0)
+    got = {(s.setting, s.modifiers): (s.n, s.minimum, s.maximum, s.cash) for s in spreads(b)}
+    assert got == {("outpatient", ""): (2, 100, 110, 90.0),
+                   ("inpatient", ""): (2, 5000, 5500, 4000.0),
+                   ("outpatient", "26"): (2, 40, 44, 30.0)}
+
+
+def test_modifier_order_and_case_do_not_split_a_key():
+    b = Builder()
+    b.add(dollar=100.0, modifiers="26|tc")
+    b.add(dollar=120.0, modifiers="TC, 26")
+    (s,) = spreads(b)
+    assert s.n == 2 and s.modifiers == "26|TC"
+
+
+def test_compare_needs_the_same_setting():
+    a, c = Builder("a"), Builder("c")
+    a.many([100, 100])
+    c.many([300, 300], setting="inpatient")
+    assert compare_rows({"a": spreads(a), "c": spreads(c)}) == ()
+    c.many([150, 150])
+    (row,) = compare_rows({"a": spreads(a), "c": spreads(c)})
+    assert row.setting == "outpatient" and row.ratio == 1.5
+
+
+def test_outlier_pool_is_per_setting():
+    b = Builder()
+    b.many([100, 105, 110, 95, 100, 102])
+    b.add(dollar=5000.0, setting="inpatient")  # pooled with outpatient, this would be PT013
+    assert "PT013" not in b.rules()
+    b.add(dollar=5000.0)
+    assert "PT013" in b.rules()

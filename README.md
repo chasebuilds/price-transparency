@@ -166,21 +166,29 @@ defaults above apply.
 
 1. **Clean rates.** Rows with an error-severity flag (PT004, PT005, PT008, PT011, PT012) are
    left out of every price statistic. Warning-severity rows stay in.
-2. **Spread per code.** For each code (type and code, all settings pooled) the positive
-   negotiated **dollar** rates are collected across payer plans. The table gives the count,
+2. **Spread per code.** For each price key (code type and code of the item's first code, plus
+   setting, modifiers and billing class) the positive negotiated **dollar** rates are
+   collected across payer plans. Inpatient and outpatient rates, or a rate with modifier 26
+   and one without, are never pooled: they price different services under one code. Modifier
+   order and case do not matter (`26|TC` equals `tc, 26`). The table gives the count,
    minimum, first quartile, median, third quartile, maximum, the IQR (Q3 - Q1) and
    max / min. Quartiles use linear interpolation between the two nearest values (the common
    "type 7" rule). Percentage and algorithm rates are not converted to dollars unless the
    file also gives a dollar amount.
 3. **Cash vs median.** The discounted cash price divided by the median negotiated dollar rate
-   for the same code. Below 1.00x means the cash price is under the typical negotiated rate.
-4. **Compare.** A code that two or more files price. For each file, the median negotiated
-   dollar rate; the ratio is the highest median over the lowest. Files differ in payers, so a
+   for the same price key. Below 1.00x means the cash price is under the typical negotiated
+   rate.
+4. **Compare.** A price key (code, setting, modifiers and billing class) that two or more
+   files price; a code priced only outpatient in one file and only inpatient in another is not
+   compared. JSON files carry no billing class, so they match only CSV rows whose
+   `billing_class` is blank. For each file, the median negotiated dollar rate; the ratio is the highest median over the lowest. Files differ in payers, so a
    wide ratio is a prompt to look, not a finding.
 5. **Shoppable view.** The median, minimum and maximum for each code in the policy list, per
-   file. The default list is **illustrative**: it is not the CMS list of 300 shoppable
-   services and does not claim to match it.
-6. **Outliers (PT013).** Within one file and one code with at least `min_rates` clean rates:
+   file, one line per setting and modifier combination found. The default list is
+   **illustrative**: it is not the CMS list of 300 shoppable services and does not claim to
+   match it.
+6. **Outliers (PT013).** Within one file and one price key with at least `min_rates` clean
+   rates:
    take the natural log of each rate, the median and the median absolute deviation (MAD) of
    the logs, and compute z = 0.6745 x (log rate - median) / spread. The spread is the MAD with a
    floor of 0.10, so a tight cluster of nearly equal rates cannot make a 5% difference look
